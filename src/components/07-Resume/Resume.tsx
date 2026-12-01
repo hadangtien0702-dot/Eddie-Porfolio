@@ -79,6 +79,15 @@ const T = {
     ],
     jobs: [
       {
+        title: "Senior Creative",
+        company: "FireGroup",
+        dates: "2026 – Present",
+        location: "Ho Chi Minh City",
+        intro:
+          "Senior Creative at FireGroup, an e-commerce company that builds and scales direct-to-consumer brands for global markets.",
+        bullets: [],
+      },
+      {
         title: "Head of Video Production / Performance Media Manager",
         company: "Thinksmart Insurance",
         dates: "2022 – Present",
@@ -223,6 +232,15 @@ const T = {
       { number: "$6.2M", label: "Doanh thu đỉnh công ty (2024)" },
     ],
     jobs: [
+      {
+        title: "Senior Creative",
+        company: "FireGroup",
+        dates: "2026 – nay",
+        location: "TP. Hồ Chí Minh",
+        intro:
+          "Senior Creative tại FireGroup — công ty thương mại điện tử xây dựng và phát triển các thương hiệu bán trực tiếp đến người tiêu dùng ở thị trường quốc tế.",
+        bullets: [],
+      },
       {
         title: "Trưởng bộ phận Sản xuất Video / Quản lý Truyền thông Hiệu quả",
         company: "Thinksmart Insurance",
