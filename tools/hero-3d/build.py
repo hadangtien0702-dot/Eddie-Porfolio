@@ -75,6 +75,14 @@ src=bmesh.new(); src.from_mesh(em)
 head=[v.co for v in src.verts if v.co.z>EYEZ-0.2 and v.co.z<EYEZ+0.2 and abs(v.co.x)<1.2]
 HX=max(abs(c.x) for c in head); HF=min(c.y for c in head); HB=max(c.y for c in head)
 HTOP=max(v.co.z for v in src.verts)
+SKX=max(abs(v.co.x) for v in src.verts if abs(v.co.z-(EYEZ+0.45))<0.05)*1.0
+for v in src.verts:
+    w=smooth(EYEZ-1.0,EYEZ-0.75,v.co.z)*(1-smooth(EYEZ+0.25,EYEZ+0.45,v.co.z))
+    ax=abs(v.co.x)
+    if w>0 and ax>SKX*0.9:
+        lim=SKX*0.9+(SKX*1.02-SKX*0.9)*math.tanh((ax-SKX*0.9)/(SKX*0.12))
+        v.co.x=math.copysign(ax+(min(ax,lim)-ax)*w,v.co.x)
+print("skull half width",SKX)
 print("eye z",EYEZ,"eye y",EYEY,"head halfwidth",HX,"front",HF,"back",HB,"top",HTOP)
 # ---------------- cut helpers ----------------
 def cut(bm,co,no,sharp=True):
@@ -89,48 +97,96 @@ def cut(bm,co,no,sharp=True):
             nf=bmesh.ops.holes_fill(bm,edges=ed,sides=0)['faces'] if ed else []
         for x in nf: x.smooth=False
         for e in ed: e.smooth=False
-Y0=HF+ (HB-HF)*0.40          # where slicing begins (just in front of the ear)
-ZC=EYEZ-1.7                 # fins only above this height (shoulder line)
+# ---- "reeded mirror" head: the back half is sliced by vertical planes that face the camera's right,
+# so the fins read as tall vertical strips (like the reference) running from the crown down the neck
+PIV=Vector((0,0.3,EYEZ-1.2))
+POSE=Matrix.Translation(PIV) @ Matrix.Rotation(math.radians(float(os.environ.get('YAW','-44'))),4,'Z') @ Matrix.Rotation(math.radians(-13),4,'X') @ Matrix.Rotation(math.radians(4),4,'Y') @ Matrix.Translation(-PIV)
+FA=math.radians(float(os.environ.get('FANG','-3')))    # turn the fins a bit so their faces catch light
+NW=Vector((math.cos(FA),math.sin(FA),0))
+N=(POSE.to_3x3().inverted()@NW).normalized()          # slicing normal in body space
+FN=N.copy()
+UP=(POSE.to_3x3().inverted()@Vector((0,0,1))); UP=(UP-N*UP.dot(N)).normalized()
+SIDE=N.cross(UP).normalized()
+hv=[v.co for v in src.verts if v.co.z>EYEZ-1.0]
+pr=[c.dot(N) for c in hv]; PMIN,PMAX=min(pr),max(pr)
+hp=[v.co.dot(N) for v in src.verts if abs(v.co.z-EYEZ)<0.25]
+HMIN,HMAX=min(hp),max(hp)
+S0=HMIN+(HMAX-HMIN)*float(os.environ.get('SPLIT','0.5'))
+ZC=EYEZ-float(os.environ.get('ZCUT','1.75'))
+print("proj head",HMIN,HMAX,"split",S0)
+T=float(os.environ.get('FT','0.055')); G=float(os.environ.get('FG','0.065')); SPREAD=float(os.environ.get('SPREAD','0.016'))
+GROW=float(os.environ.get('GROW','0.022')); GMAX=float(os.environ.get('GMAX','1.20'))
 for f in src.faces: f.smooth=True
 parts=[]
-a=src.copy(); cut(a,Vector((0,Y0,0)),Vector((0,1,0))); parts.append(a)                     # front
-b=src.copy(); cut(b,Vector((0,Y0,0)),Vector((0,-1,0))); cut(b,Vector((0,0,ZC)),Vector((0,0,1))); parts.append(b)  # back torso
-hb=src.copy(); cut(hb,Vector((0,Y0,0)),Vector((0,-1,0))); cut(hb,Vector((0,0,ZC)),Vector((0,0,-1)))               # back of head+neck
-T=0.045; G=0.125; y=Y0+G; k=0
-ZH=EYEZ+0.1
-slabs=[]
-while y<HB+0.05:
-    s=hb.copy(); cut(s,Vector((0,y,0)),Vector((0,-1,0))); cut(s,Vector((0,y+T,0)),Vector((0,1,0)))
-    if len(s.faces):
-        sc_=1.0+0.022*min(k,9)
-        for v in s.verts:
-            if v.co.z>ZC+0.75:
-                w=min(1,(v.co.z-(ZC+0.75))/0.7)
-                v.co.x*=1+(sc_-1)*w; v.co.z=ZH+(v.co.z-ZH)*(1+(sc_-1)*w)
-        parts.append(s); slabs.append((s,y))
-    y+=T+G; k+=1
-# floating plates beyond the skull
-# solid core inside the sliced region so the gaps read as dark grooves, not holes
-core=hb.copy(); cc=Vector((0,Y0,EYEZ+0.15))
-for v in core.verts:
-    v.co.x*=0.955; v.co.z=cc.z+(v.co.z-cc.z)*0.955; v.co.y=Y0+(v.co.y-Y0)*0.95
-parts.append(core)
-# echo discs trailing straight back from the skull (like the reference), tapering
-ylast=slabs[-1][1]; nsl=len(slabs); print("slabs",nsl)
-NDISC=int(os.environ.get('DISCS','8'))
-fl_=1.0+0.022*min(nsl,9)
-for i in range(NDISC):
-    f=fl_*(0.97-0.075*i-0.006*i*i)
-    d=bmesh.new()
-    bmesh.ops.create_cone(d,cap_ends=True,cap_tris=False,segments=72,radius1=1.0,radius2=1.0,depth=T)
-    yy=ylast+(T+G)*(i+1)+T/2
-    for v in d.verts:
-        x_,y_,z_=v.co.x,v.co.y,v.co.z      # cone axis = z
-        v.co=Vector((x_*0.80*f, yy+z_, EYEZ+0.22+0.21*(T+G)*(i+1)+y_*0.98*f))
-    for f_ in d.faces: f_.smooth=len(f_.verts)==4
+def pcut(bm,off,keep_low):
+    cut(bm,N*off,N if keep_low else -N)
+a=src.copy(); pcut(a,S0,True); parts.append(a)                                   # front half (face)
+b=src.copy(); pcut(b,S0,False); cut(b,Vector((0,0,ZC)),Vector((0,0,1))); parts.append(b)   # torso behind split
+hb=src.copy(); pcut(hb,S0,False); cut(hb,Vector((0,0,ZC)),Vector((0,0,-1)))      # head+neck behind split
+CEN=Vector((0,(HF+HB)/2,EYEZ+0.05))
+def hull2(pts):
+    pts=sorted(set((round(p[0],4),round(p[1],4)) for p in pts))
+    if len(pts)<3: return pts
+    def cr(o,a,b): return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])
+    lo=[];up=[]
+    for p in pts:
+        while len(lo)>=2 and cr(lo[-2],lo[-1],p)<=0: lo.pop()
+        lo.append(p)
+    for p in reversed(pts):
+        while len(up)>=2 and cr(up[-2],up[-1],p)<=0: up.pop()
+        up.append(p)
+    return lo[:-1]+up[:-1]
+UBOT=min(v.co.dot(UP) for v in hb.verts)+float(os.environ.get('UBOT','0.0'))
+CURT=float(os.environ.get('CURT','1'))           # 1 = fins hang down to the shoulders like plates
+def prism(poly,s0,s1,k):
+    d=bmesh.new(); f=min(GMAX,1+GROW*k); cn=CEN.dot(N)
+    def P(u,w,sn):
+        c=N*sn+UP*u+SIDE*w
+        z=c.z; wt=smooth(ZC+0.45,ZC+1.35,z)
+        dd=c-CEN; dn=dd.dot(N); rest=dd-N*dn
+        return CEN+N*(dn+SPREAD*k*wt)+rest*(1+(f-1)*wt)
+    A=[d.verts.new(P(u,w,s0)) for (u,w) in poly]; B=[d.verts.new(P(u,w,s1)) for (u,w) in poly]
+    n=len(poly)
+    fa=d.faces.new(A[::-1]); fb=d.faces.new(B); fa.smooth=fb.smooth=False; fa.material_index=fb.material_index=1
+    for i in range(n):
+        q=d.faces.new((A[i],A[(i+1)%n],B[(i+1)%n],B[i])); q.smooth=True; q.material_index=2
+    bmesh.ops.recalc_face_normals(d,faces=d.faces[:])
     for e in d.edges:
-        if any(len(f_.verts)>4 for f_ in e.link_faces): e.smooth=False
-    parts.append(d)
+        if len(e.link_faces)==2 and (e.link_faces[0].smooth!=e.link_faces[1].smooth): e.smooth=False
+    return d
+slabs=[]; allpts=[]
+# cross-section of the head right behind the split -> ellipse that the fins are based on
+sec=hb.copy(); pcut(sec,S0+0.06,True)
+hp_=[(v.co.dot(UP),v.co.dot(SIDE)) for v in sec.verts if v.co.z>EYEZ-0.85]
+np_=[(v.co.dot(UP),v.co.dot(SIDE)) for v in sec.verts if EYEZ-1.5<v.co.z<EYEZ-1.1]
+sec.free()
+U0,U1=min(p[0] for p in hp_),max(p[0] for p in hp_); W0,W1=min(p[1] for p in hp_),max(p[1] for p in hp_)
+NW0,NW1=min(p[1] for p in np_),max(p[1] for p in np_)
+uc=(U0+U1)/2+float(os.environ.get('UCOFF','0.0')); wc=(W0+W1)/2; ru=(U1-U0)/2*float(os.environ.get('RU','1.0')); rw=(W1-W0)/2
+NFIN=int(os.environ.get('NFIN','13')); STEP=T+G; CP=float(os.environ.get('CPOW','2.5'))
+TP=float(os.environ.get('TPOW','2.2'))
+for k in range(NFIN):
+    t=(k+0.6)/NFIN
+    r=max(0.12,(1-t**TP))**0.5
+    uck=uc-float(os.environ.get('DROP','0.12'))*t
+    pts=[(uck+ru*r*math.sin(th),wc+rw*r*math.cos(th)) for th in (2*math.pi*i/72 for i in range(72))]
+    if CURT and k<NFIN*float(os.environ.get('CFR','0.55')):
+        q=k/(NFIN*float(os.environ.get('CFR','0.55')))
+        ub=UBOT+(uck-UBOT)*q**CP
+        nw0=NW0+(wc-NW0)*q*0.5; nw1=NW1+(wc-NW1)*q*0.5
+        pts+=[(ub,nw0+(nw1-nw0)*i/8) for i in range(9)]
+        pts+=[(min(uck,ub+0.5),nw0),(min(uck,ub+0.5),nw1)]
+    poly=hull2(pts); allpts+=pts
+    s=S0+0.012+k*STEP
+    parts.append(prism(poly,s,s+T,k)); slabs.append(s)
+print("fins",len(slabs))
+# dark solid core so the gaps between fins read as grooves
+cpoly=hull2(allpts); cu=sum(p[0] for p in cpoly)/len(cpoly); cw=sum(p[1] for p in cpoly)/len(cpoly)
+cpoly=[(cu+(u-cu)*0.94,cw+(w-cw)*0.94) for (u,w) in cpoly]
+_G=GROW; GROW=0
+
+if os.environ.get('CORE','0')=='1': parts.append(prism(cpoly,S0-0.02,slabs[-1]-0.01,0))
+GROW=_G
 allbm=bmesh.new()
 for p in parts:
     m=bpy.data.meshes.new("t"); p.to_mesh(m); allbm.from_mesh(m); bpy.data.meshes.remove(m); p.free()
@@ -160,7 +216,7 @@ def text_tile(path,text,size,h,font="/usr/share/fonts/opentype/inter/Inter-Black
     im.save(path); return im.width/h
 VISOR_TXT="VIDEO STRATEGIST"
 asp0=text_tile(OUT+"/visor.png",VISOR_TXT,138,256,squeeze=1,pad=40,spacing=10)
-asp=text_tile(OUT+"/visor.png",VISOR_TXT,138,256,squeeze=(1.75/0.47)/asp0,pad=40,spacing=10)
+asp=text_tile(OUT+"/visor.png",VISOR_TXT,138,256,squeeze=(float(os.environ.get('VTW','0.92'))/0.47)/asp0,pad=40,spacing=10)
 VH=0.47; VZ=EYEZ+0.07; VPOS=0.635
 vb=bmesh.new(); uvl=vb.loops.layers.uv.new("UVMap")
 RX=HX*1.06; YC=(HF+HB)/2; RYF=(HB-HF)/2*1.03; NS=128
@@ -173,6 +229,10 @@ rows=[(-VH/2,0.0,0),(-VH/2+0.04,0.035,0.06),(VH/2-0.04,0.035,0.94),(VH/2,0.0,1)]
 arc=[0]; 
 for i in range(1,NS+1): arc.append(arc[-1]+(vpt(-1+2*i/NS)-vpt(-1+2*(i-1)/NS)).length)
 LV=arc[-1]; TXTW=VH*asp
+vis=[arc[i]/LV for i in range(NS+1) if vpt(-1+2*i/NS).dot(N)<S0]
+print("visor visible arc",min(vis),max(vis))
+if os.environ.get('VAUTO','1')=='1':
+    VPOS=max(vis)-TXTW/LV/2-float(os.environ.get('VMARG','-0.01'))
 grid=[[vb.verts.new(vpt(-1+2*i/NS,off,dz)) for (dz,off,v) in rows] for i in range(NS+1)]
 for i in range(NS):
     for j in range(3):
@@ -180,11 +240,10 @@ for i in range(NS):
         for l,(ii,jj) in zip(f.loops,((i,j),(i+1,j),(i+1,j+1),(i,j+1))):
             u=(arc[ii]-LV*VPOS)/TXTW+0.5       # text centred a bit to the camera side
             l[uvl].uv=(u,rows[jj][2])
+bmesh.ops.bisect_plane(vb,geom=vb.verts[:]+vb.edges[:]+vb.faces[:],plane_co=N*(S0+float(os.environ.get("VCUT","0.02"))),plane_no=N,clear_outer=True)
 vm=bpy.data.meshes.new("visor"); vb.to_mesh(vm); visor=link(bpy.data.objects.new("visor",vm))
 sol=visor.modifiers.new("so",'SOLIDIFY'); sol.thickness=0.05; sol.offset=1
 # ---------------- pose: whole bust ----------------
-PIV=Vector((0,0.3,EYEZ-1.2))
-POSE=Matrix.Translation(PIV) @ Matrix.Rotation(math.radians(-52),4,'Z') @ Matrix.Rotation(math.radians(-13),4,'X') @ Matrix.Rotation(math.radians(4),4,'Y') @ Matrix.Translation(-PIV)
 char.matrix_world=POSE; visor.matrix_world=POSE
 # ---------------- ribbon ----------------
 RW=0.37; TH=0.04
@@ -280,6 +339,31 @@ nt.links.new(base_c,p.inputs["Base Color"]); nt.links.new(rimk,p.inputs["Emissio
 rg=nt.nodes.new("ShaderNodeMapRange"); nt.links.new(SHIRT,rg.inputs[0]); rg.inputs[3].default_value=0.42; rg.inputs[4].default_value=0.6
 nt.links.new(rg.outputs[0],p.inputs["Roughness"]); p.inputs["Coat Weight"].default_value=0.12; p.inputs["Coat Roughness"].default_value=0.3
 char.data.materials.append(m)
+skin_m=m
+# mirror fins: dark glossy glass faces (1) and bright polished edges (2)
+for idx,(bc,rough,em,ems) in enumerate((((0.004,0.018,0.03,1),float(os.environ.get('FROUGH','0.25')),(0.10,0.32,0.45,1),float(os.environ.get('FEM','0.35'))),((0.05,0.12,0.16,1),0.08,(0.55,0.75,0.85,1),float(os.environ.get('EEM','0.7'))))):
+    m,nt,p=newmat("fin%d"%idx)
+    lw=nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs[0].default_value=0.35
+    e=mix(nt,lw.outputs[1],(0,0.004,0.008,1),em)
+    p.inputs["Base Color"].default_value=bc; p.inputs["Metallic"].default_value=float(os.environ.get('FMET','0.2'))
+    p.inputs["Roughness"].default_value=rough; p.inputs["Coat Weight"].default_value=1.0; p.inputs["Coat Roughness"].default_value=0.04
+    tc_=nt.nodes.new("ShaderNodeTexCoord"); dp=nt.nodes.new("ShaderNodeVectorMath"); dp.operation='DOT_PRODUCT'
+    nt.links.new(tc_.outputs["Object"],dp.inputs[0]); dp.inputs[1].default_value=tuple(FN)
+    sz=nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc_.outputs["Object"],sz.inputs[0])
+    def M(op,a_,b_):
+        n_=nt.nodes.new("ShaderNodeMath"); n_.operation=op
+        for i_,v_ in enumerate((a_,b_)):
+            if isinstance(v_,(int,float)): n_.inputs[i_].default_value=v_
+            else: nt.links.new(v_,n_.inputs[i_])
+        return n_.outputs[0]
+    fade=M('EXPONENT',M('MULTIPLY',M('SUBTRACT',dp.outputs["Value"],S0),-float(os.environ.get('GLD','3.2'))),0)
+    zb=M('EXPONENT',M('MULTIPLY',M('POWER',M('SUBTRACT',sz.outputs[2],VZ),2.0),-float(os.environ.get('GLZ','18'))),0)
+    gl=M('MULTIPLY',M('MULTIPLY',fade,zb),float(os.environ.get('GLS','1.0')))
+    e2=mix(nt,M('MINIMUM',gl,1.0),e,(1.0,0.22,0.02,1))
+    nt.links.new(e2,p.inputs["Emission Color"])
+    st_=M('ADD',ems,M('MULTIPLY',gl,float(os.environ.get('GLE','2.5'))))
+    nt.links.new(st_,p.inputs["Emission Strength"])
+    char.data.materials.append(m)
 # visor
 m,nt,p=newmat("visor")
 tex=nt.nodes.new("ShaderNodeTexImage"); tex.image=bpy.data.images.load(OUT+"/visor.png"); tex.image.colorspace_settings.name='Non-Color'; tex.extension='CLIP'
@@ -310,9 +394,9 @@ dkb=mix(nt,1.0,colt,(0.45,0.45,0.45,1),"MULTIPLY"); nt.links.new(dkb,p.inputs["B
 p.inputs["Roughness"].default_value=0.32; p.inputs["Coat Weight"].default_value=0.4; p.inputs["Coat Roughness"].default_value=0.12
 ribbon.data.materials.append(m); ribbon.hide_render=bool(ribbon_hide)
 # ---------------- camera / light ----------------
-cam=bpy.data.cameras.new("c"); cam.lens=243; cam.sensor_width=36; cam.clip_end=1000
+cam=bpy.data.cameras.new("c"); cam.lens=float(os.environ.get('LENS','252')); cam.sensor_width=36; cam.clip_end=1000
 co=link(bpy.data.objects.new("c",cam)); sc.camera=co
-target=Vector((0.15,0,EYEZ-1.2)); co.location=target+Vector((0,-46,-4.5))
+target=Vector((float(os.environ.get('TX','0.15')),0,EYEZ-float(os.environ.get('TZ','1.0')))); co.location=target+Vector((0,-46,-4.5))
 co.rotation_euler=(target-co.location).to_track_quat('-Z','Y').to_euler()
 w=bpy.data.worlds.new("w"); sc.world=w; w.use_nodes=True
 bg=w.node_tree.nodes["Background"]; bg.inputs[0].default_value=(0.9,0.93,1,1); bg.inputs[1].default_value=0.07
