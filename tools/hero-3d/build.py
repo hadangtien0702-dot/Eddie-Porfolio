@@ -136,7 +136,7 @@ def hull2(pts):
         while len(up)>=2 and cr(up[-2],up[-1],p)<=0: up.pop()
         up.append(p)
     return lo[:-1]+up[:-1]
-UBOT=min(v.co.dot(UP) for v in hb.verts)+float(os.environ.get('UBOT','0.0'))
+UBOT=min(v.co.dot(UP) for v in hb.verts)+float(os.environ.get('UBOT','-0.35'))
 CURT=float(os.environ.get('CURT','1'))           # 1 = fins hang down to the shoulders like plates
 def prism(poly,s0,s1,k):
     d=bmesh.new(); f=min(GMAX,1+GROW*k); cn=CEN.dot(N)
@@ -170,16 +170,28 @@ for k in range(NFIN):
     r=max(0.12,(1-t**TP))**0.5
     uck=uc-float(os.environ.get('DROP','0.12'))*t
     pts=[(uck+ru*r*math.sin(th),wc+rw*r*math.cos(th)) for th in (2*math.pi*i/72 for i in range(72))]
-    if CURT and k<NFIN*float(os.environ.get('CFR','0.55')):
-        q=k/(NFIN*float(os.environ.get('CFR','0.55')))
-        ub=UBOT+(uck-UBOT)*q**CP
-        nw0=NW0+(wc-NW0)*q*0.5; nw1=NW1+(wc-NW1)*q*0.5
-        pts+=[(ub,nw0+(nw1-nw0)*i/8) for i in range(9)]
-        pts+=[(min(uck,ub+0.5),nw0),(min(uck,ub+0.5),nw1)]
+    if k==0: neck0=None
+    if CURT:
+        # rounded "neck" capsule under each fin: long near the split, shrinking smoothly toward the back
+        q=min(1.0,k/(NFIN*float(os.environ.get('CFR','0.75'))))
+        nl=(1-q)**float(os.environ.get('CPOW','1.3'))
+        if nl>0.02:
+            nwc=(NW0+NW1)/2; nrw=(NW1-NW0)/2*(0.95-0.25*q)
+            ncu=uck-ru*r*0.35-(uck-UBOT)*0.55*nl; nru=(uck-UBOT)*0.55*nl+0.05
+            pts+=[(ncu+nru*math.sin(th),nwc+nrw*math.cos(th)) for th in (2*math.pi*i/48 for i in range(48))]
+            if k==0: neck0=(ncu,nru,nwc,nrw)
     poly=hull2(pts); allpts+=pts
     s=S0+0.012+k*STEP
     parts.append(prism(poly,s,s+T,k)); slabs.append(s)
 print("fins",len(slabs))
+# dark neck core between the long fins: hides the torso's flat cut cap that showed as orange blocks in the gaps
+if CURT and neck0:
+    ncu,nru,nwc,nrw=neck0; top=ncu+nru*float(os.environ.get('NCTOP','0.35'))
+    npoly=hull2([(min(top,ncu+nru*0.9*math.sin(th)),nwc+nrw*0.9*math.cos(th)) for th in (2*math.pi*i/48 for i in range(48))])
+    _G=GROW; GROW=0
+    nc=prism(npoly,S0-0.01,S0+STEP*int(NFIN*float(os.environ.get('NCLEN','0.45'))),0)
+    for f_ in nc.faces: f_.material_index=1
+    parts.append(nc); GROW=_G
 # dark solid core so the gaps between fins read as grooves
 cpoly=hull2(allpts); cu=sum(p[0] for p in cpoly)/len(cpoly); cw=sum(p[1] for p in cpoly)/len(cpoly)
 cpoly=[(cu+(u-cu)*0.94,cw+(w-cw)*0.94) for (u,w) in cpoly]
@@ -341,11 +353,11 @@ nt.links.new(rg.outputs[0],p.inputs["Roughness"]); p.inputs["Coat Weight"].defau
 char.data.materials.append(m)
 skin_m=m
 # mirror fins: dark glossy glass faces (1) and bright polished edges (2)
-for idx,(bc,rough,em,ems) in enumerate((((0.004,0.018,0.03,1),float(os.environ.get('FROUGH','0.25')),(0.10,0.32,0.45,1),float(os.environ.get('FEM','0.35'))),((0.05,0.12,0.16,1),0.08,(0.55,0.75,0.85,1),float(os.environ.get('EEM','0.7'))))):
+for idx,(bc,rough,em,ems) in enumerate((((0.004,0.018,0.03,1),float(os.environ.get('FROUGH','0.42')),(0.10,0.32,0.45,1),float(os.environ.get('FEM','0.35'))),((0.05,0.12,0.16,1),0.08,(0.55,0.75,0.85,1),float(os.environ.get('EEM','0.7'))))):
     m,nt,p=newmat("fin%d"%idx)
     lw=nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs[0].default_value=0.35
     e=mix(nt,lw.outputs[1],(0,0.004,0.008,1),em)
-    p.inputs["Base Color"].default_value=bc; p.inputs["Metallic"].default_value=float(os.environ.get('FMET','0.2'))
+    p.inputs["Base Color"].default_value=bc; p.inputs["Metallic"].default_value=float(os.environ.get('FMET','0.0'))
     p.inputs["Roughness"].default_value=rough; p.inputs["Coat Weight"].default_value=1.0; p.inputs["Coat Roughness"].default_value=0.04
     tc_=nt.nodes.new("ShaderNodeTexCoord"); dp=nt.nodes.new("ShaderNodeVectorMath"); dp.operation='DOT_PRODUCT'
     nt.links.new(tc_.outputs["Object"],dp.inputs[0]); dp.inputs[1].default_value=tuple(FN)
