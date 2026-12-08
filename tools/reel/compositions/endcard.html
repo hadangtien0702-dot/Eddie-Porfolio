@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #0e0e10;
+    }
+    #end-ground {
+      position: absolute;
+      inset: 0;
+      background: #ff4000;
+    }
+    #end-lockup {
+      position: absolute;
+      left: 0;
+      top: 300px;
+      width: 1920px;
+      text-align: center;
+    }
+    #end-mark {
+      display: inline-block;
+      position: relative;
+      font-size: 250px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    #end-mark .l {
+      display: inline-block;
+    }
+    #end-dot {
+      position: absolute;
+      right: -46px;
+      top: 22px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #f4f2ee;
+    }
+    #end-role {
+      margin-top: 30px;
+      font-size: 54px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    #end-cta {
+      position: absolute;
+      left: 660px;
+      top: 760px;
+      width: 600px;
+      height: 112px;
+      border-radius: 56px;
+      background: #0e0e10;
+      color: #f4f2ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-weight: 700;
+    }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <div id="end-ground"></div>
+    <div id="end-all" class="clip" data-start="0" data-duration="4.6" data-track-index="1">
+      <div id="end-lockup">
+        <div id="end-mark">
+          <span class="l">E</span><span class="l">D</span><span class="l">D</span><span class="l">I</span><span class="l">E</span>
+          <div id="end-dot"></div>
+        </div>
+        <div id="end-role">Creative Video Strategist</div>
+      </div>
+      <div id="end-cta"><span class="t">Let's work together →</span></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#end-mark .l",
+      { opacity: 0.3, filter: "blur(10px)", color: "rgba(14,14,16,0.25)" },
+      { opacity: 1, filter: "blur(0px)", color: "#0e0e10", duration: 0.18, stagger: 0.1, ease: "power3.out" },
+      0.15,
+    );
+    tl.fromTo("#end-dot", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.75);
+    tl.fromTo("#end-role", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.0);
+    tl.fromTo("#end-cta", { opacity: 0, clipPath: "inset(0px 244px round 56px)" }, { opacity: 1, duration: 0.12, ease: "power2.out" }, 1.45);
+    tl.to("#end-cta", { clipPath: "inset(0px 0px round 56px)", duration: 0.38, ease: "power3.out" }, 1.55);
+    tl.fromTo("#end-cta .t", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, 1.75);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

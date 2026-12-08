@@ -1,0 +1,129 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #f4f2ee;
+    }
+    #pipe-wrap {
+      position: absolute;
+      inset: 0;
+    }
+    #pipe-title {
+      position: absolute;
+      left: 0;
+      top: 230px;
+      width: 1920px;
+      text-align: center;
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+    #pipe-title span {
+      display: inline-block;
+      margin: 0 0.12em;
+    }
+    #pipe-title .hl {
+      color: #ff4000;
+    }
+    #pipe-line {
+      position: absolute;
+      left: 330px;
+      top: 539px;
+      width: 1260px;
+      height: 4px;
+      background: rgba(244, 242, 238, 0.28);
+      transform-origin: left center;
+    }
+    .pill {
+      position: absolute;
+      top: 480px;
+      width: 300px;
+      height: 120px;
+      border-radius: 60px;
+      background: #1c1c20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    #pipe-p1 {
+      left: 180px;
+    }
+    #pipe-p2 {
+      left: 600px;
+    }
+    #pipe-p3 {
+      left: 1020px;
+    }
+    #pipe-p4 {
+      left: 1440px;
+    }
+    #pipe-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: 60px;
+      background: #ff4000;
+    }
+    #pipe-p4 .t {
+      position: relative;
+    }
+    #pipe-sub {
+      position: absolute;
+      left: 0;
+      top: 700px;
+      width: 1920px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 400;
+      color: rgba(244, 242, 238, 0.65);
+    }
+    #pipe-sub b {
+      color: #f4f2ee;
+      font-weight: 700;
+    }
+  </style>
+  <div id="root" data-composition-id="pipeline" data-width="1920" data-height="1080">
+    <div id="pipe-stage" class="clip" data-start="0" data-duration="4.2" data-track-index="1" data-layout-allow-overflow>
+      <div id="pipe-wrap">
+        <h1 id="pipe-title">
+          <span class="w">One</span><span class="w">pipeline,</span><span class="w">built</span><span class="w">for</span><span class="w hl">scale.</span>
+        </h1>
+        <div id="pipe-line"></div>
+        <div id="pipe-p1" class="pill"><span class="t">Hook</span></div>
+        <div id="pipe-p2" class="pill"><span class="t">Edit</span></div>
+        <div id="pipe-p3" class="pill"><span class="t">Test</span></div>
+        <div id="pipe-p4" class="pill"><div id="pipe-fill"></div><span class="t">Scale</span></div>
+        <div id="pipe-sub">AI-assisted production: <b>3× output</b>, <b>−60% cost</b></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#pipe-title .w",
+      { opacity: 0, color: "rgba(244,242,238,0.25)" },
+      { opacity: 1, color: (i, el) => (el.classList.contains("hl") ? "#ff4000" : "#f4f2ee"), duration: 0.12, stagger: 0.085, ease: "power2.out" },
+      0.1,
+    );
+    tl.fromTo("#pipe-line", { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power2.inOut" }, 0.55);
+    tl.fromTo(
+      ".pill",
+      { y: 40, opacity: 0, filter: "blur(8px)" },
+      { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, stagger: 0.22, ease: "expo.out" },
+      0.6,
+    );
+    tl.fromTo("#pipe-fill", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.inOut" }, 1.75);
+    tl.fromTo("#pipe-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.0);
+    // zoom through the "Scale" pill: its fill becomes the next ground
+    tl.to(["#pipe-title", "#pipe-line", "#pipe-p1", "#pipe-p2", "#pipe-p3", "#pipe-sub"], { opacity: 0, filter: "blur(15px)", duration: 0.3, ease: "power2.in" }, 3.7);
+    tl.to("#pipe-p4 .t", { opacity: 0, duration: 0.15, ease: "power2.in" }, 3.7);
+    tl.to("#pipe-p4", { scale: 24, borderRadius: 0, duration: 0.48, ease: "power3.in" }, 3.72);
+    window.__timelines["pipeline"] = tl;
+  </script>
+</template>

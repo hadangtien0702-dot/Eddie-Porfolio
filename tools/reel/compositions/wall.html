@@ -1,0 +1,110 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #f4f2ee;
+    }
+    #wall-title {
+      position: absolute;
+      left: 0;
+      top: 110px;
+      width: 1920px;
+      text-align: center;
+      font-size: 96px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+    #wall-title span {
+      display: inline-block;
+      margin: 0 0.12em;
+    }
+    #wall-title .hl {
+      color: #ff4000;
+    }
+    #wall-stage {
+      position: absolute;
+      left: 0;
+      top: 330px;
+      width: 1920px;
+      height: 600px;
+    }
+    #wall-track {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 569px;
+      width: 2848px;
+      display: flex;
+      gap: 36px;
+    }
+    .ph {
+      position: relative;
+      flex: 0 0 320px;
+      height: 569px;
+      border-radius: 32px;
+      overflow: hidden;
+      background: #1a1a1d;
+    }
+    .ph video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 320px;
+      height: 569px;
+      object-fit: cover;
+    }
+  </style>
+  <div id="root" data-composition-id="wall" data-width="1920" data-height="1080">
+    <h1 id="wall-title" class="clip" data-start="0" data-duration="6" data-track-index="1">
+      <span class="w">Short-form</span><span class="w">that</span><span class="w hl">stops</span><span class="w">the</span><span class="w">scroll.</span>
+    </h1>
+    <div id="wall-stage" data-layout-allow-overflow>
+      <div id="wall-track">
+        <div class="ph" id="wall-ph1">
+          <video id="wall-v1" class="clip" src="assets/clips/w1.mp4" data-start="0" data-duration="6" data-track-index="3" muted playsinline></video>
+        </div>
+        <div class="ph" id="wall-ph2">
+          <video id="wall-v2" class="clip" src="assets/clips/w2.mp4" data-start="0" data-duration="6" data-track-index="4" muted playsinline></video>
+        </div>
+        <div class="ph" id="wall-ph3">
+          <video id="wall-v3" class="clip" src="assets/clips/w3.mp4" data-start="0" data-duration="6" data-track-index="5" muted playsinline></video>
+        </div>
+        <div class="ph" id="wall-ph4">
+          <video id="wall-v4" class="clip" src="assets/clips/w4.mp4" data-start="0" data-duration="6" data-track-index="6" muted playsinline></video>
+        </div>
+        <div class="ph" id="wall-ph5">
+          <video id="wall-v5" class="clip" src="assets/clips/w5.mp4" data-start="0" data-duration="6" data-track-index="7" muted playsinline></video>
+        </div>
+        <div class="ph" id="wall-ph6">
+          <video id="wall-v6" class="clip" src="assets/clips/w6.mp4" data-start="0" data-duration="6" data-track-index="8" muted playsinline></video>
+        </div>
+        <div class="ph" id="wall-ph7">
+          <video id="wall-v7" class="clip" src="assets/clips/w7.mp4" data-start="0" data-duration="6" data-track-index="9" muted playsinline></video>
+        </div>
+        <div class="ph" id="wall-ph8">
+          <video id="wall-v8" class="clip" src="assets/clips/w8.mp4" data-start="0" data-duration="6" data-track-index="10" muted playsinline></video>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    // row whips in from the right, then drifts at constant speed
+    tl.fromTo("#wall-track", { x: 1700, filter: "blur(20px)" }, { x: 120, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0);
+    tl.to("#wall-track", { x: -820, duration: 5.4, ease: "none" }, 0.6);
+    tl.fromTo(
+      "#wall-title .w",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power4.out" },
+      0.35,
+    );
+    // exit
+    tl.to("#wall-title .w", { opacity: 0, filter: "blur(8px)", duration: 0.16, stagger: 0.04, ease: "power2.in" }, 5.55);
+    tl.to("#wall-track", { scale: 0.94, opacity: 0, duration: 0.3, ease: "power3.in" }, 5.65);
+    window.__timelines["wall"] = tl;
+  </script>
+</template>
