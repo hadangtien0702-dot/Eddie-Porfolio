@@ -4,7 +4,7 @@
 
 import Navigation from "@/components/00-Navigation/Navigation";
 import Overview from "@/components/01-Overview/Overview";
-import WorkVideoEditor from "@/components/02-Work/WorkVideoEditor";
+import WorkVideoShowcase from "@/components/02-Work/WorkVideoShowcase";
 import AiOStudioBanner from "@/components/02-Work/AiOStudioBanner";
 import WorkSocial from "@/components/02-Work/WorkSocial";
 import WorkAI from "@/components/02-Work/WorkAI";
@@ -21,7 +21,7 @@ export default function Home() {
       <Overview />
       
       {/* Work: 4 Creative Sections (Hands-on Interactive) */}
-      <WorkVideoEditor />
+      <WorkVideoShowcase />
       {/* AiO Studio: Bộ công cụ dựng video in-house */}
       <AiOStudioBanner />
       <WorkSocial />
