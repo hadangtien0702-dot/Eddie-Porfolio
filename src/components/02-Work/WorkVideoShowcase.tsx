@@ -1,8 +1,8 @@
 "use client";
 
-// ─── Work: Video showcase (mẫu 9, bản v50) ───
+// ─── Work: Video showcase (mẫu 9, bản v52) ───
 // Mô tả: phần Video thay khung giả lập Premiere (anh Tiến chốt bỏ 08/12/2026, duyệt video này 14/12/2026).
-// Video 43,2 giây, 1440×900, dựng trong After Effects (comp "Showcase portfolio - mau 9 (lop that)",
+// Video 46,2 giây (v52, 15/12/2026: Photoshop không zoom cận, im sau "Here's how it turned out"), 1440×900, dựng trong After Effects (comp "Showcase portfolio - mau 9 (lop that)",
 // file SAAS10_Studio_Showcase_Claude.aep ở Promer2/Highend Video). Đổi video thì thêm file tên mới, đổi `src`.
 // Khung Premiere cũ còn nguyên ở WorkVideoEditor.tsx, muốn quay lại thì đổi 2 dòng trong app/page.tsx.
 // - Tự phát KHÔNG tiếng khi phần này vào màn hình (trình duyệt cấm tự phát có tiếng).
@@ -16,7 +16,7 @@ import { useEffect, useRef, useState } from "react";
 const NEN = "#f3f1ed";
 
 // Video kết bằng khung giấy trống. Xem có tiếng tới hết thì hiện lại khung bảng ảnh ở giây này, không để màn trống.
-const GIAY_DUNG = 42.5;
+const GIAY_DUNG = 45.6;
 
 export default function WorkVideoShowcase() {
   const khung = useRef<HTMLDivElement>(null);
@@ -91,7 +91,7 @@ export default function WorkVideoShowcase() {
       >
       <video
         ref={video}
-        src="/videos/showcase/video-showcase-mau-9_v50.mp4"
+        src="/videos/showcase/video-showcase-mau-9_v52.mp4"
         muted
         playsInline
         preload="metadata"
