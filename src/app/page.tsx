@@ -16,11 +16,15 @@ export default function Home() {
   return (
     <main className="bg-primary text-text-primary">
       <Navigation />
-      {/* Overview: Tôi là ai */}
-      <Overview />
-      
-      {/* Work: 4 Creative Sections (Hands-on Interactive) */}
-      <WorkVideoShowcase />
+      {/* Hero + Video nằm chung một khối: hero đứng lại (sticky) cho tới hết khối này,
+          phần Video trượt lên phủ qua. Chi tiết: components/01-Overview/Overview.tsx */}
+      <div className="relative">
+        {/* Overview: Tôi là ai */}
+        <Overview />
+
+        {/* Work: video showcase mẫu 9 (components/02-Work/WorkVideoShowcase.tsx) */}
+        <WorkVideoShowcase />
+      </div>
       <WorkSocial />
       <WorkAI />
       <WorkSetupWebsite />

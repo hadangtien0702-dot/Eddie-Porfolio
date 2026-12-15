@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 
@@ -25,7 +26,16 @@ export default function ReelModal({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  return (
+  // Vẽ thẳng vào <body>: hero giờ nằm trong khối sticky + có scale (xem Overview.tsx),
+  // để nguyên trong hero thì popup "fixed" bị lệch theo hero và nằm dưới thanh menu.
+  const coTrang = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  if (!coTrang) return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -58,6 +68,7 @@ export default function ReelModal({
           </button>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

@@ -8,7 +8,19 @@
 import bpy, bmesh, math, sys, os, collections
 from mathutils import Vector, Matrix
 from PIL import Image, ImageDraw, ImageFont
-OUT=os.path.dirname(os.path.abspath(__file__))
+# ---- Tuỳ chọn qua biến môi trường (không đặt gì = dựng y như cũ: nhân vật + ruy băng, 1 ảnh) ----
+#   HERO_ASSETS / HERO_FONTS / HERO_OUT : thư mục chứa base.obj + *.target.gz · font Inter · nơi ghi ảnh
+#   RIBPART=back|front  : chỉ dựng RUY BĂNG (ẩn nhân vật), một nửa: sau lưng hoặc trước người
+#   RIBIDX=299,523      : đoạn vòng xoắn tính là "sau lưng" (chia ở chỗ ruy băng quay cạnh, không lộ vết cắt)
+#   RIBSKIP=76          : bỏ đoạn đầu ruy băng (mẩu cụt góc dưới trái)
+#   NOTEXT=1            : ruy băng không in chữ (chữ do trang web vẽ và cho chạy: src/components/01-Overview/RibbonText.tsx)
+#   RIBJSON=<file.json> : không render, chỉ xuất đường đi của ruy băng trên khung 1400×1100 (→ ribbonPath.json)
+# Hero "glass" trên web dùng: RIBSKIP=76 RIBIDX=299,523 NOTEXT=1 với RIBPART=back rồi front (scale 1.4, 96 mẫu),
+# qua post.py, rồi assets/hero-source/kinh-mo/kinh.py để thành kính mờ.
+HERE=os.path.dirname(os.path.abspath(__file__))
+AS=os.environ.get('HERO_ASSETS',HERE)
+FONTS=os.environ.get('HERO_FONTS','/usr/share/fonts/opentype/inter')
+OUT=os.environ.get('HERO_OUT',HERE)
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 SCALE=float(args[0]) if args else 0.4
 SAMPLES=int(args[1]) if len(args)>1 else 24
@@ -19,7 +31,7 @@ sc=bpy.context.scene
 def link(o): sc.collection.objects.link(o); return o
 # ---------------- load MakeHuman base (CC0) ----------------
 vs=[]; faces=[]; g=None; eye=[]
-for l in open(OUT+'/base.obj'):
+for l in open(AS+'/base.obj'):
     if l.startswith('v '):
         x,y,z=map(float,l.split()[1:4]); vs.append((x,-z,y))
     elif l.startswith('g '): g=l.split()[1]
@@ -30,7 +42,7 @@ for l in open(OUT+'/base.obj'):
 # male body shape: MakeHuman/MPFB2 morph targets (CC0)
 import gzip
 def target(name,w):
-    for l in gzip.open(OUT+'/'+name+'.target.gz','rt'):
+    for l in gzip.open(AS+'/'+name+'.target.gz','rt'):
         t=l.split()
         if len(t)!=4 or t[0].startswith('#'): continue
         i=int(t[0]); dx,dy,dz=(float(v) for v in t[1:])
@@ -59,7 +71,8 @@ TW=math.radians(float(os.environ.get('TWIST','24')))
 _new=[]
 for (x,y,z) in vs:
     wb=1-smooth(EYEZ-1.75,EYEZ-1.25,z)            # 1 on torso, 0 on head/neck
-    wn=smooth(EYEZ-1.9,EYEZ-1.45,z)*(1-smooth(EYEZ-0.95,EYEZ-0.6,z))   # neck band
+    # neck band: must end BELOW the jaw (was EYEZ-0.95..-0.6 = chin + mouth, which pushed the lower jaw 12% forward -> underbite, parted lips)
+    wn=smooth(EYEZ-1.9,EYEZ-1.45,z)*(1-smooth(EYEZ-1.5,EYEZ-1.25,z))
     x*=1+0.13*wb+0.14*wn; y=0.2+(y-0.2)*(1+0.06*wb+0.12*wn)
     wt=1-smooth(EYEZ-1.7,EYEZ-0.85,z)             # torso twist weight
     a=TW*wt; cx_,cy_=0.0,0.15
@@ -218,7 +231,7 @@ bm_body=allbm
 cm=bpy.data.meshes.new("char"); bm_body.to_mesh(cm)
 char=link(bpy.data.objects.new("char",cm))
 # ---------------- visor ----------------
-def text_tile(path,text,size,h,font="/usr/share/fonts/opentype/inter/Inter-Black.otf",squeeze=1.0,pad=60,spacing=0):
+def text_tile(path,text,size,h,font=FONTS+"/Inter-Black.otf",squeeze=1.0,pad=60,spacing=0):
     f=ImageFont.truetype(font,size); d0=ImageDraw.Draw(Image.new("L",(8,8)))
     w=sum(d0.textlength(ch,font=f)+spacing for ch in text)
     im=Image.new("L",(int(w+pad*2),h),0); d=ImageDraw.Draw(im); x=pad
@@ -260,7 +273,7 @@ char.matrix_world=POSE; visor.matrix_world=POSE
 # ---------------- ribbon ----------------
 RW=0.37; TH=0.04
 words=["Video","Strategy","Editing","AI Flow","Growth","Storytelling"]
-font=ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Regular.otf",92); H=256
+font=ImageFont.truetype(FONTS+"/Inter-Regular.otf",92); H=256
 d0=ImageDraw.Draw(Image.new("L",(10,10))); x=0; items=[]
 for w in words:
     x+=120; items.append((x,w)); 
@@ -272,6 +285,7 @@ for px,w in items:
     else:
         xx=px
         for ch in w: d.text((xx,H/2),ch,font=font,fill=255,anchor="lm"); xx+=d0.textlength(ch,font=font)+8
+if os.environ.get("NOTEXT"): img=Image.new("L",(TW,H),0)
 img.save(OUT+"/tile.png"); TILE=RW*TW/H
 C=Vector((0.0,0.25,EYEZ-2.25))
 TH0=math.radians(-240); TH1=math.radians(322)
@@ -303,7 +317,9 @@ for i in range(N+1):
     t=(pts[min(i+1,N)]-pts[max(i-1,0)]).normalized(); n=t.cross(axis).normalized(); wd=n.cross(t).normalized()
     if wd.dot(axis)<0: wd=-wd
     rings.append([rb.verts.new(pts[i]+wd*w+n*tt) for (w,tt,v,f) in prof])
-for i in range(N):
+RIBIDX=[int(v) for v in os.environ.get('RIBIDX','').split(',') if v]
+for i in range(int(os.environ.get('RIBSKIP','0')),N):
+    if RIBIDX and os.environ.get('RIBPART') and ((os.environ['RIBPART']=='back') != (RIBIDX[0]<=i<RIBIDX[1])): continue
     for j in range(P):
         j2=(j+1)%P; f=rb.faces.new((rings[i][j],rings[i+1][j],rings[i+1][j2],rings[i][j2])); f.smooth=True
         face=prof[j][3] if prof[j][3]==prof[j2][3] else 2
@@ -312,6 +328,11 @@ for i in range(N):
             if face==1: u=-u
             l[uvl].uv=(u,prof[jj][2]); l[fl].uv=(1.0 if face!=2 else 0.0, 1.0 if face==1 else 0.0)
 ribbon_hide=os.environ.get('NORIB')
+RIBPART=os.environ.get('RIBPART','')
+if RIBPART:
+  if not RIBIDX:
+    bmesh.ops.bisect_plane(rb,geom=rb.verts[:]+rb.edges[:]+rb.faces[:],plane_co=C+Vector((0,float(os.environ.get('RIBCUT','0')),0)),plane_no=Vector((0,1,0)),clear_outer=(RIBPART=='front'),clear_inner=(RIBPART=='back'))
+  char.hide_render=True; visor.hide_render=True
 rb.normal_update(); rm=bpy.data.meshes.new("ribbon"); rb.to_mesh(rm); ribbon=link(bpy.data.objects.new("ribbon",rm))
 # ---------------- materials ----------------
 def newmat(n):
@@ -335,7 +356,10 @@ def mth(op,x,y=None,z=None):
     return n.outputs[0]
 tc=nt.nodes.new("ShaderNodeTexCoord"); sx=nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"],sx.inputs[0])
 X0,Y_,Z=sx.outputs
-X=mth('ADD',mth('MULTIPLY',X0,math.cos(TW)),mth('MULTIPLY',mth('SUBTRACT',Y_,0.15),math.sin(TW)))
+# shirt mask angle: this line used TW, but TW was overwritten above by the ribbon tile width (3846 px with the font it was
+# rendered with), so the neckline moved whenever the font changed. 0.6905 = 3846 mod 2*pi keeps the committed look.
+SHIRT_A=float(os.environ.get('SHA','0.6905'))
+X=mth('ADD',mth('MULTIPLY',X0,math.cos(SHIRT_A)),mth('MULTIPLY',mth('SUBTRACT',Y_,0.15),math.sin(SHIRT_A)))
 neck=mth('ADD',mth('MULTIPLY',mth('MULTIPLY',X,X),0.30),SH_Z-0.45)
 strap=mth('ADD',mth('MULTIPLY',mth('MAXIMUM',mth('SUBTRACT',SH_Z-0.2,Z),0),0.25),1.9)
 d=mth('MINIMUM',mth('SUBTRACT',neck,Z),mth('SUBTRACT',strap,mth('ABSOLUTE',X)))
@@ -420,7 +444,22 @@ area((-9,-10,EYEZ+5),200,8,(0.75,0.9,1))        # cool key, front-left above
 area((9,8,EYEZ+2),2200,6,(1,1,1))                # white rim from behind-right
 area((-10,7,EYEZ-1),1000,6,(0.8,0.92,1))         # rim from behind-left
 area((4,-8,EYEZ-7),260,8,(1,0.55,0.25))
-pl=bpy.data.lights.new('p','POINT'); pl.energy=95; pl.color=(1,0.2,0.03); pl.shadow_soft_size=0.3; po=link(bpy.data.objects.new('p',pl)); po.matrix_world=POSE@Matrix.Translation(Vector((0,HF-0.55,EYEZ-0.25)))          # warm bounce from below
+pl=bpy.data.lights.new('p','POINT'); pl.energy=35; pl.color=(1,0.2,0.03); pl.shadow_soft_size=0.3; po=link(bpy.data.objects.new('p',pl)); po.matrix_world=POSE@Matrix.Translation(Vector((0,HF-0.4,EYEZ-0.02)))          # visor glow on the upper cheeks only (was 95 at EYEZ-0.25: lit nostrils + lips from below)
+if os.environ.get('RIBJSON'):
+    # xuat duong chay cua ruy bang tren man hinh (khung CW x CH) de web ve chu chay: [xDuoi,yDuoi,xTren,yTren,u,mat]
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
+    sc.render.resolution_x=CW; sc.render.resolution_y=CH; bpy.context.view_layer.update()
+    camp=co.matrix_world.translation; rows=[]
+    def scr(v):
+        q=world_to_camera_view(sc,co,v); return (round(q.x*CW,2), round((1-q.y)*CH,2))
+    for i in range(N+1):
+        t=(pts[min(i+1,N)]-pts[max(i-1,0)]).normalized(); n=t.cross(axis).normalized(); wd=n.cross(t).normalized()
+        if wd.dot(axis)<0: wd=-wd
+        a_=scr(pts[i]-wd*RW/2); b_=scr(pts[i]+wd*RW/2)
+        rows.append([a_[0],a_[1],b_[0],b_[1],round(S[i]/TILE,5),0 if n.dot(camp-pts[i])>0 else 1])
+    json.dump({"w":CW,"h":CH,"tileW":TW,"tileH":H,"rings":rows},open(os.environ['RIBJSON'],'w'))
+    print("RIBJSON",len(rows)); sys.exit(0)
 sc.render.engine='CYCLES'; sc.cycles.samples=SAMPLES; sc.cycles.use_denoising=True
 sc.render.film_transparent=True; sc.render.resolution_x=int(CW*SCALE); sc.render.resolution_y=int(CH*SCALE)
 sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGBA'

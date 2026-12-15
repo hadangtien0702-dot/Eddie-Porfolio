@@ -10,7 +10,7 @@ export const overviewHeading = {
   title: "Creative Production Team Lead",
   // Mô tả ngắn
   description:
-    "I lead a production team focused on building high-quality video content — from concept to final delivery — that drives results across paid and organic channels.",
+    "I lead a production team focused on building high-quality video content, from concept to final delivery, that drives results across paid and organic channels.",
 };
 
 // ─── 4 số liệu business nổi bật ───
@@ -52,7 +52,7 @@ export type HeroVariant = "orbit" | "ribbon";
 
 // theme: "light" (nền sáng như mẫu Mindly/Turnover) hoặc "dark" (đồng bộ với phần còn lại của trang)
 export const heroContent = {
-  variant: "orbit" as HeroVariant,
+  variant: "ribbon" as HeroVariant, // 15/12/2026 anh Tiến chốt đưa hero ruy băng kính lên trang thật
   theme: "light" as "light" | "dark",
   badge: "Creative Video Strategist",
   titleLine1: "Capturing moments,",
@@ -112,12 +112,12 @@ export const heroRibbon = {
   ],
   latestWork: {
     label: "Latest Case Study",
-    text: "ThinkSmart — video-led growth system.",
+    text: "ThinkSmart: a video-led growth system.",
     image: "/images/02-CaseStudy/thinksmart/01-Hero/card-cover.webp",
     href: "#case-study",
   },
-  // Nhân vật bên phải: "3d" = nhân vật 3D render từ Blender (kiểu Turnover) · "photo" = ảnh chân dung thật
-  character: "3d" as "3d" | "photo",
+  // Nhân vật bên phải: "glass" = nhân vật tạo bằng Google Flow + ruy băng kính mờ · "3d" = nhân vật 3D render từ Blender (kiểu Turnover) · "photo" = ảnh chân dung thật
+  character: "glass" as "glass" | "3d" | "photo",
   // Chữ trên dải ruy băng và trên kính — đã in sẵn trong ảnh render (muốn đổi chữ phải render lại bằng Blender)
   ribbonWords: ["Video", "Strategy", "Editing", "AI Flow", "Growth", "Storytelling"],
   visorText: "VIDEO STRATEGIST",

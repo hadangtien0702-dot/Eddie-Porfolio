@@ -1,17 +1,17 @@
 "use client";
 
 // ─── Hero phương án 2: "Ribbon" (kiểu Turnover) ───
-// Chữ bên trái (tiêu đề sans đậm, dòng 2 màu cam), số liệu, thẻ "Latest case study";
+// Chữ bên trái (tiêu đề sans đậm, dòng 2 màu cam), số liệu;
 // bên phải: chân dung với dải ruy băng cam 3D (render từ Blender) quấn quanh người;
 // 3 thẻ dịch vụ nổi bên phải.
 
-import { Fragment, useState } from "react";
-import { motion } from "framer-motion";
-import Image from "next/image";
+import { Fragment, useId, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, BarChart3, Clapperboard, Play, Sparkles } from "lucide-react";
 import { heroContent, heroRibbon, overviewHeading } from "@/data/overview";
 import ReelModal from "./ReelModal";
+import RibbonText from "./RibbonText";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const ICONS = { clapperboard: Clapperboard, sparkles: Sparkles, chart: BarChart3 };
@@ -28,12 +28,100 @@ const fadeUp = (delay: number) => ({
 //             ruy băng quấn quanh) — 1 ảnh trong suốt ribbon-character.webp, chữ đã in sẵn trong ảnh.
 //   "photo" → ảnh chân dung thật (hero.png) kẹp giữa 2 lớp ruy băng 3D:
 //             ribbon-back.webp (sau người) và ribbon-front.webp (đè lên người).
+//   "glass" → nhân vật tạo bằng Google Flow, tách nền trong Photoshop (assets/hero-source/hero-flow-B2-rong.psd),
+//             kẹp giữa 2 lớp ruy băng KÍNH MỜ: ribbon-glass-back.webp · ribbon-glass-character.webp
+//             (đã nhoè sẵn ở chỗ nằm dưới ruy băng trước) · ribbon-glass-front.webp. Ba ảnh cùng khung 1400 × 1100.
+//             Ảnh ruy băng KHÔNG có chữ: chữ do RibbonText vẽ lên canvas và chạy dọc theo dải.
 const SCENE = { w: 1400, h: 1100 };
 const IMG = { x: 60, y: 40, w: 820, h: Math.round((820 * 905) / 561) };
 const FLOAT = { animate: { y: [0, -10, 0] }, transition: { duration: 7, repeat: Infinity, ease: "easeInOut" as const } };
+// Ruy băng kính trôi ít hơn: phần nhoè dưới kính nằm sẵn trong ảnh nhân vật, trôi xa quá sẽ lệch khỏi dải kính.
+const FLOAT_GLASS = { animate: { y: [0, -6, 0] }, transition: { duration: 7, repeat: Infinity, ease: "easeInOut" as const } };
+
+/** Một lớp ảnh phủ kín khung cảnh 1400 × 1100. */
+function SceneLayer({ href }: { href: string }) {
+  return (
+    <svg viewBox={`0 0 ${SCENE.w} ${SCENE.h}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+      <image href={href} x={0} y={0} width={SCENE.w} height={SCENE.h} />
+    </svg>
+  );
+}
+
+// ─── Tấm kính cam "VIDEO STRATEGIST" sống động (15/12/2026, anh Tiến: "anh muốn cái kính nó wiggle") ───
+// Kính vẫn nằm sẵn trong ảnh nhân vật. Lớp này là bản tách riêng (ribbon-glass-visor.webp, tạo bằng
+// assets/hero-source/kinh-mo/tach-kinh-mat.py) đặt chồng khít lên đúng chỗ đó, rồi:
+//   1. gợn sóng: nhiễu chạy chậm đẩy điểm ảnh bên trong kính 2–5 đơn vị, cắt lại theo đúng hình kính
+//      nên mép kính không xê dịch (không lộ chỗ trống phía sau);
+//   2. vệt sáng chéo lướt qua kính mỗi 5 giây;
+//   3. quầng cam thở nhẹ quanh kính.
+// Người dùng bật "giảm chuyển động" thì không vẽ lớp này (kính đứng yên như ảnh gốc).
+const VISOR = { x: 535.7, y: 284.3, w: 287.9, h: 111.4, href: "/images/01-Overview/ribbon-glass-visor.webp" };
+
+function VisorLayer() {
+  const reduce = useReducedMotion();
+  const id = useId().replace(/:/g, "");
+  if (reduce) return null;
+  const { x, y, w, h, href } = VISOR;
+  return (
+    <svg viewBox={`0 0 ${SCENE.w} ${SCENE.h}`} className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+      <defs>
+        <filter id={`gon-${id}`} x={x - 20} y={y - 20} width={w + 40} height={h + 40} filterUnits="userSpaceOnUse">
+          <feTurbulence type="fractalNoise" baseFrequency="0.009 0.032" numOctaves={1} seed={4} result="nhieu">
+            <animate attributeName="baseFrequency" dur="6s" repeatCount="indefinite" values="0.009 0.032;0.012 0.04;0.009 0.032" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="nhieu" scale={3} xChannelSelector="R" yChannelSelector="G">
+            <animate attributeName="scale" dur="3.4s" repeatCount="indefinite" values="2;5;2" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" />
+          </feDisplacementMap>
+        </filter>
+        <filter id={`quang-${id}`} x={x - 60} y={y - 60} width={w + 120} height={h + 120} filterUnits="userSpaceOnUse">
+          <feGaussianBlur stdDeviation={9} />
+        </filter>
+        <mask id={`hinh-${id}`} maskUnits="userSpaceOnUse" x={x} y={y} width={w} height={h} style={{ maskType: "alpha" }}>
+          <image href={href} x={x} y={y} width={w} height={h} />
+        </mask>
+        <linearGradient id={`vet-${id}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#fff" stopOpacity="1" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+
+      {/* 3. quầng cam thở (nằm dưới, tràn ra ngoài mép kính) */}
+      <image href={href} x={x} y={y} width={w} height={h} filter={`url(#quang-${id})`} style={{ mixBlendMode: "screen" }} opacity={0}>
+        <animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" values="0;0.45;0" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" />
+      </image>
+
+      <g mask={`url(#hinh-${id})`}>
+        {/* 1. kính gợn sóng, cắt theo hình kính */}
+        <image href={href} x={x} y={y} width={w} height={h} filter={`url(#gon-${id})`} />
+        {/* 2. vệt sáng lướt từ trái sang phải trong 1,3 giây, nghỉ 3,7 giây */}
+        <rect y={y - 30} width={90} height={h + 60} fill={`url(#vet-${id})`} transform={`skewX(-22)`} style={{ mixBlendMode: "screen" }} x={x}>
+          <animate attributeName="x" dur="5s" repeatCount="indefinite" values={`${x - 40};${x + w + 160};${x + w + 160}`} keyTimes="0;0.26;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" />
+        </rect>
+      </g>
+    </svg>
+  );
+}
 
 function RibbonScene() {
   const full = { x: 0, y: 0, width: SCENE.w, height: SCENE.h };
+  // "glass": ruy băng sau (+ chữ chạy) → nhân vật → ruy băng trước (+ chữ chạy)
+  if (heroRibbon.character === "glass") {
+    return (
+      <div className="relative h-full w-full" aria-hidden="true">
+        <motion.div {...FLOAT_GLASS} className="absolute inset-0">
+          <SceneLayer href="/images/01-Overview/ribbon-glass-back.webp" />
+          <RibbonText part="back" opacity={0.8} />
+        </motion.div>
+        <SceneLayer href="/images/01-Overview/ribbon-glass-character.webp" />
+        <VisorLayer />
+        <motion.div {...FLOAT_GLASS} className="absolute inset-0">
+          <SceneLayer href="/images/01-Overview/ribbon-glass-front.webp" />
+          <RibbonText part="front" />
+        </motion.div>
+      </div>
+    );
+  }
   return (
     <svg viewBox={`0 0 ${SCENE.w} ${SCENE.h}`} className="h-full w-full overflow-visible" aria-hidden="true">
       {heroRibbon.character === "3d" ? (
@@ -135,28 +223,7 @@ export default function HeroRibbon() {
           </motion.dl>
         </div>
 
-        {/* ════════ Thẻ case study mới nhất (dưới trái) ════════ */}
-        <motion.div {...fadeUp(0.7)} className="absolute bottom-[5%] left-[5%] z-30 hidden xl:[@media(min-height:860px)]:block">
-          <Link
-            href={d.latestWork.href}
-            className="group flex w-[380px] items-center gap-4 rounded-[20px] p-3 pr-4 backdrop-blur-xl"
-            style={{ background: "var(--h-card)", boxShadow: "var(--h-shadow)" }}
-          >
-            <span className="relative h-[76px] w-[104px] shrink-0 overflow-hidden rounded-xl">
-              <Image src={d.latestWork.image} alt="" fill sizes="104px" className="object-cover" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-body text-[14px] font-semibold text-[var(--h-fg)]">{d.latestWork.label}</span>
-              <span className="mt-1 block font-body text-[12px] leading-snug text-[var(--h-muted)]">{d.latestWork.text}</span>
-            </span>
-            <span
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--h-fg)] transition-colors duration-300 group-hover:bg-accent group-hover:text-white"
-              style={{ boxShadow: "inset 0 0 0 1px var(--h-faint)" }}
-            >
-              <ArrowRight size={16} />
-            </span>
-          </Link>
-        </motion.div>
+        {/* Thẻ "Latest Case Study" dưới trái: anh Tiến bỏ 15/12/2026 cho cột chữ trái gọn hơn (dữ liệu vẫn ở overview.ts → latestWork). */}
 
         {/* ════════ SCENE: chân dung + ruy băng ════════ */}
         <motion.div
@@ -168,7 +235,11 @@ export default function HeroRibbon() {
                      xl:left-[32%] xl:h-[88%]"
         >
           {/* Mobile: khung rộng hơn màn hình, canh giữa theo thân người */}
-          <div className="absolute bottom-0 left-1/2 aspect-[1400/1100] h-full -translate-x-[38%] lg:static lg:translate-x-0">
+          <div
+            className={`absolute bottom-0 left-1/2 aspect-[1400/1100] h-full lg:static lg:translate-x-0 ${
+              heroRibbon.character === "glass" ? "-translate-x-1/2" : "-translate-x-[38%]"
+            }`}
+          >
             <RibbonScene />
           </div>
         </motion.div>

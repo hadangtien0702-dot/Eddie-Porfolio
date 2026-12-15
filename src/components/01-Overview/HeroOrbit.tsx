@@ -190,7 +190,7 @@ export default function HeroOrbit() {
           <div className="absolute inset-0" style={{ transformStyle: "preserve-3d" }}>
             <Image
               src="/images/01-Overview/hero.png"
-              alt="Eddie — Creative Video Strategist"
+              alt="Eddie, Creative Video Strategist"
               fill
               sizes="(min-width: 768px) 32vw, 70vw"
               className="object-contain object-top"

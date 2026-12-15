@@ -63,9 +63,10 @@ export default function Navigation() {
         if (el) {
           const rect = el.getBoundingClientRect();
           // If the element crosses the 40% line, it is active
+          // Lấy phần SAU CÙNG khớp (không dừng ở phần đầu): hero đứng lại (sticky) dưới phần Video,
+          // nếu dừng ở phần đầu thì menu cứ sáng "Overview" suốt phần Video.
           if (rect.top <= centerLine && rect.bottom >= centerLine) {
             currentActive = id;
-            break;
           }
         }
       }
@@ -116,8 +117,13 @@ export default function Navigation() {
   const scrollTo = (href: string) => {
     // @ts-ignore
     if (typeof window !== "undefined" && window.lenis) {
+      // Nhịp bấm menu: lấy đà rồi hãm (vào chậm, giữa nhanh, cuối chậm).
+      // Trước đây dùng nhịp mặc định của Lenis: 76% quãng đường đi hết trong 0,2 giây đầu nên nhìn như giật.
+      const nhip = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      // Hero đang đứng lại (sticky) nên vị trí đo được của nó không phải đầu trang: về Overview = về 0.
+      const dich = href === "#overview" ? 0 : href;
       // @ts-ignore
-      window.lenis.scrollTo(href, { offset: 0, duration: 1.2 });
+      window.lenis.scrollTo(dich, { offset: 0, duration: 1.4, easing: nhip });
     } else {
       const id = href.replace("#", "");
       const el = document.getElementById(id);
