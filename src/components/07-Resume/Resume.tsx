@@ -68,7 +68,7 @@ const T = {
       languages: "Languages",
     },
     summary:
-      "Creative production lead who builds in-house video teams, studios, and workflows that turn short-form video into measurable growth. At Thinksmart Insurance, video creative sources 100% of marketing leads and has cut CPA 66% from a $180–$200 peak. Also designs AI-assisted production pipelines (n8n, HeyGen, ElevenLabs) that tripled content output and cut production costs about 60% across multilingual markets.",
+      "Creative production lead who builds in-house video teams, studios, and workflows that turn short-form video into measurable growth. At Thinksmart Insurance, video creative sourced 100% of marketing leads and cut CPA 66% from a $180–$200 peak. Also designs AI-assisted production pipelines (n8n, HeyGen, ElevenLabs) that tripled content output and cut production costs about 60% across multilingual markets.",
     // Số liệu — chỉ dùng số truy được về nguồn công khai (casestudy.ts, work-ai-applications.ts, social-post.ts)
     keyStats: [
       { number: "-66%", label: "CPA on Paid Video" },
@@ -79,16 +79,25 @@ const T = {
     ],
     jobs: [
       {
+        title: "Senior Creative",
+        company: "FireGroup",
+        dates: "2026 – Present",
+        location: "Ho Chi Minh City",
+        intro:
+          "Concept, script, and edit short-form video ads for direct-to-consumer brands selling to global markets.",
+        bullets: [],
+      },
+      {
         title: "Head of Video Production / Performance Media Manager",
         company: "Thinksmart Insurance",
-        dates: "2022 – Present",
+        dates: "2022 – 2026",
         location: "Ho Chi Minh City",
         intro:
           "Joined in 2022 to build the media foundation for Thinksmart's insurance lead generation; promoted in 2023 to lead the full design and video production squad — creative direction, in-house studio operations, and high-volume paid-video workflows.",
         bullets: [
           {
             label: "Lead generation",
-            text: "Lead the in-house media team whose ad creative generates 100% of the company's marketing leads for the Sales department.",
+            text: "Led the in-house media team whose ad creative generated 100% of the company's marketing leads for the Sales department.",
           },
           {
             label: "CPA reduction",
@@ -224,9 +233,18 @@ const T = {
     ],
     jobs: [
       {
+        title: "Senior Creative",
+        company: "FireGroup",
+        dates: "2026 – nay",
+        location: "TP. Hồ Chí Minh",
+        intro:
+          "Lên ý tưởng, viết kịch bản và dựng video quảng cáo ngắn cho các thương hiệu bán thẳng tới người dùng ở thị trường quốc tế.",
+        bullets: [],
+      },
+      {
         title: "Trưởng bộ phận Sản xuất Video / Quản lý Truyền thông Hiệu quả",
         company: "Thinksmart Insurance",
-        dates: "2022 – nay",
+        dates: "2022 – 2026",
         location: "TP. Hồ Chí Minh",
         intro:
           "Vào công ty năm 2022 để xây nền móng truyền thông cho mảng tìm khách hàng bảo hiểm; năm 2023 được giao dẫn dắt toàn bộ đội thiết kế và sản xuất video — định hướng sáng tạo, vận hành studio nội bộ, và quy trình video quảng cáo khối lượng lớn.",

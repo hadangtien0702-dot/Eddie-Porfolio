@@ -122,7 +122,7 @@ export function ContextProfileCard({ color }: { color: string }) {
     },
     {
       label: "Duration",
-      value: "2022 – Present (3+ yrs)",
+      value: "2022 – 2026 (4 yrs)",
       emoji: "⏳",
       gradientFrom: "#1a1a1a",
       gradientTo: "#1a2010",
