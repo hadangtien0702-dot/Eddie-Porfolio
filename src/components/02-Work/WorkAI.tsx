@@ -332,7 +332,7 @@ function Khu({ tinh }: { tinh: boolean }) {
       mm.add("(min-width: 1024px)", () => {
         const san = khu.current!.querySelector<HTMLElement>(".ai-may")!;
         const h2 = san.querySelector<HTMLElement>("h2")!;
-        const tach = SplitText.create(h2, { type: "lines,chars", mask: "lines", aria: "auto" });
+        const tach = SplitText.create(h2, { type: "lines,chars", mask: "lines", linesClass: "dong", aria: "auto" });
         const chars = tach.chars as HTMLElement[], khuon = (tach.masks || []) as HTMLElement[];
         const phuDe = san.querySelectorAll<HTMLElement>(".ai-phu");
         gsap.from(chars, { yPercent: 130, rotate: 12, duration: 0.8, ease: "power4.out", stagger: 0.018, scrollTrigger: { trigger: khu.current, start: "top 38%", toggleActions: "play none none reverse" } });
@@ -380,7 +380,7 @@ function Khu({ tinh }: { tinh: boolean }) {
       // ── Điện thoại: nội dung chảy dọc, ống thổi ra khi cuộn tới, rời đi thì cả khung thu lại
       mm.add("(max-width: 1023px)", () => {
         const h2 = khu.current!.querySelector<HTMLElement>(".ai-dt h2")!;
-        const tach = SplitText.create(h2, { type: "lines,chars", mask: "lines", aria: "auto" });
+        const tach = SplitText.create(h2, { type: "lines,chars", mask: "lines", linesClass: "dong", aria: "auto" });
         gsap.from(tach.chars, { yPercent: 130, rotate: 12, duration: 0.8, ease: "power4.out", stagger: 0.02, scrollTrigger: { trigger: h2, start: "top 82%", toggleActions: "play none none reverse" } });
         const s = { u: 0 };
         gsap.to(s, { u: 1, ease: "none", onUpdate: () => { vaoDt.current = s.u; }, scrollTrigger: { trigger: dt.current, start: "top 78%", end: "top 6%", scrub: 0.3 } });
@@ -415,7 +415,7 @@ function Khu({ tinh }: { tinh: boolean }) {
               <DayChuyen o={MAY} vao={vaoMay} tinh={tinh}>
                 <div className="absolute inset-x-0 top-[35%] z-10 flex flex-col items-center text-center">
                   <h2 className="font-heading text-[5.2cqw] font-bold leading-[1.03] tracking-[-0.035em] text-[#0c0c0c]">
-                    One script in.
+                    One script in.{" "}
                     <br />
                     <span className="text-accent">Finished ads out.</span>
                   </h2>
@@ -430,7 +430,7 @@ function Khu({ tinh }: { tinh: boolean }) {
           {/* ════════ Điện thoại ════════ */}
           <div className="ai-dt relative px-4 pb-14 pt-24 sm:px-8 lg:hidden">
             <h2 className="font-heading text-[clamp(38px,11vw,76px)] font-bold leading-[1.02] tracking-[-0.035em] text-[#0c0c0c]">
-              One script in.
+              One script in.{" "}
               <br />
               <span className="text-accent">Finished ads out.</span>
             </h2>

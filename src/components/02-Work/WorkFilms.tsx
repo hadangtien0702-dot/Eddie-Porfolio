@@ -242,7 +242,7 @@ function Rap({ reduce }: { reduce: boolean }) {
       >
         <div className={reduce ? "" : "absolute inset-0 z-[1] flex items-center justify-center px-5 [transform-style:preserve-3d]"}>
           <h2 ref={tieuDe} className="text-center font-heading text-[clamp(46px,10.5vw,190px)] font-black uppercase leading-[0.9] tracking-[-0.05em] text-white [transform-style:preserve-3d]">
-            Made to stop
+            Made to stop{" "}
             <br />
             the scroll
           </h2>

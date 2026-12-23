@@ -206,6 +206,12 @@ body {
   .hero-spin { animation: none; }
 }
 
+/* ─── Khuôn che từng dòng của SplitText: tracking âm làm chữ cuối thò ra khỏi khuôn và bị cắt, nên nới khuôn ─── */
+.dong-mask {
+  padding: 0 0.08em 0.12em;
+  margin: 0 -0.08em -0.12em;
+}
+
 /* ─── Giảm chuyển động: tắt các hiệu ứng CSS chạy lặp (animate-ping, animate-pulse...) ─── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

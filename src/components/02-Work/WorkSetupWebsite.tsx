@@ -146,7 +146,7 @@ function Studio({ tinh }: { tinh: boolean }) {
         <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-end px-6 pb-14 md:justify-center md:px-12 md:pb-0 lg:px-16">
           <div className="st-chu">
             <h2 className={`${TIEU_DE} text-[clamp(58px,11vw,176px)]`}>
-              Setup
+              Setup{" "}
               <br />& Build
             </h2>
           </div>
@@ -229,7 +229,7 @@ function UiUx({ tinh }: { tinh: boolean }) {
           </div>
           <div>
             <h2 className={`${TIEU_DE} text-[clamp(44px,12.5vw,86px)] lg:text-[clamp(48px,5.4vw,92px)]`}>
-              Digital
+              Digital{" "}
               <br />
               Platforms
             </h2>
