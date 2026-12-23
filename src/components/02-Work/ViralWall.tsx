@@ -55,7 +55,7 @@ export default function ViralWall() {
           <h2 className="font-heading text-4xl md:text-6xl font-bold text-white tracking-tighter max-w-3xl">
             Stable Viral Growth <span className="text-white/20">Across Multiple Categories</span>
           </h2>
-          <p className="font-body text-white/40 max-w-xl text-[16px] leading-relaxed">
+          <p className="font-body text-white/55 max-w-xl text-[16px] leading-relaxed">
              Consistent high-performance content creation, generating millions of organic views and driving massive social engagement for top brands and news channels.
           </p>
         </div>
@@ -86,17 +86,17 @@ export default function ViralWall() {
       <div className="mt-24 flex flex-center justify-center relative z-10">
          <div className="px-10 py-6 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl flex gap-12 items-center">
             <div className="flex flex-col items-center">
-               <span className="text-white/30 text-[11px] font-mono uppercase tracking-widest mb-1">Total Impressions</span>
+               <span className="text-white/50 text-[11px] font-mono uppercase tracking-widest mb-1">Total Impressions</span>
                <span className="text-white text-4xl font-heading font-black">50M+</span>
             </div>
             <div className="w-px h-10 bg-white/10" />
             <div className="flex flex-col items-center">
-               <span className="text-white/30 text-[11px] font-mono uppercase tracking-widest mb-1">Viral Campaigns</span>
+               <span className="text-white/50 text-[11px] font-mono uppercase tracking-widest mb-1">Viral Campaigns</span>
                <span className="text-accent text-4xl font-heading font-black">120+</span>
             </div>
             <div className="w-px h-10 bg-white/10" />
             <div className="flex flex-col items-center">
-               <span className="text-white/30 text-[11px] font-mono uppercase tracking-widest mb-1">Retention Rate</span>
+               <span className="text-white/50 text-[11px] font-mono uppercase tracking-widest mb-1">Retention Rate</span>
                <span className="text-white text-4xl font-heading font-black">88%</span>
             </div>
          </div>

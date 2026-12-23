@@ -201,7 +201,7 @@ const Hotspot = ({ item, active }: { item: GearItem; active: boolean }) => {
               <p className="text-[10px] text-accent font-mono mb-2">{item.model}</p>
               <ul className="space-y-1">
                 {item.specs.map((s, i) => (
-                  <li key={i} className="text-[9px] text-white/50 flex items-center gap-1.5">
+                  <li key={i} className="text-[9px] text-white/60 flex items-center gap-1.5">
                     <span className="w-1 h-1 bg-accent rounded-full" />
                     {s}
                   </li>
@@ -529,7 +529,7 @@ export default function SetupAndBuildPage() {
               <motion.p 
                 key={`desc-${activeStep}`}
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                className="font-body text-[13px] text-white/50 leading-relaxed"
+                className="font-body text-[13px] text-white/60 leading-relaxed"
               >
                 {setupStory[activeStep].description}
               </motion.p>
@@ -567,7 +567,7 @@ export default function SetupAndBuildPage() {
               <span className={`font-heading font-black text-3xl mb-3 block transition-colors ${activeStep === idx ? 'text-accent' : 'text-white/10'}`}>
                 {step.number}
               </span>
-              <h4 className={`font-heading font-bold text-sm mb-2 ${activeStep === idx ? 'text-white' : 'text-white/40'}`}>
+              <h4 className={`font-heading font-bold text-sm mb-2 ${activeStep === idx ? 'text-white' : 'text-white/55'}`}>
                 {step.title}
               </h4>
               <div className={`h-0.5 w-full bg-white/5 rounded-full overflow-hidden`}>

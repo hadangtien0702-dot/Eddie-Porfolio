@@ -43,7 +43,7 @@ export function RewardCard({ reward }: { reward: { title: string; image: string 
       <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 z-30">
         <h4 className="font-heading font-bold text-white text-[10px] md:text-[12px] truncate">{reward.title}</h4>
       </div>
-      <div className="absolute top-2 right-2 border-[0.5px] border-white/20 px-1.5 py-0.5 rounded text-[10px] md:text-[12px] text-white/40 font-bold uppercase tracking-[0.2em] opacity-0 group-hover:opacity-100 transition-opacity">Value_Asset</div>
+      <div className="absolute top-2 right-2 border-[0.5px] border-white/20 px-1.5 py-0.5 rounded text-[10px] md:text-[12px] text-white/55 font-bold uppercase tracking-[0.2em] opacity-0 group-hover:opacity-100 transition-opacity">Value_Asset</div>
     </div>
   );
 }
@@ -64,7 +64,7 @@ export function IncentivesBlock({
     <div className="relative z-10 mb-24 overflow-hidden -mx-4 md:-mx-12">
       <div className="flex items-center gap-3 mb-10 px-4 md:px-12">
         <div className="w-12 h-[1px]" style={{ backgroundColor: color }} />
-        <span className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-white/40">Executive Rewards Repository</span>
+        <span className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-white/55">Executive Rewards Repository</span>
       </div>
       <div className="space-y-6 md:space-y-8">
         <div className="relative flex overflow-hidden">
@@ -110,10 +110,10 @@ export function FeaturedVideo({
   return (
     <div className={isEmbedded ? "w-full h-full" : "relative z-10 mb-16 md:mb-24 group"}>
       <div className={`relative w-full h-full overflow-hidden cursor-pointer ${!isEmbedded ? 'aspect-[16/9] rounded-[2rem] border border-white/10 bg-black/40 shadow-2xl backdrop-blur-sm' : ''}`} onClick={togglePlay}>
-        <video ref={videoRef} src={src} className="w-full h-full object-cover" loop muted={!isPlaying} playsInline />
+        <video ref={videoRef} src={src} preload="none" className="w-full h-full object-cover" loop muted={!isPlaying} playsInline />
         {poster && !isPlaying && (
           <div className="absolute inset-0 z-10">
-            <Image src={poster} alt="" fill className="object-cover" priority sizes="1100px" unoptimized={true} />
+            <Image src={poster} alt="" fill className="object-cover" sizes="1100px" />
           </div>
         )}
         <AnimatePresence>
@@ -259,7 +259,7 @@ export function StorySection({
                   <h4 className="font-heading text-[clamp(32px,4vw,52px)] font-black text-white leading-none tracking-tighter mb-4 group-hover:scale-105 transition-transform origin-left">
                     {stat.value}
                   </h4>
-                  <p className="font-mono text-[10px] text-white/30 uppercase tracking-[0.2em] font-black leading-relaxed">
+                  <p className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em] font-black leading-relaxed">
                     {stat.label}
                   </p>
                 </div>
@@ -341,7 +341,8 @@ export function CaseCard({
       y.set((e.clientY - rect.top) / rect.height - 0.5);
     }} onMouseLeave={() => { x.set(0); y.set(0); }} className="group relative cursor-pointer flex-1 flex flex-col" style={{ perspective: "1200px" }}>
       <motion.div style={{ rotateX, rotateY, transformStyle: "preserve-3d" }} className="relative flex-1 w-full rounded-[24px] bg-[#0a0a0a] border border-white/10 overflow-hidden p-10 min-h-[480px]">
-        {cs.cardImage && <Image src={cs.cardImage} alt="" fill className="object-cover opacity-10 grayscale group-hover:opacity-25 group-hover:grayscale-0 transition-all duration-700" unoptimized={true} />}
+        {cs.cardImage && <Image src={cs.cardImage} alt="" fill sizes="(max-width: 1024px) 100vw, 760px" className="object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" />}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 to-transparent" aria-hidden="true" />
         <div className="relative z-10 h-full flex flex-col justify-between">
           <span className="font-heading font-bold text-8xl md:text-9xl opacity-10" style={{ color: cs.color }}>{String(index + 1).padStart(2, "0")}</span>
           <div>
@@ -356,14 +357,14 @@ export function CaseCard({
                 </VerticalCutReveal>
               )}
             </h3>
-            <p className="font-body text-[17px] md:text-[19px] text-white/40 min-h-[3em]">{cs.tagline}</p>
+            <p className="font-body text-[17px] md:text-[19px] text-white/55 min-h-[3em]">{cs.tagline}</p>
           </div>
           <div className="flex justify-between items-end border-t border-white/10 pt-6">
             <div>
-              <p className="font-body text-[12px] text-white/40 font-bold uppercase tracking-[0.2em] leading-snug mb-1">Role</p>
+              <p className="font-body text-[12px] text-white/55 font-bold uppercase tracking-[0.2em] leading-snug mb-1">Role</p>
               <p className="font-body text-[14px] md:text-[16px] text-white/60">{cs.role}</p>
             </div>
-            <div className="text-white/30 group-hover:text-white transition-colors">View Case</div>
+            <div className="text-white/50 group-hover:text-white transition-colors">View Case</div>
           </div>
         </div>
       </motion.div>
@@ -419,15 +420,15 @@ export function ThinksmartStory({
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="flex items-center justify-between mb-16 pb-10 border-b border-white/10"
+        className="flex flex-wrap items-center justify-between gap-x-6 gap-y-8 mb-16 pb-10 border-b border-white/10"
       >
         <div>
           <span className="font-body text-[12px] font-bold uppercase tracking-[0.3em] mb-4 block" style={{ color: cs.color }}>{cs.role}</span>
-          <h3 className="font-heading text-5xl md:text-8xl font-bold text-white tracking-tighter">
+          <h1 className="font-heading text-5xl md:text-8xl font-bold text-white tracking-tighter">
             <VerticalCutReveal splitBy="characters" staggerDuration={0.02} transition={{ type: "spring", stiffness: 150, damping: 20, delay: 0.1 }}>
               {cs.company}
             </VerticalCutReveal>
-          </h3>
+          </h1>
         </div>
         <button onClick={onBack} className="group relative px-8 py-3 rounded-full border border-white/10 overflow-hidden transition-all">
           <div className="absolute inset-0 bg-white/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
@@ -446,7 +447,7 @@ export function ThinksmartStory({
         </div>
       ) : null}
 
-      <div className="grid lg:grid-cols-[240px_1fr] gap-12 md:gap-24">
+      <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-12 md:gap-24">
         {/* SIDEBAR - HUD CONTROL PANEL */}
         <aside className="hidden lg:block">
           <div className="sticky top-32">
@@ -454,9 +455,9 @@ export function ThinksmartStory({
             <div className="mb-10 px-6">
                <div className="flex items-center gap-3 mb-2">
                   <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                  <span className="font-mono text-[9px] text-white font-black tracking-[0.4em] uppercase">Status: Live_Sync</span>
+                  <span className="font-mono text-[9px] text-white font-black tracking-[0.4em] uppercase">Case study</span>
                </div>
-               <div className="font-mono text-[7px] text-white/20 uppercase tracking-[0.5em]">Session_ID: {cs.id.toUpperCase()}_042</div>
+               <div className="font-body text-[14px] text-white/60">{cs.company}</div>
             </div>
 
             <div className="relative flex flex-col gap-1 pl-6 border-l border-white/5">
@@ -496,7 +497,7 @@ export function ThinksmartStory({
                       </span>
                       <span className={cn(
                         "font-heading text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300",
-                        isActive ? "text-white translate-x-1" : "text-white/30 group-hover:text-white/60"
+                        isActive ? "text-white translate-x-1" : "text-white/50 group-hover:text-white/60"
                       )}>
                         {s.label || s.title}
                       </span>
@@ -508,18 +509,17 @@ export function ThinksmartStory({
             
             {/* System Info Box */}
             <div className="mt-20 p-8 bg-[#080808] border border-white/5 relative overflow-hidden group">
-               <div className="absolute top-0 right-0 p-3 font-mono text-[6px] text-white/10 uppercase tracking-widest">System_Meta</div>
                <div className="absolute top-0 left-0 w-1 h-full bg-accent/20 group-hover:bg-accent transition-colors" />
                
                <div className="space-y-6 relative z-10">
                   <div>
-                    <span className="font-mono text-[9px] text-white/20 block mb-2 uppercase tracking-widest">Project Duration</span>
+                    <span className="font-mono text-[11px] text-white/55 block mb-2 uppercase tracking-widest">Project Duration</span>
                     <span className="text-[14px] text-white font-black italic uppercase tracking-tight">{cs.duration}</span>
                   </div>
                   <div>
-                    <span className="font-mono text-[9px] text-white/20 block mb-2 uppercase tracking-widest">Network Access</span>
+                    <span className="font-mono text-[11px] text-white/55 block mb-2 uppercase tracking-widest">Website</span>
                     <a href={cs.website} target="_blank" rel="noopener" className="group/link inline-flex items-center gap-2 text-[12px] text-accent font-bold uppercase tracking-widest hover:text-white transition-colors">
-                      Visit Live System
+                      Visit website
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
                         <path d="M7 17L17 7M17 7H7M17 7V17" />
                       </svg>
@@ -531,7 +531,7 @@ export function ThinksmartStory({
         </aside>
 
         {/* CONTENT */}
-        <main className="pb-32">
+        <main className="min-w-0 pb-32">
           {cs.sections.map((s: CaseStudySection, i: number) => (
             <div key={s.id} className="mb-32 md:mb-56 last:mb-0">
               <StorySection section={s} caseColor={cs.color} isLast={i === cs.sections.length - 1} onImageClick={(idx) => setLightbox({ images: s.galleryImages || [], index: idx })} />
@@ -550,7 +550,7 @@ export function MarqueeStrip({ color }: { color: string }) {
     <div className="relative w-full overflow-hidden py-6 border-y border-white/5">
       <motion.div animate={{ x: ["0%", "-50%"] }} transition={{ duration: 18, ease: "linear", repeat: Infinity }} className="flex gap-10 whitespace-nowrap">
         {[...items, ...items].map((item, i) => (
-          <span key={i} className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-white/40 flex items-center gap-3">
+          <span key={i} className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-white/55 flex items-center gap-3">
             {item}<span className="w-1 h-1 rounded-full" style={{ backgroundColor: color }} />
           </span>
         ))}
@@ -576,12 +576,12 @@ export function DreamTalentStory({
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
         <div>
           <span className="px-4 py-1.5 rounded-full border border-white/20 text-[12px] font-bold uppercase tracking-[0.2em] mb-4 inline-block" style={{ color: cs.color }}>{cs.role}</span>
-          <h2 className="font-heading text-6xl md:text-9xl font-bold text-white mb-4">
+          <h1 className="font-heading text-6xl md:text-9xl font-bold text-white mb-4">
             <VerticalCutReveal splitBy="characters" staggerDuration={0.02} transition={{ type: "spring", stiffness: 150, damping: 20, delay: 0.1 }}>
               {cs.company}
             </VerticalCutReveal>
-          </h2>
-          <p className="font-body text-[17px] md:text-[19px] leading-[1.8] text-white/40 max-w-2xl">{cs.description}</p>
+          </h1>
+          <p className="font-body text-[17px] md:text-[19px] leading-[1.8] text-white/55 max-w-2xl">{cs.description}</p>
         </div>
         <button onClick={onBack} className="px-6 py-2.5 rounded-full border border-white/10 hover:bg-white/5 transition-all text-[12px] font-bold uppercase tracking-[0.2em] text-white/60">Back</button>
       </div>

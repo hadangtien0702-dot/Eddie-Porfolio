@@ -43,12 +43,12 @@ export function ZAxisTunnelGallery({
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
         <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#ffffff15] via-transparent to-transparent" />
         <div className="absolute inset-10 border border-white/5 z-0 pointer-events-none rounded-[2rem] hidden md:block" />
-        <div className="absolute bottom-[10vh] left-1/2 -translate-x-1/2 px-6 py-2 rounded-full border border-white/10 bg-black/60 backdrop-blur-xl shadow-2xl flex items-center gap-3 z-50 pointer-events-none">
+        <div className="absolute bottom-[10vh] left-1/2 -translate-x-1/2 px-6 py-2 rounded-full border border-white/10 bg-black/60 backdrop-blur-xl shadow-2xl flex items-center gap-3 whitespace-nowrap z-50 pointer-events-none">
           <span
             className="w-2 h-2 rounded-full animate-pulse"
             style={{ backgroundColor: color, boxShadow: `0 0 10px ${color}` }}
           />
-          <span className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-white/40">
+          <span className="font-body text-[12px] font-bold uppercase tracking-[0.2em] text-white/55">
             Scroll to Fly Through
           </span>
         </div>
@@ -321,7 +321,7 @@ export function ProductLineShowcase({
                   <span className="w-1.5 h-1.5 rounded-full opacity-60" style={{ backgroundColor: color }} />
                   <span className="font-mono text-[12px] uppercase tracking-[0.2em] font-bold" style={{ color }}>SEC_0{idx + 1}</span>
                 </div>
-                <span className="font-heading text-[12px] font-bold text-white/40 tracking-[0.2em] uppercase">{labels[idx % labels.length]}</span>
+                <span className="font-heading text-[12px] font-bold text-white/55 tracking-[0.2em] uppercase">{labels[idx % labels.length]}</span>
               </div>
               <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center opacity-0 group-hover/card:opacity-100 transition-all duration-500 bg-white/5 scale-75 group-hover/card:scale-100">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -593,7 +593,7 @@ export function CreativeGallery({
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             
             <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-              <span className="font-mono text-[9px] text-white/40 uppercase tracking-widest block mb-1">{item.platform}</span>
+              <span className="font-mono text-[9px] text-white/55 uppercase tracking-widest block mb-1">{item.platform}</span>
               <p className="font-body text-[11px] font-bold text-white leading-tight truncate">{item.caption}</p>
             </div>
 

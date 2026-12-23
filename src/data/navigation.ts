@@ -4,7 +4,7 @@
 
 export const navItems = [
   { label: "Overview", href: "#overview" },
-  { label: "Video Editor", href: "#work" },
+  { label: "Films", href: "#films" },
   { label: "Design", href: "#design" },
   { label: "A.I Flow", href: "#ai" },
   { label: "Studio", href: "#studio" },

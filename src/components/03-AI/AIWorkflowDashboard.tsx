@@ -154,7 +154,7 @@ export default function AIWorkflowDashboard() {
                   <div 
                     className={cn(
                       "w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-500 overflow-hidden",
-                      activeStep === step.id ? "bg-accent text-white scale-110 shadow-[0_0_20px_rgba(255,64,0,0.4)]" : "bg-white/5 text-white/40"
+                      activeStep === step.id ? "bg-accent text-white scale-110 shadow-[0_0_20px_rgba(255,64,0,0.4)]" : "bg-white/5 text-white/55"
                     )}
                     style={activeStep === step.id ? { backgroundColor: step.color } : {}}
                   >
@@ -165,7 +165,7 @@ export default function AIWorkflowDashboard() {
                     <span className="font-mono text-[10px] uppercase tracking-[0.3em] opacity-40 mb-1">{step.subtitle}</span>
                     <h3 className={cn(
                       "font-heading text-xl md:text-2xl font-bold transition-colors duration-500",
-                      activeStep === step.id ? "text-white" : "text-white/40 group-hover:text-white/60"
+                      activeStep === step.id ? "text-white" : "text-white/55 group-hover:text-white/60"
                     )}>
                       {step.title}
                     </h3>
@@ -220,7 +220,7 @@ export default function AIWorkflowDashboard() {
 
                 <div className="space-y-8">
                   <div>
-                    <h4 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/30 mb-4">Core Capabilities</h4>
+                    <h4 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50 mb-4">Core Capabilities</h4>
                     <div className="flex flex-col gap-3">
                       {currentStep.details.map((detail, i) => (
                         <div key={i} className="flex items-center gap-3">
@@ -232,10 +232,10 @@ export default function AIWorkflowDashboard() {
                   </div>
 
                   <div>
-                    <h4 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/30 mb-4">Tech Stack</h4>
+                    <h4 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50 mb-4">Tech Stack</h4>
                     <div className="flex flex-wrap gap-2">
                       {currentStep.tech.map((t, i) => (
-                        <span key={i} className="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[10px] text-white/40 uppercase tracking-widest">
+                        <span key={i} className="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[10px] text-white/55 uppercase tracking-widest">
                           {t}
                         </span>
                       ))}

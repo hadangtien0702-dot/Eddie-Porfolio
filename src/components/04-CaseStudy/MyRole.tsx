@@ -88,7 +88,7 @@ export function MyRole() {
     >
       {/* ─── Cinematic Atmosphere ─── */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay" />
+        <div className="absolute inset-0 opacity-[0.03] bg-[url('/noise.svg')] mix-blend-overlay" />
         
         <motion.div 
           animate={{ opacity: [0.1, 0.2, 0.1], scale: [1, 1.1, 1] }}
@@ -164,7 +164,7 @@ export function MyRole() {
             >
               <div className="flex items-center gap-2 mb-4">
                 <Activity className="w-3 h-3 text-orange-500 animate-pulse" />
-                <span className="font-mono text-[9px] text-white/40 uppercase tracking-widest">Media_Team_Lead</span>
+                <span className="font-mono text-[9px] text-white/55 uppercase tracking-widest">Media_Team_Lead</span>
               </div>
               <div className="flex gap-1 items-end h-8">
                 {[...Array(12)].map((_, i) => (
@@ -184,8 +184,8 @@ export function MyRole() {
               className="absolute bottom-0 right-0 w-64 p-6 border-r-2 border-b-2 border-white/10 text-right backdrop-blur-md bg-white/[0.01]"
             >
               <div className="flex items-center justify-end gap-2 mb-2">
-                <span className="font-mono text-[9px] text-white/40 uppercase tracking-widest">Ads_Performance_Hub</span>
-                <Cpu className="w-3 h-3 text-white/40" />
+                <span className="font-mono text-[9px] text-white/55 uppercase tracking-widest">Ads_Performance_Hub</span>
+                <Cpu className="w-3 h-3 text-white/55" />
               </div>
               <div className="text-[32px] font-heading font-bold text-white/80 leading-none">98.4<span className="text-[14px] ml-1 opacity-40">%</span></div>
               <div className="mt-4 flex justify-end gap-2">
@@ -193,7 +193,7 @@ export function MyRole() {
                   <motion.div animate={{ width: ["20%", "85%"] }} transition={{ duration: 4, repeat: Infinity }} className="h-full bg-white/40" />
                 </div>
               </div>
-              <div className="mt-2 font-mono text-[9px] text-white/30 tracking-widest">CONVERSION_STABLE</div>
+              <div className="mt-2 font-mono text-[9px] text-white/50 tracking-widest">CONVERSION_STABLE</div>
             </motion.div>
           </div>
 
@@ -357,7 +357,7 @@ export function MyRole() {
                     {card.title}
                   </h3>
                   
-                  <p className="font-body text-base text-white/30 leading-relaxed mb-8 max-w-[52ch] group-hover:text-white/60 transition-colors">
+                  <p className="font-body text-base text-white/50 leading-relaxed mb-8 max-w-[52ch] group-hover:text-white/60 transition-colors">
                     {card.text}
                   </p>
                   </div>

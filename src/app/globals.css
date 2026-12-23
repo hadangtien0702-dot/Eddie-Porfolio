@@ -205,3 +205,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-spin { animation: none; }
 }
+
+/* ─── Giảm chuyển động: tắt các hiệu ứng CSS chạy lặp (animate-ping, animate-pulse...) ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

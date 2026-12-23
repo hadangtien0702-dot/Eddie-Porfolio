@@ -70,7 +70,7 @@ export default function SocialGrid({
               Drives <br/>
               <span className="text-accent italic">Everything.</span>
             </h2>
-            <p className="font-body text-white/50 max-w-lg mt-10 text-xl leading-relaxed">
+            <p className="font-body text-white/60 max-w-lg mt-10 text-xl leading-relaxed">
               High-performance video content built for acquisition, retention, and brand growth across paid and organic channels.
             </p>
 
@@ -82,7 +82,7 @@ export default function SocialGrid({
                   </div>
                   <div>
                     <div className="text-3xl font-heading font-black tracking-tight group-hover:text-accent transition-colors"><Counter value={50} />M+</div>
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-white/30">Total Impressions</div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-white/50">Total Impressions</div>
                   </div>
                </div>
                <div className="flex items-center gap-5 group">
@@ -91,7 +91,7 @@ export default function SocialGrid({
                   </div>
                   <div>
                     <div className="text-3xl font-heading font-black tracking-tight group-hover:text-accent transition-colors"><Counter value={120} />+</div>
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-white/30">Campaigns</div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-white/50">Campaigns</div>
                   </div>
                </div>
                <div className="flex items-center gap-5 group">
@@ -100,7 +100,7 @@ export default function SocialGrid({
                   </div>
                   <div>
                     <div className="text-3xl font-heading font-black tracking-tight group-hover:text-accent transition-colors"><Counter value={88} />%</div>
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-white/30">Retention Rate</div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-white/50">Retention Rate</div>
                   </div>
                </div>
             </div>
@@ -154,7 +154,7 @@ export default function SocialGrid({
                 key={f}
                 onClick={() => setActiveFilter(f)}
                 className={`relative font-heading text-[13px] md:text-[15px] font-black tracking-[0.2em] uppercase transition-all duration-300 pb-3 whitespace-nowrap
-                  ${activeFilter === f ? 'text-accent scale-110 translate-x-1' : 'text-white/30 hover:text-white/70 hover:scale-105'}`}
+                  ${activeFilter === f ? 'text-accent scale-110 translate-x-1' : 'text-white/50 hover:text-white/70 hover:scale-105'}`}
               >
                 {f}
                 {activeFilter === f && (
@@ -164,7 +164,7 @@ export default function SocialGrid({
             ))}
          </div>
 
-         <div className="flex items-center gap-6 text-[13px] font-mono text-white/30 tracking-widest uppercase">
+         <div className="flex items-center gap-6 text-[13px] font-mono text-white/50 tracking-widest uppercase">
             <span className="opacity-60">Sort By:</span>
             <button className="flex items-center gap-3 text-white font-black group px-4 py-2 bg-white/5 rounded-lg border border-white/5 hover:border-accent/40 transition-all">
                <span className="text-sm">Latest</span>
@@ -252,7 +252,7 @@ export default function SocialGrid({
                         <div className="flex items-center gap-4 mt-2">
                            <div className="flex items-center gap-1.5">
                               <div className="w-1 h-1 rounded-full bg-white/20" />
-                              <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest">{video.brand}</span>
+                              <span className="text-[10px] font-mono text-white/55 uppercase tracking-widest">{video.brand}</span>
                            </div>
                         </div>
                       </div>
@@ -271,7 +271,7 @@ export default function SocialGrid({
                    {/* Tags Row */}
                    <div className={`flex flex-wrap gap-2 mt-2 ${isVertical ? 'hidden sm:flex' : 'flex'}`}>
                       {video.tags.slice(0, 2).map(tag => (
-                        <span key={tag} className="px-2 py-1 bg-white/[0.03] border border-white/5 rounded text-[9px] font-mono uppercase tracking-wider text-white/30 group-hover:text-white/50 transition-colors">
+                        <span key={tag} className="px-2 py-1 bg-white/[0.03] border border-white/5 rounded text-[9px] font-mono uppercase tracking-wider text-white/50 group-hover:text-white/50 transition-colors">
                            {tag}
                         </span>
                       ))}

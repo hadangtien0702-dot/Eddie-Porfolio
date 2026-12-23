@@ -71,7 +71,7 @@ function VideoCard({ video }: { video: VideoPostItem }) {
           </div>
           <div className="flex gap-2">
             {video.tags.map(tag => (
-               <span key={tag} className="text-[10px] font-body text-white/50 border border-white/20 rounded px-1.5 py-0.5">{tag}</span>
+               <span key={tag} className="text-[10px] font-body text-white/60 border border-white/20 rounded px-1.5 py-0.5">{tag}</span>
             ))}
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function VideoEditorPage() {
         <div className="absolute top-0 left-0 right-0 z-50 p-6 md:p-10 flex justify-between items-center">
           <Link
             href="/#work"
-            className="inline-flex items-center gap-2 font-body text-sm text-white/50 hover:text-white transition-colors bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10"
+            className="inline-flex items-center gap-2 font-body text-sm text-white/60 hover:text-white transition-colors bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10"
           >
             <ChevronLeft size={16} /> Back to Work
           </Link>

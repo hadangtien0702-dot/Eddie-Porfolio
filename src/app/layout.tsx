@@ -8,6 +8,8 @@ import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/ui/SmoothScroll";
+import { SITE_URL, trang } from "@/data/seo";
+import { contactData } from "@/data/contact";
 
 // ─── Heading Font: Be Vietnam Pro (Google Fonts) ───
 const beVietnam = Be_Vietnam_Pro({
@@ -81,10 +83,27 @@ const instrumentSerif = localFont({
 });
 
 // ─── SEO Metadata ───
+const moTa =
+  "Creative production lead in Ho Chi Minh City. Performance video, paid creative and AI-assisted production: 100% of marketing leads from video, CPA down 66%.";
+
 export const metadata: Metadata = {
-  title: "Eddie — Creative Video Strategist",
-  description:
-    "Portfolio of Eddie — Creative Video Strategist specializing in performance marketing, paid funnels, and organic growth.",
+  ...trang("Ha Dang Tien (Eddie) | Creative Production Team Lead", moTa, "/"),
+  metadataBase: new URL(SITE_URL),
+};
+
+// Dữ liệu cho Google hiểu đây là trang của ai
+const nguoi = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Ha Dang Tien",
+  alternateName: "Eddie",
+  jobTitle: "Creative Production Team Lead",
+  url: SITE_URL,
+  image: `${SITE_URL}/og.jpg`,
+  email: `mailto:${contactData.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Ho Chi Minh City", addressCountry: "VN" },
+  knowsAbout: ["Performance video", "Creative direction", "Video editing", "AI video production", "Paid social creative"],
+  sameAs: [...contactData.socials.map((x) => x.href), "https://cv-media-lead.vercel.app/"],
 };
 
 export default function RootLayout({
@@ -93,9 +112,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className={`${beVietnam.variable} ${interDisplay.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${beVietnam.variable} ${interDisplay.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <body className="antialiased bg-[#050505] text-white overflow-x-hidden min-h-screen relative" suppressHydrationWarning>
-        
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(nguoi) }} />
+
         {/* ─── Global Tech Motif Background ─── */}
         <div className="no-print print:hidden fixed inset-0 pointer-events-none z-[-10]">
           <div 

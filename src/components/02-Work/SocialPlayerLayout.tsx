@@ -157,7 +157,7 @@ export default function SocialPlayerLayout({
             ) : (
               /* --- PERFORMANCE DATA VIEW --- */
               <div className="flex flex-col gap-2 group cursor-default">
-                <span className="font-mono text-[10px] text-white/40 uppercase tracking-widest flex items-center gap-2 group-hover:text-accent/80 transition-colors duration-300">
+                <span className="font-mono text-[10px] text-white/55 uppercase tracking-widest flex items-center gap-2 group-hover:text-accent/80 transition-colors duration-300">
                   <TrendingUp size={14} className="text-accent group-hover:animate-pulse" />
                   Total Views
                 </span>
@@ -193,7 +193,7 @@ export default function SocialPlayerLayout({
                          <div className="absolute w-1.5 h-1.5 bg-white rounded-full shadow-[0_0_5px_rgba(255,255,255,1)] z-10" />
                       </div>
                       <div className="flex flex-col">
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-white/40 mb-0.5 group-hover/item:text-accent/80 transition-colors">Visual Tone</span>
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-white/55 mb-0.5 group-hover/item:text-accent/80 transition-colors">Visual Tone</span>
                         <span className="font-sans text-base font-bold text-white/90 group-hover/item:text-white transition-colors">Color Grading</span>
                       </div>
                     </motion.div>
@@ -210,7 +210,7 @@ export default function SocialPlayerLayout({
                         </svg>
                       </div>
                       <div className="flex flex-col">
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-white/40 mb-0.5 group-hover/item:text-accent/80 transition-colors">Motion Flow</span>
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-white/55 mb-0.5 group-hover/item:text-accent/80 transition-colors">Motion Flow</span>
                         <span className="font-sans text-base font-bold text-white/90 group-hover/item:text-white transition-colors">Speed Ramping</span>
                       </div>
                     </motion.div>
@@ -223,7 +223,7 @@ export default function SocialPlayerLayout({
                         <div className="absolute w-7 h-7 border border-white/60 bg-white/20 rounded-[4px] transform -rotate-x-12 rotate-y-12 translate-z-4 -translate-y-1.5 animate-[pulse_4s_ease-in-out_infinite] group-hover/item:!-translate-y-2.5 group-hover/item:!translate-x-1.5 transition-transform duration-500 z-20" />
                       </div>
                       <div className="flex flex-col">
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-white/40 mb-0.5 group-hover/item:text-accent/80 transition-colors">Compositing</span>
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-white/55 mb-0.5 group-hover/item:text-accent/80 transition-colors">Compositing</span>
                         <span className="font-sans text-base font-bold text-white/90 group-hover/item:text-white transition-colors">VFX Layers</span>
                       </div>
                     </motion.div>
@@ -243,7 +243,7 @@ export default function SocialPlayerLayout({
                         @keyframes flow-noise { to { stroke-dashoffset: -12; } }
                       `}} />
                       <div className="flex flex-col">
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-white/40 mb-0.5 group-hover/item:text-accent/80 transition-colors">Immersive</span>
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-white/55 mb-0.5 group-hover/item:text-accent/80 transition-colors">Immersive</span>
                         <span className="font-sans text-base font-bold text-white/90 group-hover/item:text-white transition-colors">Sound Design</span>
                       </div>
                     </motion.div>
@@ -267,7 +267,7 @@ export default function SocialPlayerLayout({
                          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-accent/10 to-transparent" />
                       </div>
                       <div className="flex flex-col">
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-white/40 mb-0.5 group-hover/item:text-accent/80 transition-colors">Audio Process</span>
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-white/55 mb-0.5 group-hover/item:text-accent/80 transition-colors">Audio Process</span>
                         <span className="font-sans text-base font-bold text-white/90 group-hover/item:text-white transition-colors">Voice Enhance</span>
                       </div>
                     </motion.div>
@@ -296,7 +296,7 @@ export default function SocialPlayerLayout({
                          </div>
                       </div>
                       <div className="flex flex-col">
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-white/40 mb-0.5 group-hover/item:text-accent/80 transition-colors">Motion Graph</span>
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-white/55 mb-0.5 group-hover/item:text-accent/80 transition-colors">Motion Graph</span>
                         <span className="font-sans text-base font-bold text-white/90 group-hover/item:text-white transition-colors">Elements Asset</span>
                       </div>
                     </motion.div>
@@ -305,7 +305,7 @@ export default function SocialPlayerLayout({
                  /* --- INTERACTION GRID FOR PERFORMANCE --- */
                  <div className="grid grid-cols-2 gap-x-12 gap-y-10">
                     <div className="flex flex-col gap-1 group cursor-default hover:bg-white/5 p-2 -m-2 rounded-xl transition-all duration-300">
-                      <div className="flex items-center gap-2 text-white/40 mb-1 group-hover:text-white/80 transition-colors">
+                      <div className="flex items-center gap-2 text-white/55 mb-1 group-hover:text-white/80 transition-colors">
                         <Heart size={14} className="text-accent fill-accent/20 group-hover:fill-accent group-hover:scale-125 transition-all duration-300" />
                         <span className="font-mono text-[9px] uppercase tracking-widest">Likes</span>
                       </div>
@@ -313,7 +313,7 @@ export default function SocialPlayerLayout({
                     </div>
                     
                     <div className="flex flex-col gap-1 group cursor-default hover:bg-white/5 p-2 -m-2 rounded-xl transition-all duration-300">
-                      <div className="flex items-center gap-2 text-white/40 mb-1 group-hover:text-white/80 transition-colors">
+                      <div className="flex items-center gap-2 text-white/55 mb-1 group-hover:text-white/80 transition-colors">
                         <MessageCircle size={14} className="text-accent fill-accent/20 group-hover:fill-accent group-hover:scale-125 transition-all duration-300" />
                         <span className="font-mono text-[9px] uppercase tracking-widest">Comments</span>
                       </div>
@@ -321,7 +321,7 @@ export default function SocialPlayerLayout({
                     </div>
 
                     <div className="flex flex-col gap-1 group cursor-default hover:bg-white/5 p-2 -m-2 rounded-xl transition-all duration-300">
-                      <div className="flex items-center gap-2 text-white/40 mb-1 group-hover:text-white/80 transition-colors">
+                      <div className="flex items-center gap-2 text-white/55 mb-1 group-hover:text-white/80 transition-colors">
                         <Bookmark size={14} className="text-accent fill-accent/20 group-hover:fill-accent group-hover:scale-125 transition-all duration-300" />
                         <span className="font-mono text-[9px] uppercase tracking-widest">Saves</span>
                       </div>
@@ -329,7 +329,7 @@ export default function SocialPlayerLayout({
                     </div>
 
                     <div className="flex flex-col gap-1 group cursor-default hover:bg-white/5 p-2 -m-2 rounded-xl transition-all duration-300">
-                      <div className="flex items-center gap-2 text-white/40 mb-1 group-hover:text-white/80 transition-colors">
+                      <div className="flex items-center gap-2 text-white/55 mb-1 group-hover:text-white/80 transition-colors">
                         <Share2 size={14} className="text-accent group-hover:scale-125 transition-all duration-300" />
                         <span className="font-mono text-[9px] uppercase tracking-widest">Shares</span>
                       </div>
@@ -342,7 +342,7 @@ export default function SocialPlayerLayout({
 
           {selectedVideo.stats.leads && (
             <div className="flex flex-col gap-1 border-t border-white/10 pt-6">
-              <span className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Total Leads</span>
+              <span className="font-mono text-[10px] text-white/55 uppercase tracking-widest">Total Leads</span>
               <span className="font-sans text-4xl font-black text-transparent bg-clip-text bg-gradient-to-br from-accent to-accent/60 tracking-tighter drop-shadow-md">+{selectedVideo.stats.leads}</span>
             </div>
           )}
@@ -356,11 +356,11 @@ export default function SocialPlayerLayout({
               className="flex flex-wrap gap-x-12 gap-y-6 pt-8 border-t border-white/10"
           >
               <div className="flex flex-col gap-1.5 group cursor-default">
-                <span className="text-white/40 font-mono text-[10px] uppercase tracking-widest">Channel</span>
+                <span className="text-white/55 font-mono text-[10px] uppercase tracking-widest">Channel</span>
                 <span className="font-sans text-sm text-white/90 font-bold group-hover:text-white transition-colors">{selectedVideo.brand}</span>
               </div>
               <div className="flex flex-col gap-1.5 group cursor-default">
-                <span className="text-white/40 font-mono text-[10px] uppercase tracking-widest">Role</span>
+                <span className="text-white/55 font-mono text-[10px] uppercase tracking-widest">Role</span>
                 <span className="font-sans text-sm text-white/90 font-bold group-hover:text-white transition-colors">{selectedVideo.role}</span>
               </div>
           </motion.div>
@@ -447,7 +447,7 @@ export default function SocialPlayerLayout({
             ) : (
               /* FALLBACK IFRAME (If user provides tiktok link instead of mp4) */
               <div className="relative w-full h-full flex items-center justify-center">
-                <p className="absolute text-center px-4 text-xs text-white/40 z-0 font-sans">
+                <p className="absolute text-center px-4 text-xs text-white/55 z-0 font-sans">
                   Loading TikTok Web View...<br/>(Dùng file .mp4 để bật giao diện Native Premium)
                 </p>
                 <iframe

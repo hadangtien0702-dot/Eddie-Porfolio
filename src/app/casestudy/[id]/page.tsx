@@ -29,7 +29,7 @@ export default function CaseStudyPage({ params }: { params: Promise<{ id: string
   }
 
   return (
-    <main className="min-h-screen bg-primary text-white">
+    <main className="min-h-screen overflow-x-clip bg-primary text-white">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-24">
         {cs.id === "dreamtalent" ? (
           <DreamTalentStory cs={cs} onBack={() => router.push("/")} />

@@ -53,7 +53,7 @@ export const socialPostHeading = {
 };
 
 // ─── Dummy Avatar ───
-const EDDIE_AVATAR = "https://images.unsplash.com/photo-1542596594-649edbc13630?q=80&w=200&auto=format&fit=crop";
+const EDDIE_AVATAR = "/images/01-Overview/eddie-avatar.webp"; // trước 23/12/2026 là ảnh người lạ trên Unsplash
 
 export const socialPosts: SocialPostItem[] = [
   {

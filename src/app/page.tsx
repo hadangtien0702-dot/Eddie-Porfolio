@@ -4,6 +4,7 @@
 
 import Navigation from "@/components/00-Navigation/Navigation";
 import Overview from "@/components/01-Overview/Overview";
+import WorkFilms from "@/components/02-Work/WorkFilms";
 import WorkVideoShowcase from "@/components/02-Work/WorkVideoShowcase";
 import WorkSocial from "@/components/02-Work/WorkSocial";
 import WorkAI from "@/components/02-Work/WorkAI";
@@ -21,6 +22,9 @@ export default function Home() {
       <div className="relative">
         {/* Overview: Tôi là ai */}
         <Overview />
+
+        {/* Films: Promer + motion study, rạp phim cong (components/02-Work/WorkFilms.tsx) */}
+        <WorkFilms />
 
         {/* Work: video showcase mẫu 9 (components/02-Work/WorkVideoShowcase.tsx) */}
         <WorkVideoShowcase />

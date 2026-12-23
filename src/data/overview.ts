@@ -78,7 +78,7 @@ export const heroContent = {
 export const heroStats = [
   { value: "-66%", label: "CPA reduction" },
   { value: "100%", label: "Video-sourced leads" },
-  { value: "10x", label: "Production velocity" },
+  { value: "3x", label: "Content output" },
 ];
 
 // ─── Vòng thẻ 3D quay quanh ảnh chân dung ───
@@ -92,7 +92,7 @@ export const heroOrbit: OrbitItem[] = [
   { kind: "image", angle: -128, src: "/images/04-Services/motion-graphics.jpg" },
   { kind: "video", angle: -64, src: "/videos/socials/creative-2.mp4" },
   { kind: "label", angle: -34, icon: "clapperboard", title: "Video Editing", text: "Hook-first short-form." },
-  { kind: "label", angle: 32, icon: "sparkles", title: "AI Flow", text: "10x faster production." },
+  { kind: "label", angle: 32, icon: "sparkles", title: "AI Flow", text: "3x output, 60% lower cost." },
   { kind: "video", angle: 62, src: "/videos/socials/creative-5.mp4" },
   { kind: "image", angle: 128, src: "/images/04-Services/video-strategy.jpg" },
 ];
@@ -108,7 +108,7 @@ export const heroRibbon = {
     { value: "$6.2M", label: "Peak Revenue" },
     { value: "-66%", label: "CPA Reduction" },
     { value: "100%", label: "Video-Sourced Leads" },
-    { value: "10x", label: "Production Velocity" },
+    { value: "3x", label: "Content Output" },
   ],
   latestWork: {
     label: "Latest Case Study",
@@ -123,8 +123,8 @@ export const heroRibbon = {
   visorText: "VIDEO STRATEGIST",
   // 3 thẻ dịch vụ bên phải
   services: [
-    { icon: "clapperboard", title: "Video Editing", text: "Hook-first short-form that converts.", href: "#work" },
-    { icon: "sparkles", title: "AI Production", text: "10x faster content pipeline.", href: "#ai" },
+    { icon: "clapperboard", title: "Video Editing", text: "Hook-first short-form that converts.", href: "#films" },
+    { icon: "sparkles", title: "AI Production", text: "3x output, 60% lower cost.", href: "#ai" },
     { icon: "chart", title: "Performance Growth", text: "More reach. More leads. More revenue.", href: "#case-study" },
   ] as { icon: "clapperboard" | "sparkles" | "chart"; title: string; text: string; href: string }[],
 };

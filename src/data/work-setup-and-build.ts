@@ -168,7 +168,6 @@ export const supplementaryGallery: GalleryItem[] = [
   { src: "/images/services/setup-build/IMG_9500.webp", x: -600, y: 950, rotation: 2 },
   { src: "/images/services/setup-build/IMG_9507.webp", x: -150, y: 1000, rotation: -3 },
   { src: "/images/services/setup-build/IMG_9510.webp", x: 350, y: 1050, rotation: 5 },
-  { src: "/images/services/setup-build/IMG_9513.webp", x: 850, y: 980, rotation: -1 },
   { src: "/images/services/setup-build/IMG_9896.webp", x: 1300, y: 900, rotation: 4 },
   { src: "/images/services/setup-build/IMG_9897.webp", x: -950, y: 250, rotation: -6 },
   { src: "/images/services/setup-build/IMG_9898.webp", x: -1100, y: -200, rotation: 3 },

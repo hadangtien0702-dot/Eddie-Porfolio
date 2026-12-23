@@ -181,7 +181,7 @@ export default function AITimelineEditor() {
                   className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
                  >
                     <div className={cn("w-1.5 h-1.5 rounded-full", isPlaying ? "bg-green-500 animate-pulse" : "bg-red-500")} />
-                    <span className="font-mono text-[10px] text-white/40 uppercase tracking-[0.2em]">{isPlaying ? "Live" : "Paused"}</span>
+                    <span className="font-mono text-[10px] text-white/55 uppercase tracking-[0.2em]">{isPlaying ? "Live" : "Paused"}</span>
                  </button>
               </div>
               
@@ -191,7 +191,7 @@ export default function AITimelineEditor() {
 
               <div className="flex items-center gap-3">
                  <div className={cn("w-1 h-6 transition-colors duration-500", details.accent)} />
-                 <p className="font-mono text-xs text-white/40 max-w-xl leading-relaxed">
+                 <p className="font-mono text-xs text-white/55 max-w-xl leading-relaxed">
                    {details.description}
                  </p>
               </div>
@@ -213,7 +213,7 @@ export default function AITimelineEditor() {
             <div className="flex flex-col gap-4 w-full md:w-auto">
                <div className="p-6 rounded-2xl bg-[#0a0a0a] border border-white/5 shadow-xl relative overflow-hidden group min-w-[240px]">
                   <div className={cn("absolute inset-0 bg-gradient-to-br transition-opacity duration-700", details.glow)} />
-                  <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.3em] mb-3 block">Generated Impact</span>
+                  <span className="font-mono text-[9px] text-white/50 uppercase tracking-[0.3em] mb-3 block">Generated Impact</span>
                   <div className="text-3xl font-black text-white tracking-tighter flex items-center gap-2">
                     {details.impact} <span className={cn("transition-colors duration-500", details.color)}>{details.value}</span>
                   </div>
@@ -345,17 +345,17 @@ export default function AITimelineEditor() {
                <div className={cn("w-8 h-8 rounded-full border border-white/10 flex items-center justify-center transition-all", isPlaying ? "bg-accent shadow-[0_0_20px_rgba(255,64,0,0.3)]" : "bg-white/5")}>
                  {isPlaying ? <div className="w-2 h-3 border-x-2 border-white" /> : <Play className="w-3 h-3 fill-white text-white" />}
                </div>
-               <span className="font-mono text-[10px] text-white/40 uppercase tracking-widest">{isPlaying ? "Pause Engine" : "Resume Engine"}</span>
+               <span className="font-mono text-[10px] text-white/55 uppercase tracking-widest">{isPlaying ? "Pause Engine" : "Resume Engine"}</span>
             </button>
             <div className="h-4 w-px bg-white/5" />
             <div className="flex items-center gap-2">
                <div className={cn("w-2 h-2 rounded-full", isPlaying ? "bg-green-500 animate-pulse" : "bg-red-500")} />
-               <span className="font-mono text-[10px] text-white/40 uppercase">{isPlaying ? "A.I Processing..." : "Pipeline Idle"}</span>
+               <span className="font-mono text-[10px] text-white/55 uppercase">{isPlaying ? "A.I Processing..." : "Pipeline Idle"}</span>
             </div>
          </div>
          <div className="flex items-center gap-3">
-            <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[10px] text-white/40 uppercase">Range: {inPoint.toFixed(0)} - {outPoint.toFixed(0)}</div>
-            <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[10px] text-white/40">FPS: 60.0</div>
+            <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[10px] text-white/55 uppercase">Range: {inPoint.toFixed(0)} - {outPoint.toFixed(0)}</div>
+            <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[10px] text-white/55">FPS: 60.0</div>
          </div>
       </div>
     </div>

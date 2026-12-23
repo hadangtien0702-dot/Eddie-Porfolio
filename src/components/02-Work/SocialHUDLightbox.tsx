@@ -118,7 +118,7 @@ export default function SocialHUDLightbox({ post, onClose }: SocialHUDLightboxPr
                        ))}
                     </div>
                   </div>
-                  <div className="font-mono text-[10px] text-white/40 uppercase tracking-widest bg-black/60 px-3 py-1 rounded-sm border border-white/10 backdrop-blur-md">
+                  <div className="font-mono text-[10px] text-white/55 uppercase tracking-widest bg-black/60 px-3 py-1 rounded-sm border border-white/10 backdrop-blur-md">
                     Frame_{currentIdx + 1}/{images.length}
                   </div>
                </div>
@@ -154,14 +154,14 @@ export default function SocialHUDLightbox({ post, onClose }: SocialHUDLightboxPr
                     <div className="p-4 bg-white/[0.02] border border-white/5 rounded-xl group/stat hover:border-accent/40 transition-colors">
                       <div className="flex items-center gap-2 mb-2">
                         <Activity size={14} className="text-accent group-hover/stat:animate-pulse" />
-                        <span className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Impressions</span>
+                        <span className="font-mono text-[10px] text-white/55 uppercase tracking-widest">Impressions</span>
                       </div>
                       <div className="font-heading text-2xl font-bold text-white">{post.impressions || "Calculating..."}</div>
                     </div>
                     <div className="p-4 bg-white/[0.02] border border-white/5 rounded-xl group/stat hover:border-accent/40 transition-colors">
                       <div className="flex items-center gap-2 mb-2">
                         <Shield size={14} className="text-accent group-hover/stat:animate-pulse" />
-                        <span className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Saves</span>
+                        <span className="font-mono text-[10px] text-white/55 uppercase tracking-widest">Saves</span>
                       </div>
                       <div className="font-heading text-2xl font-bold text-white">{post.saves || "Analyzing..."}</div>
                     </div>
@@ -172,28 +172,28 @@ export default function SocialHUDLightbox({ post, onClose }: SocialHUDLightboxPr
                <div className="flex-1 bg-white/[0.03] border border-white/10 rounded-2xl p-6 backdrop-blur-xl relative flex flex-col">
                   <div className="flex items-center gap-2 mb-6">
                     <Cpu size={14} className="text-accent animate-pulse" />
-                    <span className="font-mono text-[10px] text-white/40 uppercase tracking-[0.2em] font-bold">Metadata_Extraction</span>
+                    <span className="font-mono text-[10px] text-white/55 uppercase tracking-[0.2em] font-bold">Metadata_Extraction</span>
                   </div>
 
                   <div className="space-y-4 font-mono text-[11px]">
                     <div className="flex justify-between items-center py-2 border-b border-white/5">
-                      <span className="text-white/30">CLICK_THROUGH_RATE</span>
+                      <span className="text-white/50">CLICK_THROUGH_RATE</span>
                       <span className="text-accent">{post.ctr || "TBD"}</span>
                     </div>
                     <div className="flex justify-between items-center py-2 border-b border-white/5">
-                      <span className="text-white/30">ENGAGEMENT_RATE</span>
+                      <span className="text-white/50">ENGAGEMENT_RATE</span>
                       <span className="text-white/80">{post.engagementRate || "PENDING"}</span>
                     </div>
                     <div className="flex justify-between items-center py-2 border-b border-white/5">
-                      <span className="text-white/30">ASSET_ID</span>
+                      <span className="text-white/50">ASSET_ID</span>
                       <span className="text-white/80">{post.id.toUpperCase()}</span>
                     </div>
                     <div className="flex justify-between items-center py-2 border-b border-white/5">
-                      <span className="text-white/30">PLATFORM_ORIGIN</span>
+                      <span className="text-white/50">PLATFORM_ORIGIN</span>
                       <span className="text-white/80 uppercase">Instagram_Cloud</span>
                     </div>
                     <div className="flex justify-between items-center py-2 border-b border-white/5">
-                      <span className="text-white/30">TIMESTAMP</span>
+                      <span className="text-white/50">TIMESTAMP</span>
                       <span className="text-white/80">{post.date}</span>
                     </div>
                   </div>

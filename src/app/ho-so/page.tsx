@@ -8,8 +8,13 @@ export const metadata: Metadata = {
   description:
     "Hồ sơ năng lực của Hà Đăng Tiến (Eddie) — video tạo doanh thu, ứng dụng A.I vào sản xuất nội dung, và AiO Studio.",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/ho-so" },
 };
 
 export default function HoSoPage() {
-  return <HoSo />;
+  return (
+    <div lang="vi">
+      <HoSo />
+    </div>
+  );
 }

@@ -241,12 +241,12 @@ export default function WorkSocial() {
                         <div className="flex gap-8 mt-6">
                           <div>
                             <span className="block font-heading text-4xl font-black text-white">{item.views}</span>
-                            <span className="font-mono text-[9px] text-white/40 uppercase tracking-widest">Impressions</span>
+                            <span className="font-mono text-[9px] text-white/55 uppercase tracking-widest">Impressions</span>
                           </div>
                           <div className="w-px bg-white/10" />
                           <div>
                             <span className="block font-heading text-4xl font-black text-white">{item.likes}</span>
-                            <span className="font-mono text-[9px] text-white/40 uppercase tracking-widest">Engagements</span>
+                            <span className="font-mono text-[9px] text-white/55 uppercase tracking-widest">Engagements</span>
                           </div>
                         </div>
                       </motion.div>

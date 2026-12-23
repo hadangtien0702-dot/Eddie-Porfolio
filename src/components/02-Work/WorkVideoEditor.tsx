@@ -803,7 +803,7 @@ export default function WorkVideoEditor() {
  
                         <div className="flex justify-between items-end opacity-60">
                           <span className="font-mono text-white/70 text-[8px] bg-black/60 px-2 py-0.5 rounded border border-white/5"><span className="text-accent font-bold">HOOK</span> 0–3s</span>
-                          <span className="font-mono text-white/40 text-[8px] bg-black/60 px-2 py-0.5 rounded border border-white/5">{activeAsset.duration}</span>
+                          <span className="font-mono text-white/55 text-[8px] bg-black/60 px-2 py-0.5 rounded border border-white/5">{activeAsset.duration}</span>
                         </div>
                       </div>
                     </motion.div>

@@ -40,7 +40,7 @@ export default function Footer() {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group font-body text-[12px] text-white/40 hover:text-white/55 uppercase tracking-[0.2em] transition-colors duration-300 relative"
+                className="group font-body text-[12px] text-white/65 hover:text-white uppercase tracking-[0.2em] transition-colors duration-300 relative"
               >
                 {social.label}
                 <span

@@ -49,7 +49,7 @@ export interface AIStat {
 }
 
 export const aiStats: AIStat[] = [
-  { value: "3×", label: "Content Output" },
+  { value: "3x", label: "Content Output" },
   { value: "60%", label: "Cost Reduction" },
   { value: "5 Languages", label: "Markets Reached" },
 ];

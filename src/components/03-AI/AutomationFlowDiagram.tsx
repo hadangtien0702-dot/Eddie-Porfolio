@@ -147,7 +147,7 @@ export default function AutomationFlowDiagram() {
             </div>
             
             <div className="space-y-4">
-              <p className="font-body text-white/40 text-lg leading-relaxed">
+              <p className="font-body text-white/55 text-lg leading-relaxed">
                 Every tool is connected through a custom N8N orchestrator. 
                 The system operates as a single organism from trend analysis to publishing.
               </p>
@@ -157,12 +157,12 @@ export default function AutomationFlowDiagram() {
             <div className="mt-8 p-6 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-xl">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-3 h-3 text-white/30" />
-                  <span className="font-mono text-[9px] text-white/30 uppercase tracking-widest">System Console</span>
+                  <Terminal className="w-3 h-3 text-white/50" />
+                  <span className="font-mono text-[9px] text-white/50 uppercase tracking-widest">System Console</span>
                 </div>
                 <Activity className="w-3 h-3 text-accent animate-pulse" />
               </div>
-              <div className="space-y-2 font-mono text-[10px] text-white/50">
+              <div className="space-y-2 font-mono text-[10px] text-white/60">
                 <AnimatePresence mode="popLayout">
                   {logs.map((log, i) => (
                     <motion.div
@@ -244,12 +244,12 @@ export default function AutomationFlowDiagram() {
                     : "bg-white/[0.03] border-white/10 hover:border-white/20"
                   }`}
                 >
-                  <div className={`p-2 rounded-xl transition-colors ${activeNode === node.id ? "text-accent bg-accent/10" : "text-white/30 bg-white/5"}`}>
+                  <div className={`p-2 rounded-xl transition-colors ${activeNode === node.id ? "text-accent bg-accent/10" : "text-white/50 bg-white/5"}`}>
                     {node.icon}
                   </div>
                   <div className="text-center">
                     <div className="font-heading text-[10px] font-black tracking-widest text-white">{node.label}</div>
-                    <div className="font-mono text-[8px] text-white/30 uppercase tracking-tighter">{node.sublabel}</div>
+                    <div className="font-mono text-[8px] text-white/50 uppercase tracking-tighter">{node.sublabel}</div>
                   </div>
 
                   {/* Tooltip-like Info */}

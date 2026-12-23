@@ -166,7 +166,7 @@ export default function VideoCarousel3D({
                   key={cat}
                   onClick={() => { setActiveCategory(cat); setActiveIndex(0); }}
                   className={`px-6 py-2 rounded-full font-body text-[11px] font-bold uppercase tracking-widest transition-all duration-300 ${
-                    activeCategory === cat ? "bg-white text-black shadow-lg" : "text-white/40 hover:text-white"
+                    activeCategory === cat ? "bg-white text-black shadow-lg" : "text-white/55 hover:text-white"
                   }`}
                 >
                   {cat}
@@ -190,7 +190,7 @@ export default function VideoCarousel3D({
                   key={cat}
                   onClick={() => { setActiveCategory(cat); setActiveIndex(0); }}
                   className={`flex-1 py-2 rounded-full font-body text-[10px] font-bold uppercase tracking-widest transition-all duration-300 ${
-                    activeCategory === cat ? "bg-white text-black" : "text-white/40"
+                    activeCategory === cat ? "bg-white text-black" : "text-white/55"
                   }`}
                 >
                   {cat.split(" ")[0]}
@@ -281,12 +281,12 @@ export default function VideoCarousel3D({
                                {/* Performance HUD - Left */}
                                <div className="absolute left-4 top-1/2 -translate-y-1/2 flex flex-col gap-4">
                                  <div className="flex flex-col">
-                                   <span className="font-mono text-[7px] text-white/40 uppercase tracking-widest">CPA Target</span>
+                                   <span className="font-mono text-[7px] text-white/55 uppercase tracking-widest">CPA Target</span>
                                    <span className="font-mono text-xs text-accent font-black">{video.stats.cpa || "$--" }</span>
                                  </div>
                                  <div className="w-8 h-px bg-white/10" />
                                  <div className="flex flex-col">
-                                   <span className="font-mono text-[7px] text-white/40 uppercase tracking-widest">Retention</span>
+                                   <span className="font-mono text-[7px] text-white/55 uppercase tracking-widest">Retention</span>
                                    <span className="font-mono text-xs text-white font-black">{video.stats.retention3s || "--%" }</span>
                                  </div>
                                </div>
@@ -321,7 +321,7 @@ export default function VideoCarousel3D({
               
               {/* Navigation Controls */}
               <div className="relative z-30 flex items-center justify-center gap-6 py-2 mt-4">
-                <button onClick={() => goTo(activeIndex - 1)} className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/30 hover:text-white hover:border-white/20 transition-all">
+                <button onClick={() => goTo(activeIndex - 1)} className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:border-white/20 transition-all">
                   <ChevronLeft size={16} />
                 </button>
                 <div className="flex gap-1.5">
@@ -329,7 +329,7 @@ export default function VideoCarousel3D({
                     <button key={i} onClick={() => goTo(i)} className={`h-1.5 rounded-full transition-all duration-500 ${i === activeIndex ? 'w-5 bg-accent' : 'w-1.5 bg-white/10'}`} />
                   ))}
                 </div>
-                <button onClick={() => goTo(activeIndex + 1)} className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/30 hover:text-white hover:border-white/20 transition-all">
+                <button onClick={() => goTo(activeIndex + 1)} className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:border-white/20 transition-all">
                   <ChevronRight size={16} />
                 </button>
               </div>
@@ -379,7 +379,7 @@ export default function VideoCarousel3D({
                         <div className="relative space-y-1 text-left">
                           <div className="flex items-center gap-1.5">
                             <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse shadow-[0_0_10px_#ff4000]" />
-                            <span className="font-mono text-[8px] text-white/50 uppercase tracking-[0.25em] font-black">CPA</span>
+                            <span className="font-mono text-[8px] text-white/60 uppercase tracking-[0.25em] font-black">CPA</span>
                           </div>
                           <div className="flex items-baseline gap-1">
                             <span className="text-xl md:text-2xl lg:text-3xl font-black text-white tracking-tighter drop-shadow-[0_0_15px_rgba(255,64,0,0.2)]">
@@ -391,7 +391,7 @@ export default function VideoCarousel3D({
 
                         {/* Hook Retention Gauge */}
                         <div className="relative flex flex-col items-center border-x border-white/5 px-2">
-                          <span className="font-mono text-[8px] text-white/50 uppercase tracking-[0.25em] font-black mb-1">HOOK</span>
+                          <span className="font-mono text-[8px] text-white/60 uppercase tracking-[0.25em] font-black mb-1">HOOK</span>
                           <div className="text-xl md:text-2xl lg:text-3xl font-black text-white leading-none">
                             {currentVideo?.stats.retention3s || "0%" }
                           </div>
@@ -400,7 +400,7 @@ export default function VideoCarousel3D({
 
                         {/* Views Reach */}
                         <div className="relative flex flex-col items-end">
-                          <span className="font-mono text-[8px] text-white/50 uppercase tracking-[0.25em] font-black mb-1">REACH</span>
+                          <span className="font-mono text-[8px] text-white/60 uppercase tracking-[0.25em] font-black mb-1">REACH</span>
                           <div className="text-xl md:text-2xl lg:text-3xl font-black text-white flex items-center gap-1.5">
                             <TrendingUp className="text-accent" size={14} />
                             {currentVideo?.stats.views}
@@ -434,7 +434,7 @@ export default function VideoCarousel3D({
                 {/* Close Button */}
                 <button 
                   onClick={() => setSelectedVideo(null)}
-                  className="absolute top-6 right-6 lg:top-10 lg:right-10 text-white/30 hover:text-white transition-all z-[210] w-12 h-12 flex items-center justify-center bg-white/5 rounded-full hover:bg-white/10"
+                  className="absolute top-6 right-6 lg:top-10 lg:right-10 text-white/50 hover:text-white transition-all z-[210] w-12 h-12 flex items-center justify-center bg-white/5 rounded-full hover:bg-white/10"
                 >
                   <X size={28} />
                 </button>

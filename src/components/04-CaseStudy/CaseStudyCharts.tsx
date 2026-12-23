@@ -271,7 +271,7 @@ export function ContextProfileCard({ color }: { color: string }) {
         {/* Label */}
         <div className="flex items-center gap-2 mb-4">
           <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
-          <span className="font-body text-[12px] text-white/40 font-bold uppercase tracking-[0.2em]">
+          <span className="font-body text-[12px] text-white/55 font-bold uppercase tracking-[0.2em]">
             Situation before I started
           </span>
         </div>
@@ -285,7 +285,7 @@ export function ContextProfileCard({ color }: { color: string }) {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="font-body text-[14px] md:text-[16px] leading-[1.75] text-white/50"
+              className="font-body text-[14px] md:text-[16px] leading-[1.75] text-white/60"
             >
               {activeSlide > 0 && (
                 <span
@@ -345,7 +345,7 @@ export function ContextCard({ color }: { color: string }) {
                  <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
                  <span className="font-mono text-[10px] text-red-500 font-black uppercase tracking-[0.3em]">Module: Challenge_Report</span>
               </div>
-              <div className="px-3 py-1 bg-white/[0.03] border border-white/5 rounded-sm font-mono text-[9px] text-white/30 uppercase tracking-widest">
+              <div className="px-3 py-1 bg-white/[0.03] border border-white/5 rounded-sm font-mono text-[9px] text-white/50 uppercase tracking-widest">
                  REF: JS-2022-STAG
               </div>
             </div>
@@ -360,7 +360,7 @@ export function ContextCard({ color }: { color: string }) {
                     <div className="flex gap-1">
                        {[1,2,3,4,5,6].map(j => <div key={j} className="w-4 h-1 bg-white/10" />)}
                     </div>
-                    <span className="font-mono text-[9px] text-white/40 uppercase tracking-widest">Status: Frozen</span>
+                    <span className="font-mono text-[9px] text-white/55 uppercase tracking-widest">Status: Frozen</span>
                  </div>
               </div>
 
@@ -381,7 +381,7 @@ export function ContextCard({ color }: { color: string }) {
                        />
                     </svg>
                  </div>
-                 <p className="font-body text-sm text-white/30 leading-relaxed italic">
+                 <p className="font-body text-sm text-white/50 leading-relaxed italic">
                    "Marketing lacked a unified acquisition system. Video was just content—not revenue."
                  </p>
               </div>
@@ -405,7 +405,7 @@ export function ContextCard({ color }: { color: string }) {
                <div>
                   <div className="flex items-center gap-2 mb-8">
                      <div className="w-1.5 h-1.5 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]" />
-                     <span className="font-mono text-[10px] text-white/40 uppercase tracking-[0.2em]">CPA_INFLATION</span>
+                     <span className="font-mono text-[10px] text-white/55 uppercase tracking-[0.2em]">CPA_INFLATION</span>
                   </div>
                   
                   <div className="relative">
@@ -468,7 +468,7 @@ export function ContextCard({ color }: { color: string }) {
               </div>
               
               <div className="flex items-center gap-4">
-                 <span className="font-body text-[13px] text-white/40 italic">
+                 <span className="font-body text-[13px] text-white/55 italic">
                     "A team with immense potential, restricted by an incomplete architecture."
                  </span>
                  <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
@@ -611,18 +611,18 @@ export function CPAChallengeChart({ caseColor = "#ff4000" }: { caseColor?: strin
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">Data Analytics Feed</span>
             </div>
             <h3 className="font-heading text-2xl md:text-4xl font-bold text-white tracking-tight leading-tight">
-              CPA VS REVENUE <br/><span className="text-white/40">EFFICIENCY METRICS</span>
+              CPA VS REVENUE <br/><span className="text-white/55">EFFICIENCY METRICS</span>
             </h3>
           </div>
           
           <div className="flex items-center gap-6 p-4 rounded-2xl bg-white/[0.03] border border-white/5 backdrop-blur-md">
             <div className="flex items-center gap-3">
               <div className="w-3 h-3 rounded-sm rotate-45" style={{ backgroundColor: "#404040", border: "1px solid rgba(255,255,255,0.1)" }} />
-              <span className="font-body text-[11px] font-bold text-white/40 uppercase tracking-[0.15em]">CPA Reduction</span>
+              <span className="font-body text-[11px] font-bold text-white/55 uppercase tracking-[0.15em]">CPA Reduction</span>
             </div>
             <div className="flex items-center gap-3">
               <div className="w-3 h-3 rounded-sm rotate-45" style={{ backgroundColor: color, boxShadow: `0 0 10px ${color}60` }} />
-              <span className="font-body text-[11px] font-bold text-white/40 uppercase tracking-[0.15em]">Revenue Expansion</span>
+              <span className="font-body text-[11px] font-bold text-white/55 uppercase tracking-[0.15em]">Revenue Expansion</span>
             </div>
           </div>
         </div>
@@ -661,11 +661,11 @@ export function CPAChallengeChart({ caseColor = "#ff4000" }: { caseColor?: strin
                     >
                       <div className="flex flex-col gap-2">
                         <div className="flex justify-between items-center gap-4">
-                          <span className="text-[10px] text-white/40 uppercase font-bold">CPA</span>
+                          <span className="text-[10px] text-white/55 uppercase font-bold">CPA</span>
                           <span className="text-[14px] text-white font-bold">${d.cpa}</span>
                         </div>
                         <div className="flex justify-between items-center gap-4">
-                          <span className="text-[10px] text-white/40 uppercase font-bold">Revenue</span>
+                          <span className="text-[10px] text-white/55 uppercase font-bold">Revenue</span>
                           <span className="text-[14px] font-bold" style={{ color }}>${d.revenue}M</span>
                         </div>
                       </div>
@@ -776,7 +776,7 @@ export function RevenueChart({ color }: { color: string }) {
     <div ref={ref} id="chart-revenue" className="w-full">
       <div className="relative p-2 md:p-4">
         {/* Title */}
-        <p className="font-heading text-[14px] font-semibold text-white/50 mb-12 uppercase tracking-[0.15em] border-l-2 pl-4" style={{ borderColor: color }}>
+        <p className="font-heading text-[14px] font-semibold text-white/60 mb-12 uppercase tracking-[0.15em] border-l-2 pl-4" style={{ borderColor: color }}>
           Revenue Growth Strategy
         </p>
 
@@ -824,7 +824,7 @@ export function RevenueChart({ color }: { color: string }) {
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={isInView ? { opacity: 1, scale: 1 } : {}}
                       transition={{ duration: 0.5, delay: 0.6 + i * 0.2 }}
-                      className={`font-heading ${d.isPlaceholder ? 'text-[12px] md:text-[16px] text-white/40 uppercase tracking-widest' : 'text-[20px] md:text-[28px] lg:text-[40px]'} font-bold mb-4 transition-all duration-300 group-hover/bar:scale-110 leading-none text-center`}
+                      className={`font-heading ${d.isPlaceholder ? 'text-[12px] md:text-[16px] text-white/55 uppercase tracking-widest' : 'text-[20px] md:text-[28px] lg:text-[40px]'} font-bold mb-4 transition-all duration-300 group-hover/bar:scale-110 leading-none text-center`}
                       style={!d.isPlaceholder ? { 
                         color, 
                         textShadow: `0 0 20px ${color}50`,
@@ -882,7 +882,7 @@ export function RevenueChart({ color }: { color: string }) {
                   <div className="mt-4 flex flex-col items-center">
                     <div className="w-[1px] h-[10px] bg-white/10 mb-2 group-hover/bar:bg-white/30 transition-colors" />
                     <span 
-                      className="font-body text-[14px] md:text-[16px] text-white/50 tracking-[0.15em] font-semibold group-hover/bar:text-white transition-colors"
+                      className="font-body text-[14px] md:text-[16px] text-white/60 tracking-[0.15em] font-semibold group-hover/bar:text-white transition-colors"
                       style={{ color: d.year === "2024" ? color : undefined }}
                     >
                       {d.year}
@@ -1113,7 +1113,7 @@ export function OverviewChart({ color }: { color: string }) {
 
             {/* From → To */}
             <div className="relative z-10 flex items-center gap-2 mb-3">
-              <span className="font-body text-[13px] text-white/30">{m.from}</span>
+              <span className="font-body text-[13px] text-white/50">{m.from}</span>
               <svg width="16" height="8" viewBox="0 0 16 8" className="text-white/20">
                 <path d="M0 4h12M10 1l3 3-3 3" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
               </svg>
@@ -1121,7 +1121,7 @@ export function OverviewChart({ color }: { color: string }) {
             </div>
 
             {/* Description */}
-            <p className="relative z-10 font-body text-[12px] text-white/30">{m.desc}</p>
+            <p className="relative z-10 font-body text-[12px] text-white/50">{m.desc}</p>
           </motion.div>
         ))}
       </div>
@@ -1162,11 +1162,11 @@ export function BestYearQuarterlyChart({ color }: { color: string }) {
         <div id="chart-best-year-legend" className="flex items-center gap-5">
           <div className="flex items-center gap-2">
             <span className="w-3 h-[3px] rounded-full" style={{ backgroundColor: "#ef4444" }} />
-            <span className="font-body text-[11px] text-white/40">CPA ($)</span>
+            <span className="font-body text-[11px] text-white/55">CPA ($)</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-3 h-[3px] rounded-full" style={{ backgroundColor: color }} />
-            <span className="font-body text-[11px] text-white/40">Revenue ($M)</span>
+            <span className="font-body text-[11px] text-white/55">Revenue ($M)</span>
           </div>
         </div>
       </div>

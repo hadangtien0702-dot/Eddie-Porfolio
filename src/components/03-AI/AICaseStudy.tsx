@@ -101,13 +101,13 @@ export default function AICaseStudy() {
               <span className="text-accent italic underline decoration-accent/30 decoration-8 underline-offset-8">AGENT BRAND</span>
             </h2>
             
-            <p className="font-body text-white/40 text-xl leading-relaxed">
+            <p className="font-body text-white/55 text-xl leading-relaxed">
               How I transformed one insurance agent&apos;s digital presence from zero to millions using a 100% automated AI video engine.
             </p>
           </div>
 
           <div className="flex flex-col gap-2 items-end">
-             <div className="font-mono text-[11px] text-white/30 uppercase tracking-[0.4em]">Project Partner</div>
+             <div className="font-mono text-[11px] text-white/50 uppercase tracking-[0.4em]">Project Partner</div>
              <div className="flex items-center gap-4 px-6 py-4 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl">
                 <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center font-black text-accent">H</div>
                 <div className="font-heading font-bold text-white uppercase tracking-tight">Ha Nguyen — USA</div>
@@ -173,7 +173,7 @@ export default function AICaseStudy() {
                            <div className="p-3 rounded-xl bg-accent text-white shadow-[0_0_30px_rgba(255,64,0,0.3)]">
                               <Eye className="w-6 h-6" />
                            </div>
-                           <h5 className="font-mono text-[11px] text-white/30 uppercase tracking-[0.3em] font-black">Monthly Reach</h5>
+                           <h5 className="font-mono text-[11px] text-white/50 uppercase tracking-[0.3em] font-black">Monthly Reach</h5>
                         </div>
                         <div className="font-heading text-8xl font-black text-white tracking-tighter leading-none">
                            366K<span className="text-accent">+</span>
@@ -227,7 +227,7 @@ export default function AICaseStudy() {
                         <div className="p-2.5 rounded-lg bg-blue-500/10 text-blue-400">
                            <Users className="w-5 h-5" />
                         </div>
-                        <h5 className="font-mono text-[10px] text-white/30 uppercase tracking-[0.2em] font-black">Discovery Rate</h5>
+                        <h5 className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em] font-black">Discovery Rate</h5>
                      </div>
                      <div className="font-heading text-6xl font-black text-white tracking-tighter leading-none mb-4">
                         96.8<span className="text-blue-400 text-3xl">%</span>
@@ -304,7 +304,7 @@ export default function AICaseStudy() {
                   <h3 className="font-heading text-5xl font-black text-white leading-[0.9] tracking-tighter uppercase mb-8">
                     THE<br/><span className="text-accent italic">STRATEGY</span>
                   </h3>
-                  <p className="text-white/40 text-lg leading-relaxed max-w-[280px] font-medium tracking-tight">
+                  <p className="text-white/55 text-lg leading-relaxed max-w-[280px] font-medium tracking-tight">
                     I engineered a <span className="text-white font-bold underline decoration-accent decoration-2 underline-offset-4 uppercase italic">Neural Content Engine</span> that obliterates traditional production bottlenecks.
                   </p>
                 </div>
@@ -319,7 +319,7 @@ export default function AICaseStudy() {
                     <div key={i} className="flex justify-between items-start group/stat">
                       <div className="space-y-1">
                         <h6 className="font-mono text-[9px] text-white/20 uppercase tracking-[0.3em] font-black group-hover/stat:text-accent transition-colors">{stat.label}</h6>
-                        <p className="text-white/30 text-xs font-medium">{stat.desc}</p>
+                        <p className="text-white/50 text-xs font-medium">{stat.desc}</p>
                       </div>
                       <div className="font-heading text-3xl font-black text-white tracking-tighter group-hover/stat:text-accent transition-all">
                         {stat.value}
@@ -359,12 +359,12 @@ export default function AICaseStudy() {
                   >
                       <div className="relative z-10 flex items-center justify-between">
                         <div className="flex items-center gap-4">
-                            <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white/40 group-hover/btn:text-white transition-colors">
+                            <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white/55 group-hover/btn:text-white transition-colors">
                               <ExternalLink className="w-5 h-5" />
                             </div>
                             <div className="text-left">
                               <div className="font-heading text-xl font-black text-white uppercase tracking-tighter">ASSET VAULT</div>
-                              <div className="font-mono text-[8px] text-white/40 uppercase tracking-widest font-black">100+ AI Samples</div>
+                              <div className="font-mono text-[8px] text-white/55 uppercase tracking-widest font-black">100+ AI Samples</div>
                             </div>
                         </div>
                         <ArrowUpRight className="w-5 h-5 text-white opacity-20 group-hover/btn:opacity-100 transition-opacity" />
@@ -387,7 +387,7 @@ export default function AICaseStudy() {
                  </div>
                  <h4 className="font-heading text-3xl font-black text-white italic tracking-tighter uppercase">VIRAL INDEX</h4>
               </div>
-              <div className="font-mono text-[10px] text-white/30 uppercase tracking-[0.3em]">
+              <div className="font-mono text-[10px] text-white/50 uppercase tracking-[0.3em]">
                  EST. REACH: <span className="text-accent font-bold">1.5M+</span>
               </div>
             </div>
@@ -450,13 +450,13 @@ export default function AICaseStudy() {
                            {i === 0 ? "ANALYZING" : "ARCHIVE_SYNC"}
                         </span>
                      </div>
-                     <span className="font-mono text-[7px] text-white/50 tracking-widest font-bold">NODE: US-W0{i+1}</span>
+                     <span className="font-mono text-[7px] text-white/60 tracking-widest font-bold">NODE: US-W0{i+1}</span>
                   </div>
 
                   {/* Content Overlay */}
                   <div className="absolute inset-0 z-20 p-8 flex flex-col justify-between">
                     <div className="flex items-start justify-between mt-6">
-                       <span className="font-mono text-[9px] text-white/40 uppercase tracking-[0.2em] [writing-mode:vertical-lr]">RANK_{String(i + 1).padStart(2, "0")}</span>
+                       <span className="font-mono text-[9px] text-white/55 uppercase tracking-[0.2em] [writing-mode:vertical-lr]">RANK_{String(i + 1).padStart(2, "0")}</span>
                        
                        {/* HOLOGRAPHIC VIEW COUNT TAG */}
                        <div className="relative group/tag">
@@ -490,8 +490,8 @@ export default function AICaseStudy() {
                       <div className="flex items-center justify-between border-t border-white/5 pt-4">
                          {(v as any).likes && (
                            <div className="flex gap-4">
-                             <span className="font-mono text-[8px] text-white/40 font-bold uppercase tracking-widest">👍 {v.likes}</span>
-                             <span className="font-mono text-[8px] text-white/40 font-bold uppercase tracking-widest">💬 {(v as any).comments}</span>
+                             <span className="font-mono text-[8px] text-white/55 font-bold uppercase tracking-widest">👍 {v.likes}</span>
+                             <span className="font-mono text-[8px] text-white/55 font-bold uppercase tracking-widest">💬 {(v as any).comments}</span>
                            </div>
                          )}
                          <span className="font-mono text-[7px] text-white/20 uppercase tracking-[0.4em]">60_FPS</span>

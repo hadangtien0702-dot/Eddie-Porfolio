@@ -25,7 +25,7 @@ export default function AdsPlayerLayout({
             <div className="flex items-center gap-3">
               <p className="font-mono text-[10px] text-accent uppercase tracking-widest font-bold">Directing & Post-Production</p>
               <div className="h-3 w-px bg-white/10" />
-              <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">{selectedVideo.brand}</p>
+              <p className="font-mono text-[10px] text-white/55 uppercase tracking-widest">{selectedVideo.brand}</p>
             </div>
           </div>
 
@@ -49,19 +49,19 @@ export default function AdsPlayerLayout({
                 </span>
               </div>
               <div className="p-3 sm:p-4 rounded-2xl bg-white/[0.03] border border-white/5 group/stat">
-                <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.2em] mb-1 block">Hook Rate (5s)</span>
+                <span className="font-mono text-[9px] text-white/50 uppercase tracking-[0.2em] mb-1 block">Hook Rate (5s)</span>
                 <span className="font-heading text-2xl sm:text-3xl font-black text-white group-hover/stat:text-accent transition-colors">
                   {selectedVideo.stats.retention3s || "65%"}
                 </span>
               </div>
               <div className="p-3 sm:p-4 rounded-2xl bg-white/[0.03] border border-white/5 group/stat">
-                <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.2em] mb-1 block">CTR Impact</span>
+                <span className="font-mono text-[9px] text-white/50 uppercase tracking-[0.2em] mb-1 block">CTR Impact</span>
                 <span className="font-heading text-2xl sm:text-3xl font-black text-accent group-hover/stat:scale-110 origin-left transition-transform inline-block">
                   {selectedVideo.stats.ctr || "4.2%"}
                 </span>
               </div>
               <div className="p-3 sm:p-4 rounded-2xl bg-white/[0.03] border border-white/5 group/stat">
-                <span className="font-mono text-[9px] text-white/30 uppercase tracking-[0.2em] mb-1 block">Total Reach</span>
+                <span className="font-mono text-[9px] text-white/50 uppercase tracking-[0.2em] mb-1 block">Total Reach</span>
                 <span className="font-heading text-2xl sm:text-3xl font-black text-white group-hover/stat:text-accent transition-colors">
                   {selectedVideo.stats.views}
                 </span>
@@ -71,22 +71,22 @@ export default function AdsPlayerLayout({
             {/* Metadata */}
             <div className="space-y-4 pt-4 border-t border-white/5">
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-white/30 font-body">Brand</span>
+                  <span className="text-white/50 font-body">Brand</span>
                   <span className="text-white font-bold">{selectedVideo.brand}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-white/30 font-body">Role</span>
+                  <span className="text-white/50 font-body">Role</span>
                   <span className="text-white font-bold">{selectedVideo.role}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-white/30 font-body">Category</span>
+                  <span className="text-white/50 font-body">Category</span>
                   <span className="text-white font-bold">{selectedVideo.category}</span>
                 </div>
             </div>
 
             {/* Description */}
             <div className="pt-6">
-                <p className="font-body text-[14px] text-white/50 leading-relaxed italic">
+                <p className="font-body text-[14px] text-white/60 leading-relaxed italic">
                   "{selectedVideo.description}"
                 </p>
             </div>
@@ -96,7 +96,7 @@ export default function AdsPlayerLayout({
         {/* Bottom CTA or Share */}
         <div className="mt-12 flex flex-wrap gap-2">
             {selectedVideo.tags.map(tag => (
-              <span key={tag} className="text-[9px] px-3 py-1 bg-white/5 border border-white/10 rounded-full text-white/40 uppercase tracking-widest">
+              <span key={tag} className="text-[9px] px-3 py-1 bg-white/5 border border-white/10 rounded-full text-white/55 uppercase tracking-widest">
                 {tag}
               </span>
             ))}

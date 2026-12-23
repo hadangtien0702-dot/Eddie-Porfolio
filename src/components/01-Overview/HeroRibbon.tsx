@@ -6,7 +6,8 @@
 // 3 thẻ dịch vụ nổi bên phải.
 
 import { Fragment, useId, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useGiamChuyenDong } from "@/lib/useGiamChuyenDong";
 import Link from "next/link";
 import { ArrowRight, BarChart3, Clapperboard, Play, Sparkles } from "lucide-react";
 import { heroContent, heroRibbon, overviewHeading } from "@/data/overview";
@@ -58,7 +59,7 @@ function SceneLayer({ href }: { href: string }) {
 const VISOR = { x: 535.7, y: 284.3, w: 287.9, h: 111.4, href: "/images/01-Overview/ribbon-glass-visor.webp" };
 
 function VisorLayer() {
-  const reduce = useReducedMotion();
+  const reduce = useGiamChuyenDong();
   const id = useId().replace(/:/g, "");
   if (reduce) return null;
   const { x, y, w, h, href } = VISOR;

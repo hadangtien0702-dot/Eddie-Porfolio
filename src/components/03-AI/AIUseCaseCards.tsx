@@ -161,11 +161,10 @@ export default function AIUseCaseCards() {
                 <Cpu className="w-5 h-5" />
               </div>
               <div className="flex flex-col">
-                <span className="font-mono text-[9px] text-white/40 uppercase tracking-[0.5em]">Neural Network Interface v3.2</span>
-                <span className="font-mono text-[9px] text-accent font-bold uppercase tracking-[0.2em] animate-pulse">Connection: Secure_AES_256</span>
+                <span className="font-mono text-[9px] text-white/55 uppercase tracking-[0.5em]">The toolkit</span>
               </div>
             </motion.div>
-            <h2 className="font-heading text-6xl md:text-8xl font-black text-white tracking-tighter leading-none italic uppercase">
+            <h2 className="font-heading text-[clamp(38px,11vw,96px)] font-black text-white tracking-tighter leading-none italic uppercase">
               THE AI <span className="text-accent not-italic">WORKBENCH</span>
             </h2>
           </div>
@@ -178,7 +177,7 @@ export default function AIUseCaseCards() {
                 <div className="px-6 py-4 border-r border-white/5 flex items-center gap-3 bg-white/[0.02]">
                    <div className="w-1 h-8 bg-accent rounded-full" />
                    <div className="flex flex-col">
-                      <span className="font-mono text-[8px] text-white/40 uppercase tracking-widest font-black leading-none mb-1">Select_Mode</span>
+                      <span className="font-mono text-[8px] text-white/55 uppercase tracking-widest font-black leading-none mb-1">Select_Mode</span>
                       <span className="font-heading text-lg font-black text-white leading-none tracking-tighter">CMD_CTRL</span>
                    </div>
                 </div>
@@ -215,7 +214,7 @@ export default function AIUseCaseCards() {
                            )} />
                            <span className={cn(
                               "font-heading text-sm font-black uppercase tracking-tight transition-colors",
-                              activeTab === uc.id ? "text-white" : "text-white/30 group-hover/tab:text-white/60"
+                              activeTab === uc.id ? "text-white" : "text-white/50 group-hover/tab:text-white/60"
                            )}>
                               {uc.title.split(' ')[1] || uc.title}
                            </span>
@@ -254,7 +253,7 @@ export default function AIUseCaseCards() {
 
              <div className="h-full w-full rounded-2xl bg-white/[0.02] border border-white/5 backdrop-blur-md overflow-hidden relative shadow-2xl">
                 {/* Background HUD elements */}
-                <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 pointer-events-none" />
+                <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-10 pointer-events-none" />
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:30px_30px]" />
                 
                 {/* NEURAL GRID BACKGROUND */}
@@ -428,12 +427,12 @@ export default function AIUseCaseCards() {
                                        className={`absolute -top-8 ${isLeft ? 'right-0' : 'left-0'} flex items-center gap-2`}
                                      >
                                         <div className="w-1 h-1 rounded-full bg-accent animate-pulse" />
-                                        <span className="font-mono text-[6px] text-white/30 uppercase tracking-widest font-black">NODE_ACTIVE: {2.4 + i*0.1}MS</span>
+                                        <span className="font-mono text-[6px] text-white/50 uppercase tracking-widest font-black">NODE_ACTIVE: {2.4 + i*0.1}MS</span>
                                      </motion.div>
 
                                      {/* Holographic Card */}
                                      <div className="rounded-2xl bg-black/40 border border-white/10 backdrop-blur-xl p-6 flex flex-col items-center justify-center transition-all duration-500 group-hover/node:border-accent/60 group-hover/node:bg-black/80 group-hover/node:shadow-[0_0_50px_rgba(255,64,0,0.25)] overflow-hidden">
-                                        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] pointer-events-none" />
+                                        <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-[0.03] pointer-events-none" />
                                         
                                         <div className="w-14 h-14 flex items-center justify-center mb-4">
                                            <img 
@@ -443,7 +442,7 @@ export default function AIUseCaseCards() {
                                              onError={(e) => { (e.target as any).style.display = 'none'; (e.target as any).parentElement.innerHTML = `<div class="font-black text-white/10 text-2xl">${tool.substring(0,2)}</div>`; }} 
                                            />
                                         </div>
-                                        <span className="font-mono text-[10px] text-white/40 group-hover/node:text-accent transition-colors uppercase font-black tracking-[0.2em] text-center leading-none">
+                                        <span className="font-mono text-[10px] text-white/55 group-hover/node:text-accent transition-colors uppercase font-black tracking-[0.2em] text-center leading-none">
                                           {tool}
                                         </span>
                                         
@@ -526,7 +525,7 @@ export default function AIUseCaseCards() {
                       </div>
                    </div>
                    <div className="flex items-center gap-2">
-                     <span className="font-mono text-[9px] text-white/40 uppercase tracking-widest">STATUS:</span>
+                     <span className="font-mono text-[9px] text-white/55 uppercase tracking-widest">STATUS:</span>
                      <span className="font-mono text-[9px] text-accent font-bold uppercase animate-pulse">OPTIMIZED_ACTIVE</span>
                    </div>
                 </div>
@@ -562,11 +561,11 @@ export default function AIUseCaseCards() {
                   )}
                   <div className="relative z-10 flex items-center justify-between w-full">
                     <span className={cn("font-mono text-xs font-black", activePlayground === mode.id ? "text-white" : "text-white/20")}>{mode.num}</span>
-                    <div className={cn("p-2 rounded-lg transition-colors", activePlayground === mode.id ? "bg-white/20 text-white" : "bg-white/5 text-white/40 group-hover:text-white")}>
+                    <div className={cn("p-2 rounded-lg transition-colors", activePlayground === mode.id ? "bg-white/20 text-white" : "bg-white/5 text-white/55 group-hover:text-white")}>
                       {mode.icon}
                     </div>
                   </div>
-                  <span className={cn("relative z-10 font-mono text-[10px] font-bold tracking-[0.3em] uppercase mt-2", activePlayground === mode.id ? "text-white" : "text-white/40")}>
+                  <span className={cn("relative z-10 font-mono text-[10px] font-bold tracking-[0.3em] uppercase mt-2", activePlayground === mode.id ? "text-white" : "text-white/55")}>
                     {mode.label}
                   </span>
                 </button>
@@ -586,7 +585,7 @@ export default function AIUseCaseCards() {
                           animate={{ opacity: 1, y: 0 }} 
                         >
                            <span className="font-mono text-[9px] text-accent uppercase tracking-[0.3em] block mb-2 border-b border-white/5 pb-2">{currentMode.title}</span>
-                           <p className="font-body text-white/50 text-xl leading-relaxed italic font-light">{currentMode.description}</p>
+                           <p className="font-body text-white/60 text-xl leading-relaxed italic font-light">{currentMode.description}</p>
                         </motion.div>
 
                         <div className="space-y-3">
@@ -643,25 +642,25 @@ export default function AIUseCaseCards() {
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-12 gap-y-4 border-t md:border-t-0 md:border-l border-white/10 pt-8 md:pt-0 md:pl-12 w-full md:w-auto">
                      <div className="space-y-1">
-                        <span className="font-mono text-[8px] text-white/30 uppercase tracking-[0.2em] block">Efficiency</span>
+                        <span className="font-mono text-[8px] text-white/50 uppercase tracking-[0.2em] block">Efficiency</span>
                         <div className="flex items-center gap-2">
                            <div className="w-12 h-1 bg-white/5 rounded-full overflow-hidden"><motion.div initial={{ width: 0 }} whileInView={{ width: "82%" }} transition={{ duration: 1.5 }} className="h-full bg-accent" /></div>
                            <span className="font-mono text-[11px] text-white/70 font-bold">+82.4%</span>
                         </div>
                      </div>
                      <div className="space-y-1">
-                        <span className="font-mono text-[8px] text-white/30 uppercase tracking-[0.2em] block">Accuracy</span>
+                        <span className="font-mono text-[8px] text-white/50 uppercase tracking-[0.2em] block">Accuracy</span>
                         <div className="flex items-center gap-2">
                            <div className="w-12 h-1 bg-white/5 rounded-full overflow-hidden"><motion.div initial={{ width: 0 }} whileInView={{ width: "99%" }} transition={{ duration: 1.5 }} className="h-full bg-green-500" /></div>
                            <span className="font-mono text-[11px] text-white/70 font-bold">99.2%</span>
                         </div>
                      </div>
                      <div className="space-y-1">
-                        <span className="font-mono text-[8px] text-white/30 uppercase tracking-[0.2em] block">Latency</span>
+                        <span className="font-mono text-[8px] text-white/50 uppercase tracking-[0.2em] block">Latency</span>
                         <span className="font-mono text-[11px] text-white/70 font-bold block">0.04ms</span>
                      </div>
                      <div className="space-y-1">
-                        <span className="font-mono text-[8px] text-white/30 uppercase tracking-[0.2em] block">Status</span>
+                        <span className="font-mono text-[8px] text-white/50 uppercase tracking-[0.2em] block">Status</span>
                         <div className="flex items-center gap-1.5">
                            <div className="w-1.5 h-1.5 rounded-full bg-accent animate-ping" />
                            <span className="font-mono text-[11px] text-accent font-bold uppercase tracking-widest">Active</span>

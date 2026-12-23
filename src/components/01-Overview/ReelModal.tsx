@@ -61,6 +61,7 @@ export default function ReelModal({
           </motion.div>
           <button
             onClick={onClose}
+            autoFocus
             aria-label="Close"
             className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
           >

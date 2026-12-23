@@ -83,14 +83,14 @@ function SocialCard({ post, onSelect }: { post: SocialPostItem, onSelect: () => 
           </div>
           <div>
             <h4 className="font-body text-[14px] font-semibold text-white leading-none mb-1 group-hover:text-accent transition-colors">{post.author}</h4>
-            <div className="flex items-center gap-1.5 font-body text-[12px] text-white/50">
+            <div className="flex items-center gap-1.5 font-body text-[12px] text-white/60">
               <span>{post.date}</span>
               <span>•</span>
               <span className="font-medium text-accent">{post.brand}</span>
             </div>
           </div>
         </div>
-        <button className="text-white/50 hover:text-white transition-colors">
+        <button className="text-white/60 hover:text-white transition-colors">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/>
           </svg>
@@ -178,7 +178,7 @@ function SocialCard({ post, onSelect }: { post: SocialPostItem, onSelect: () => 
         </div>
 
         {/* Comments link */}
-        <div className="font-body text-[13px] text-white/40 mt-2">
+        <div className="font-body text-[13px] text-white/55 mt-2">
           View all {post.comments} comments
         </div>
       </div>
@@ -276,7 +276,7 @@ export default function SocialPostPage() {
         <div className="max-w-xl pointer-events-auto">
           <Link
             href="/#work"
-            className="inline-flex items-center gap-2 font-body text-sm text-white/50 hover:text-white transition-colors mb-6 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10"
+            className="inline-flex items-center gap-2 font-body text-sm text-white/60 hover:text-white transition-colors mb-6 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10"
             onMouseEnter={() => uiSounds.playBeep()}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -302,7 +302,7 @@ export default function SocialPostPage() {
                 className={`px-4 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-widest border transition-all duration-300 ${
                   activeBrand === brand 
                     ? "bg-accent border-accent text-black font-bold shadow-[0_0_20px_rgba(255,64,0,0.4)]" 
-                    : "bg-black/40 border-white/10 text-white/40 hover:border-white/20 hover:text-white"
+                    : "bg-black/40 border-white/10 text-white/55 hover:border-white/20 hover:text-white"
                 }`}
               >
                 {brand}
@@ -337,7 +337,7 @@ export default function SocialPostPage() {
               <span className="font-heading text-xl md:text-2xl font-bold text-white tracking-tight">
                 {stat.value}
               </span>
-              <span className="font-body text-[10px] md:text-[11px] text-white/40 font-medium uppercase tracking-[0.1em]">
+              <span className="font-body text-[10px] md:text-[11px] text-white/55 font-medium uppercase tracking-[0.1em]">
                 {stat.label}
               </span>
             </div>

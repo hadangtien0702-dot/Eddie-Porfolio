@@ -19,6 +19,7 @@ import {
   useMotionValue,
 } from "framer-motion";
 import { navItems, brand } from "@/data/navigation";
+import { toiKhu } from "@/lib/gsap";
 
 // Approximate nav perimeter (max-w-7xl pill shape ~1280px wide, 64px tall)
 const PERIMETER = 2640;
@@ -115,20 +116,7 @@ export default function Navigation() {
   });
 
   const scrollTo = (href: string) => {
-    // @ts-ignore
-    if (typeof window !== "undefined" && window.lenis) {
-      // Nhịp bấm menu: lấy đà rồi hãm (vào chậm, giữa nhanh, cuối chậm).
-      // Trước đây dùng nhịp mặc định của Lenis: 76% quãng đường đi hết trong 0,2 giây đầu nên nhìn như giật.
-      const nhip = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-      // Hero đang đứng lại (sticky) nên vị trí đo được của nó không phải đầu trang: về Overview = về 0.
-      const dich = href === "#overview" ? 0 : href;
-      // @ts-ignore
-      window.lenis.scrollTo(dich, { offset: 0, duration: 1.4, easing: nhip });
-    } else {
-      const id = href.replace("#", "");
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
+    toiKhu(href);
   };
 
   const handleNavClick = () => setIsMenuOpen(false);

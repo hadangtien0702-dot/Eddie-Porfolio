@@ -1,5 +1,7 @@
 // ─── Work: Web & Forum Design ───
 // Data cho trang /work/web-forum-design
+// 23/12/2026: đối chiếu với 2 trang đang chạy thật. Trước đó Dream Talent bị ghi là công ty quản lý nghệ sĩ
+// (thật ra là tuyển dụng), Thinksmart ghi Next.js (thật ra WordPress), ảnh minh hoạ là ảnh Unsplash.
 
 export const webForumMeta = {
   overline: "UI/UX & Web",
@@ -16,6 +18,7 @@ export interface WebProject {
   tags: string[];
   status: string;
   image: string;
+  mobileImage: string;
 }
 
 export const webProjects: WebProject[] = [
@@ -24,19 +27,21 @@ export const webProjects: WebProject[] = [
     type: "Corporate Website",
     url: "https://thinksmartinsurance.com/en/home",
     description:
-      "Full UI/UX design and build for an insurance brand — bilingual (EN/VI), responsive, conversion-focused layout with a modern design system.",
-    tags: ["Next.js", "UI Design", "Bilingual", "Corporate"],
+      "Bilingual website (EN/VI) for an insurance brand serving Vietnamese families in the US. Every page leads to one action: get a free quote.",
+    tags: ["WordPress", "UI Design", "Bilingual", "Lead form"],
     status: "Live",
-    image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1200&auto=format&fit=crop",
+    image: "/images/03-Work/web-forum-design/thinksmart-desktop.webp",
+    mobileImage: "/images/03-Work/web-forum-design/thinksmart-mobile.webp",
   },
   {
     name: "Dream Talent",
-    type: "Talent Agency Website",
+    type: "Recruitment Website",
     url: "https://dreamtalent.com.vn/",
     description:
-      "Designed the digital presence for a talent and entertainment agency, including artist profiles, booking flow, and brand identity integration.",
-    tags: ["Web Design", "UI/UX", "Entertainment", "Brand"],
+      "Employer-brand website that introduces the company, its values and its open roles to young candidates in Vietnam.",
+    tags: ["Web Design", "UI/UX", "Recruitment", "Brand"],
     status: "Live",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+    image: "/images/03-Work/web-forum-design/dreamtalent-desktop.webp",
+    mobileImage: "/images/03-Work/web-forum-design/dreamtalent-mobile.webp",
   },
 ];

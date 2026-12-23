@@ -1,5 +1,16 @@
 # PROJECT PROGRESS — Eddie Portfolio V3
 
+## 23/12/2026 · Làm lại nửa đầu trang chủ, sửa SEO, nén media
+
+- **Khu Films mới** (`02-Work/WorkFilms.tsx`, dữ liệu `src/data/films.ts`): 6 phim ngay sau hero, bấm vào xem có tiếng. Phim Promer chỉ lấy bản đã đăng công khai trên @PromerAIOfficial; phim Agent là bài luyện dựng lại, luôn ghi "Motion study". Thêm phim thì kiểm lại hai điều này.
+- **A.I Flow** (`WorkAI.tsx`, đường ống `aiPath.ts`, vẽ lại bằng `tools/ai-flow/ve-ong.cjs`), **Studio + UI/UX** (`WorkSetupWebsite.tsx`), **Contact**: vào và ra khu nào cũng có chuyển động. Cài thêm GSAP 3.15.1 và @gsap/react.
+- **Cách ghim khu:** CSS `position: sticky`, KHÔNG dùng pin của GSAP. Mọi chỗ gọi GSAP đi qua `src/lib/gsap.ts`; nhảy tới khu dùng `toiKhu` và `data-den` để dừng ở khung đã diễn xong.
+- **Giảm chuyển động:** `useGiamChuyenDong` + đổi `key` để dựng lại cây. Dùng hook của framer-motion thẳng thì lỗi React #418.
+- **Case study:** ảnh `*.web.webp`, phim nén lại. Mở trang Dream Talent: 193,1 MB → 7,5 MB. File gốc nặng vẫn còn nguyên.
+- **SEO:** `src/data/seo.ts`, metadata từng trang, `robots.ts`, `sitemap.ts`, `og.jpg`. Mỗi trang đúng một h1.
+- **Số liệu:** đồng bộ trang chủ và trang con với CV.
+- **Đo:** 11 trang x 3 khổ = 33/33 lượt không tràn ngang, không ảnh vỡ, không lỗi console. Build sạch. Cuộn cả trang chủ ở khổ 390 px trên bản build: 2.820 khung, trung vị 16,7 ms, 1 khung chậm (50 ms, khu A.I Flow). Chưa thử điện thoại thật.
+
 ## ✅ Hoàn Thành (Completed)
 
 ### Core UI & Framework

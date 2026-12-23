@@ -18,7 +18,7 @@ export default function WebForumDesignPage() {
         <div className="absolute top-8 left-6 md:left-12 lg:left-16 z-50">
           <Link
             href="/#work"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-white/40 hover:text-white transition-colors group bg-white/5 px-4 py-2 rounded-full border border-white/10 backdrop-blur-md"
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-white/55 hover:text-white transition-colors group bg-white/5 px-4 py-2 rounded-full border border-white/10 backdrop-blur-md"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:-translate-x-1 transition-transform">
               <line x1="19" y1="12" x2="5" y2="12" />
@@ -43,8 +43,8 @@ export default function WebForumDesignPage() {
             <circle cx="80%" cy="20%" r="2" fill="#c40000" />
             <circle cx="70%" cy="80%" r="1.5" fill="#fff" />
             <circle cx="30%" cy="70%" r="2" fill="#fff" />
-            <path d="M 20% 30% L 30% 70%" stroke="rgba(255,255,255,0.05)" strokeWidth="0.5" />
-            <path d="M 80% 20% L 70% 80%" stroke="rgba(255,255,255,0.05)" strokeWidth="0.5" />
+            <line x1="20%" y1="30%" x2="30%" y2="70%" stroke="rgba(255,255,255,0.05)" strokeWidth="0.5" />
+            <line x1="80%" y1="20%" x2="70%" y2="80%" stroke="rgba(255,255,255,0.05)" strokeWidth="0.5" />
           </svg>
         </div>
 
@@ -64,12 +64,12 @@ export default function WebForumDesignPage() {
               </p>
             </div>
             
-            <h1 className="font-heading font-black text-6xl md:text-8xl lg:text-[6.5rem] leading-[0.9] tracking-tighter text-white mb-2 relative">
+            <h1 className="font-heading font-black text-6xl md:text-8xl lg:text-[clamp(56px,5.2vw,96px)] leading-[0.95] tracking-tighter text-white mb-2 relative">
               <span className="absolute inset-0 text-white/5 blur-[2px] pointer-events-none">Web & <br/> Forum <br/> Design.</span>
               <span className="relative drop-shadow-2xl">Web & <br/> Forum <br/> Design.</span>
             </h1>
             
-            <p className="font-body text-base text-white/50 mt-8 mb-10 leading-relaxed max-w-sm">
+            <p className="font-body text-base text-white/60 mt-8 mb-10 leading-relaxed max-w-sm">
               Designing modern, responsive websites and forums that deliver seamless experiences and drive engagement.
             </p>
 
@@ -78,7 +78,7 @@ export default function WebForumDesignPage() {
               className="group/scroll flex items-center justify-between w-fit gap-6 bg-[#111] hover:bg-white border border-white/10 hover:border-white rounded-full px-6 py-3 transition-all duration-500"
             >
               <span className="font-mono text-[10px] uppercase tracking-widest text-white/80 font-bold group-hover/scroll:text-black transition-colors duration-500">View Projects</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/50 group-hover/scroll:text-accent group-hover/scroll:translate-x-1 transition-all duration-300">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/60 group-hover/scroll:text-accent group-hover/scroll:translate-x-1 transition-all duration-300">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
               </svg>
@@ -153,7 +153,7 @@ export default function WebForumDesignPage() {
                   <span className="font-mono text-[7px] md:text-[8px] text-white">#C40000</span>
                 </div>
                 <div className="flex-1 bg-[#32373c] rounded-xl flex items-end p-2 md:p-3">
-                  <span className="font-mono text-[7px] md:text-[8px] text-white/50">#32373C</span>
+                  <span className="font-mono text-[7px] md:text-[8px] text-white/60">#32373C</span>
                 </div>
                 <div className="flex-1 bg-[#f4f4f4] border border-black/5 rounded-xl flex items-end p-2 md:p-3">
                   <span className="font-mono text-[7px] md:text-[8px] text-black/30">#F4F4</span>
@@ -185,24 +185,24 @@ export default function WebForumDesignPage() {
               transition={{ repeat: Infinity, duration: 7, ease: "easeInOut", delay: 1.5 }}
             >
               <div className="flex items-center gap-3 md:gap-4 border-b border-white/10 pb-3 md:pb-4 mb-3 md:mb-4">
-                <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-gradient-to-br from-[#9b51e0] to-[#ff6900] flex items-center justify-center text-white font-sans text-lg md:text-xl font-bold">Aa</div>
+                <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-gradient-to-br from-[#fe9e34] to-[#ffb05b] flex items-center justify-center text-white font-sans text-lg md:text-xl font-bold">Aa</div>
                 <div>
-                  <span className="font-mono text-[7px] md:text-[8px] uppercase tracking-widest text-white/40 block mb-0.5 md:mb-1">DreamTalent Type</span>
+                  <span className="font-mono text-[7px] md:text-[8px] uppercase tracking-widest text-white/55 block mb-0.5 md:mb-1">DreamTalent Type</span>
                   <span className="text-white font-bold font-sans tracking-tight text-sm md:text-base">Montserrat</span>
                 </div>
               </div>
               <div className="flex flex-col gap-2 md:gap-3">
                 <div className="flex justify-between items-baseline">
                   <span className="text-white font-bold text-xl md:text-2xl font-sans">Header 1</span>
-                  <span className="font-mono text-[7px] md:text-[8px] text-white/30">72px / Bold</span>
+                  <span className="font-mono text-[7px] md:text-[8px] text-white/50">72px / Bold</span>
                 </div>
                 <div className="flex justify-between items-baseline">
                   <span className="text-white/80 font-bold text-base md:text-lg font-sans">Header 2</span>
-                  <span className="font-mono text-[7px] md:text-[8px] text-white/30">48px / Semibold</span>
+                  <span className="font-mono text-[7px] md:text-[8px] text-white/50">48px / Semibold</span>
                 </div>
                 <div className="flex justify-between items-baseline">
-                  <span className="text-white/50 text-xs md:text-sm font-sans">Body Text</span>
-                  <span className="font-mono text-[7px] md:text-[8px] text-white/30">16px / Regular</span>
+                  <span className="text-white/60 text-xs md:text-sm font-sans">Body Text</span>
+                  <span className="font-mono text-[7px] md:text-[8px] text-white/50">16px / Regular</span>
                 </div>
               </div>
             </motion.div>
@@ -215,44 +215,27 @@ export default function WebForumDesignPage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
           >
-            <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest mb-4">UI/UX & Web</p>
-            <h2 className="font-heading font-black text-5xl md:text-6xl lg:text-[4rem] leading-[0.9] tracking-tighter text-white mb-6">
+            <p className="font-mono text-[10px] text-white/55 uppercase tracking-widest mb-4">UI/UX & Web</p>
+            <h2 className="font-heading font-black text-5xl md:text-6xl lg:text-[clamp(30px,3vw,52px)] leading-[0.95] tracking-tighter text-white mb-6">
               DIGITAL<br className="hidden lg:block"/> PLATFORMS
             </h2>
-            <p className="font-body text-sm text-white/50 mb-10 max-w-[280px] lg:ml-auto">
+            <p className="font-body text-sm text-white/60 mb-10 max-w-[280px] lg:ml-auto">
               Designing and building seamless user interfaces for polished websites and digital forums.
             </p>
 
-            {/* Stats */}
-            <div className="flex flex-col gap-6 items-start lg:items-end lg:ml-auto">
-              <div className="flex items-center gap-4 flex-row-reverse lg:flex-row">
-                <div className="text-left lg:text-right">
-                  <span className="block text-white font-bold font-mono text-lg">50+</span>
-                  <span className="block text-[9px] text-white/40 uppercase tracking-wider">Projects Completed</span>
+            {/* Chỉ ghi điều kiểm được trên 2 trang bên dưới (bản cũ ghi 50+ dự án, 30+ khách hàng, không có nguồn) */}
+            <dl className="flex flex-col gap-5 items-start lg:items-end lg:ml-auto">
+              {[
+                ["2", "live websites below"],
+                ["EN + VI", "bilingual content"],
+                ["2", "layouts each, desktop and mobile"],
+              ].map(([v, l]) => (
+                <div key={l} className="flex flex-col-reverse lg:text-right">
+                  <dt className="font-body text-[13px] text-white/60">{l}</dt>
+                  <dd className="font-heading text-[22px] font-bold text-white">{v}</dd>
                 </div>
-                <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center bg-white/5 text-white/50 shadow-[0_0_20px_rgba(255,255,255,0.05)]">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                </div>
-              </div>
-              <div className="flex items-center gap-4 flex-row-reverse lg:flex-row">
-                <div className="text-left lg:text-right">
-                  <span className="block text-white font-bold font-mono text-lg">30+</span>
-                  <span className="block text-[9px] text-white/40 uppercase tracking-wider">Happy Clients</span>
-                </div>
-                <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center bg-white/5 text-white/50 shadow-[0_0_20px_rgba(255,255,255,0.05)]">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                </div>
-              </div>
-              <div className="flex items-center gap-4 flex-row-reverse lg:flex-row">
-                <div className="text-left lg:text-right">
-                  <span className="block text-white font-bold font-mono text-lg">5+</span>
-                  <span className="block text-[9px] text-white/40 uppercase tracking-wider">Years Experience</span>
-                </div>
-                <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center bg-white/5 text-white/50 shadow-[0_0_20px_rgba(255,255,255,0.05)]">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                </div>
-              </div>
-            </div>
+              ))}
+            </dl>
           </motion.div>
 
         </div>
@@ -329,21 +312,21 @@ export default function WebForumDesignPage() {
                   
                   <div className="lg:col-span-4 bg-[#0A0A0A] border border-white/5 p-8 rounded-[2rem] flex flex-col gap-6">
                     <div>
-                      <h4 className="font-mono text-[10px] text-white/40 uppercase tracking-widest mb-2">Role</h4>
+                      <h4 className="font-mono text-[10px] text-white/55 uppercase tracking-widest mb-2">Role</h4>
                       <p className="text-white font-medium">Lead UI/UX Designer, Frontend Developer</p>
                     </div>
                     <div className="w-full h-[1px] bg-white/5" />
                     <div>
-                      <h4 className="font-mono text-[10px] text-white/40 uppercase tracking-widest mb-2">Platform</h4>
+                      <h4 className="font-mono text-[10px] text-white/55 uppercase tracking-widest mb-2">Platform</h4>
                       <p className="text-white font-medium">Responsive Web (Desktop & Mobile)</p>
                     </div>
                     <div className="w-full h-[1px] bg-white/5" />
                     <div>
-                      <h4 className="font-mono text-[10px] text-white/40 uppercase tracking-widest mb-2">The Challenge</h4>
+                      <h4 className="font-mono text-[10px] text-white/55 uppercase tracking-widest mb-2">The Challenge</h4>
                       <p className="text-white/70 text-sm leading-relaxed">
                         {isThinkSmart 
                           ? "Transforming a traditional insurance brand into a modern, trust-building digital platform that converts visitors into leads seamlessly."
-                          : "Creating an energetic, bold, and highly visual portfolio platform for talent and entertainment acts to stand out."}
+                          : "Making a sales and marketing employer feel worth joining to candidates who have never heard of it."}
                       </p>
                     </div>
                   </div>
@@ -384,18 +367,18 @@ export default function WebForumDesignPage() {
                           </div>
                         ) : (
                           <div className="flex flex-col gap-4">
-                            <div className="w-full h-32 rounded-2xl bg-gradient-to-br from-[#9b51e0] to-[#ff6900] shadow-[0_20px_50px_rgba(155,81,224,0.3)] flex items-end p-5 transition-transform hover:-translate-y-2 cursor-crosshair">
+                            <div className="w-full h-32 rounded-2xl bg-gradient-to-br from-[#fe9e34] to-[#ffb05b] shadow-[0_20px_50px_rgba(254,158,52,0.25)] flex items-end p-5 transition-transform hover:-translate-y-2 cursor-crosshair">
                               <div className="w-full flex justify-between items-center text-white">
-                                <span className="font-bold text-lg">Brand Gradient</span>
-                                <span className="font-mono text-sm opacity-80">Linear 135deg</span>
+                                <span className="font-bold text-lg text-black">Brand Orange</span>
+                                <span className="font-mono text-sm text-black/80">#FE9E34</span>
                               </div>
                             </div>
                             <div className="flex gap-4 h-24">
-                              <div className="flex-1 rounded-2xl bg-[#111111] border border-white/10 flex items-end p-4 transition-transform hover:-translate-y-2 cursor-crosshair">
-                                <span className="font-mono text-[10px] text-white/80">#111111</span>
+                              <div className="flex-1 rounded-2xl bg-[#141414] border border-white/10 flex items-end p-4 transition-transform hover:-translate-y-2 cursor-crosshair">
+                                <span className="font-mono text-[10px] text-white/80">#141414</span>
                               </div>
-                              <div className="flex-1 rounded-2xl bg-[#1a1a1a] border border-white/10 flex items-end p-4 transition-transform hover:-translate-y-2 cursor-crosshair">
-                                <span className="font-mono text-[10px] text-white/80">#1A1A1A</span>
+                              <div className="flex-1 rounded-2xl bg-[#ffb05b] border border-white/10 flex items-end p-4 transition-transform hover:-translate-y-2 cursor-crosshair">
+                                <span className="font-mono text-[10px] text-black/80">#FFB05B</span>
                               </div>
                             </div>
                           </div>
@@ -409,7 +392,7 @@ export default function WebForumDesignPage() {
                            <div className="flex items-center justify-between border-b border-white/10 pb-6 mb-6">
                              <div className="flex items-baseline gap-4">
                                <span className={`text-6xl text-white ${isThinkSmart ? 'font-sans' : 'font-sans font-black tracking-tighter'}`}>Aa</span>
-                               <span className={`text-2xl text-white/50 ${isThinkSmart ? 'font-sans' : 'font-sans font-medium'}`}>Bb</span>
+                               <span className={`text-2xl text-white/60 ${isThinkSmart ? 'font-sans' : 'font-sans font-medium'}`}>Bb</span>
                              </div>
                              <div className="text-right">
                                <p className="text-white font-bold text-lg">{isThinkSmart ? 'Roboto' : 'Montserrat'}</p>
@@ -420,15 +403,15 @@ export default function WebForumDesignPage() {
                            <div className="space-y-4">
                              <div className="flex items-center justify-between">
                                <span className={`text-3xl text-white ${isThinkSmart ? 'font-bold' : 'font-black tracking-tight'}`}>Heading 1</span>
-                               <span className="font-mono text-[10px] text-white/40">72px / {isThinkSmart ? 'Bold' : 'Black'}</span>
+                               <span className="font-mono text-[10px] text-white/55">72px / {isThinkSmart ? 'Bold' : 'Black'}</span>
                              </div>
                              <div className="flex items-center justify-between">
                                <span className={`text-xl text-white/80 ${isThinkSmart ? 'font-medium' : 'font-bold'}`}>Heading 2</span>
-                               <span className="font-mono text-[10px] text-white/40">48px / {isThinkSmart ? 'Medium' : 'Bold'}</span>
+                               <span className="font-mono text-[10px] text-white/55">48px / {isThinkSmart ? 'Medium' : 'Bold'}</span>
                              </div>
                              <div className="flex items-center justify-between">
                                <span className="text-base text-white/60">Body text paragraphs</span>
-                               <span className="font-mono text-[10px] text-white/40">16px / Regular</span>
+                               <span className="font-mono text-[10px] text-white/55">16px / Regular</span>
                              </div>
                            </div>
                         </div>
@@ -440,7 +423,7 @@ export default function WebForumDesignPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
                    <div className="bg-[#0A0A0A] border border-white/5 rounded-[2rem] p-10 flex flex-col">
                      <div className="mb-10">
-                       <h4 className="font-mono text-[10px] text-white/40 uppercase tracking-widest mb-2">02 / User Interface</h4>
+                       <h4 className="font-mono text-[10px] text-white/55 uppercase tracking-widest mb-2">02 / User Interface</h4>
                        <h3 className="font-heading text-2xl font-bold text-white">Component System</h3>
                      </div>
                      <div className="flex-1 flex flex-col justify-center gap-6">
@@ -468,29 +451,9 @@ export default function WebForumDesignPage() {
                           </>
                         ) : (
                           <>
-                            {/* DreamTalent Buttons */}
-                            <div className="flex flex-wrap gap-4">
-                              <button className="relative px-8 py-3 rounded-full text-[11px] font-bold text-white uppercase tracking-wider overflow-hidden group/btn">
-                                <span className="absolute inset-0 bg-gradient-to-r from-[#9b51e0] to-[#ff6900] transition-transform group-hover/btn:scale-110" />
-                                <span className="relative z-10">Book Artist</span>
-                              </button>
-                              <button className="px-8 py-3 rounded-full text-[11px] font-bold text-white uppercase tracking-wider border border-white/20 hover:bg-white/10 transition-colors">View Roster</button>
-                            </div>
-                            {/* DreamTalent Artist Profile Card */}
-                            <div className="w-full bg-[#111] border border-white/10 rounded-2xl p-4 flex gap-4 items-center shadow-2xl relative overflow-hidden group/card">
-                              <div className="absolute inset-0 bg-gradient-to-br from-[#9b51e0]/10 to-[#ff6900]/10 opacity-0 group-hover/card:opacity-100 transition-opacity" />
-                              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#1a1a1a] to-[#222] border border-white/5 relative z-10 overflow-hidden">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src="https://images.unsplash.com/photo-1493225457124-a1a2a5956093?w=500&q=80" alt="Artist" className="w-full h-full object-cover" />
-                              </div>
-                              <div className="relative z-10 flex-1">
-                                <h4 className="text-white font-bold text-sm mb-1">DJ Martin</h4>
-                                <p className="text-white/50 text-[10px] uppercase tracking-wider mb-2">Electronic Producer</p>
-                                <div className="flex gap-2">
-                                  <span className="px-2 py-1 bg-white/5 rounded text-[8px] text-white/70 border border-white/10">House</span>
-                                  <span className="px-2 py-1 bg-white/5 rounded text-[8px] text-white/70 border border-white/10">Techno</span>
-                                </div>
-                              </div>
+                            {/* Cắt thẳng từ trang dreamtalent.com.vn đang chạy */}
+                            <div className="relative aspect-[1440/900] w-full overflow-hidden rounded-2xl border border-white/10 bg-white">
+                              <Image src={project.image} alt="Core values section on the Dream Talent website" fill sizes="(max-width: 1024px) 100vw, 640px" className="object-cover object-[50%_36%]" />
                             </div>
                           </>
                         )}
@@ -501,7 +464,7 @@ export default function WebForumDesignPage() {
                      {/* Decorative grid */}
                      <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-10" />
                      <div className="relative z-10 mb-10">
-                       <h4 className="font-mono text-[10px] text-white/40 uppercase tracking-widest mb-2">03 / Architecture</h4>
+                       <h4 className="font-mono text-[10px] text-white/55 uppercase tracking-widest mb-2">03 / Architecture</h4>
                        <h3 className="font-heading text-2xl font-bold text-white">Wireframing</h3>
                      </div>
                      <div className="relative z-10 flex-1 flex items-center justify-center min-h-[280px]">
@@ -560,7 +523,7 @@ export default function WebForumDesignPage() {
                                  <div className="w-5/6 h-2 bg-black/40 rounded-sm" />
                                  <div className="w-16 h-5 mt-1 bg-[#c40000] rounded-full" />
                                </div>
-                               <div className="absolute right-0 bottom-0 w-1/2 h-full opacity-50 bg-[url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80')] bg-cover bg-center [mask-image:linear-gradient(to_left,black,transparent)]" />
+                               <div className="absolute right-0 bottom-0 w-1/2 h-full opacity-50 bg-gradient-to-l from-[#c40000]/30 to-transparent bg-cover bg-center [mask-image:linear-gradient(to_left,black,transparent)]" />
                              </div>
                              {/* Content Section */}
                              <div className="flex-1 p-4 bg-white flex flex-col gap-3">
@@ -606,53 +569,8 @@ export default function WebForumDesignPage() {
                            </div>
                          </div>
                        ) : (
-                         <div className="w-[80%] max-w-[300px] aspect-[9/16] border border-white/20 rounded-[2rem] p-4 flex flex-col gap-4 bg-[#111] backdrop-blur-sm shadow-2xl overflow-hidden relative">
-                            {/* Header */}
-                            <div className="flex justify-between items-center mb-2 relative z-10">
-                              <span className="text-white font-black text-xs tracking-tighter">DREAM TALENT</span>
-                              <div className="w-6 h-6 rounded-full overflow-hidden border border-white/20">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="Avatar" className="w-full h-full object-cover" />
-                              </div>
-                            </div>
-                            {/* Hero Image */}
-                            <div className="w-full h-32 rounded-2xl border border-white/10 relative overflow-hidden z-10">
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=500&q=80" alt="Concert" className="absolute inset-0 w-full h-full object-cover" />
-                              <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                                <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center shadow-lg border border-white/30">
-                                  <div className="w-0 h-0 border-t-[5px] border-t-transparent border-l-[8px] border-l-white border-b-[5px] border-b-transparent ml-1" />
-                                </div>
-                              </div>
-                            </div>
-                            {/* Titles */}
-                            <div className="relative z-10">
-                              <h2 className="text-transparent bg-clip-text bg-gradient-to-r from-[#9b51e0] to-[#ff6900] font-black text-sm text-center">FEATURED ARTISTS</h2>
-                              <p className="text-white/50 text-[8px] text-center mb-2">Discover the best talents in the industry.</p>
-                            </div>
-                            {/* Artist Grid */}
-                            <div className="grid grid-cols-2 gap-3 flex-1 relative z-10">
-                              <div className="rounded-xl border border-white/10 relative overflow-hidden group">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src="https://images.unsplash.com/photo-1493225457124-a1a2a5956093?w=200&q=80" alt="A" className="absolute inset-0 w-full h-full object-cover opacity-60" />
-                                <div className="absolute bottom-2 left-2 text-[8px] font-bold text-white">DJ Martin</div>
-                              </div>
-                              <div className="rounded-xl border border-white/10 relative overflow-hidden group">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src="https://images.unsplash.com/photo-1520638012648-4cd82470725f?w=200&q=80" alt="A" className="absolute inset-0 w-full h-full object-cover opacity-60" />
-                                <div className="absolute bottom-2 left-2 text-[8px] font-bold text-white">Alisa</div>
-                              </div>
-                              <div className="rounded-xl border border-white/10 relative overflow-hidden group">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200&q=80" alt="A" className="absolute inset-0 w-full h-full object-cover opacity-60" />
-                                <div className="absolute bottom-2 left-2 text-[8px] font-bold text-white">The Band</div>
-                              </div>
-                              <div className="rounded-xl border border-white/10 relative overflow-hidden group">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src="https://images.unsplash.com/photo-1493225457124-a1a2a5956093?w=200&q=80" alt="A" className="absolute inset-0 w-full h-full object-cover opacity-60" />
-                                <div className="absolute bottom-2 left-2 text-[8px] font-bold text-white">Vocalist</div>
-                              </div>
-                            </div>
+                         <div className="relative w-[62%] max-w-[230px] aspect-[9/16] overflow-hidden rounded-[2rem] border-[6px] border-[#1a1a1a] bg-white shadow-2xl">
+                           <Image src={project.mobileImage} alt="Dream Talent website on a phone" fill sizes="230px" className="object-cover object-top" />
                          </div>
                        )}
                      </div>
@@ -677,8 +595,8 @@ export default function WebForumDesignPage() {
                             <div className="w-3.5 h-3.5 rounded-full bg-white/20 group-hover:bg-[#27c93f] transition-colors duration-300 delay-150" />
                           </div>
                           <div className="flex-1 max-w-sm mx-auto bg-black/50 border border-white/5 h-8 rounded-md flex items-center justify-center gap-2 opacity-50 group-hover:opacity-100 transition-opacity duration-300">
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/40"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                            <span className="font-mono text-[10px] text-white/50 tracking-wider">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white/55"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <span className="font-mono text-[10px] text-white/60 tracking-wider">
                               {project.url !== "#" ? project.url.replace("https://", "").replace(/\/$/, "") : "localhost:3000"}
                             </span>
                           </div>
@@ -693,8 +611,7 @@ export default function WebForumDesignPage() {
                               fill
                               className="object-cover object-top"
                               sizes="(max-width: 1200px) 100vw, 1200px"
-                              quality={100}
-                            />
+                                                          />
                           </div>
                           {/* Scrolling Indicator */}
                           <div className="absolute bottom-8 right-8 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
@@ -717,13 +634,12 @@ export default function WebForumDesignPage() {
                         <div className="relative w-full aspect-[9/19] overflow-hidden bg-[#111] cursor-ns-resize">
                           <div className="absolute top-0 left-0 w-full h-[300%] group-hover:-translate-y-[66.66%] transition-transform duration-[12s] ease-in-out delay-300 z-0">
                             <Image
-                              src={project.image}
+                              src={project.mobileImage}
                               alt={`${project.name} Mobile UI`}
                               fill
                               className="object-cover object-center"
                               sizes="320px"
-                              quality={80}
-                            />
+                                                          />
                           </div>
                         </div>
                      </div>
@@ -751,7 +667,7 @@ export default function WebForumDesignPage() {
           <h3 className="font-heading text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">
             Detailed breakdowns coming soon
           </h3>
-          <p className="font-body text-base text-white/50 max-w-lg mx-auto mb-10 leading-relaxed">
+          <p className="font-body text-base text-white/60 max-w-lg mx-auto mb-10 leading-relaxed">
             The full UI/UX design process, architectural wireframes, and performance results for each project are currently being documented.
           </p>
           <Link

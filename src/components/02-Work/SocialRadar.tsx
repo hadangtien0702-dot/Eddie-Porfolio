@@ -72,7 +72,7 @@ export default function SocialRadar({ posts, dragX, dragY, scale = 1.35 }: Socia
 
         {/* Label */}
         <div className="absolute bottom-2 left-0 right-0 text-center">
-           <span className="font-mono text-[8px] text-white/30 uppercase tracking-widest">Radar_Tracking</span>
+           <span className="font-mono text-[8px] text-white/50 uppercase tracking-widest">Radar_Tracking</span>
         </div>
       </div>
       

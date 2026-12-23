@@ -68,7 +68,7 @@ export function FullscreenLightbox({
             <motion.button 
               initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -20, opacity: 0 }}
               onClick={(e) => { e.stopPropagation(); setCurrentIndex((p) => (p - 1 + images.length) % images.length); }} 
-              className="absolute left-6 md:left-12 top-1/2 -translate-y-1/2 w-16 h-16 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 text-white/40 hover:text-white border border-white/5 transition-all z-[110]"
+              className="absolute left-6 md:left-12 top-1/2 -translate-y-1/2 w-16 h-16 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 text-white/55 hover:text-white border border-white/5 transition-all z-[110]"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </motion.button>
@@ -76,7 +76,7 @@ export function FullscreenLightbox({
             <motion.button 
               initial={{ x: 20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 20, opacity: 0 }}
               onClick={(e) => { e.stopPropagation(); setCurrentIndex((p) => (p + 1) % images.length); }} 
-              className="absolute right-6 md:right-12 top-1/2 -translate-y-1/2 w-16 h-16 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 text-white/40 hover:text-white border border-white/5 transition-all z-[110]"
+              className="absolute right-6 md:right-12 top-1/2 -translate-y-1/2 w-16 h-16 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 text-white/55 hover:text-white border border-white/5 transition-all z-[110]"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </motion.button>
@@ -143,7 +143,7 @@ export function FullscreenLightbox({
                 {String(currentIndex + 1).padStart(2, "0")}
               </span>
               <div className="h-4 w-[1px] bg-white/10" />
-              <span className="font-body text-[12px] font-bold text-white/40 uppercase tracking-[0.2em]">
+              <span className="font-body text-[12px] font-bold text-white/55 uppercase tracking-[0.2em]">
                 CULTURAL VISUALS
               </span>
               <div className="h-4 w-[1px] bg-white/10" />

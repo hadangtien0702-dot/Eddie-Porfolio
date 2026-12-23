@@ -3,7 +3,9 @@ import fs from 'fs';
 import path from 'path';
 
 const SUPABASE_URL = 'https://yfftfzmqpubjmehvxfdw.supabase.co';
-const SERVICE_ROLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlmZnRmem1xcHViam1laHZ4ZmR3Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NTk5NTY2NCwiZXhwIjoyMDkxNTcxNjY0fQ.AoaOy4sapHuX3j3TbaXZBdM-dFZYg5OZhlqo4B7zSBE';
+// Khoá toàn quyền: KHÔNG ghi vào mã. Đặt biến SUPABASE_SERVICE_ROLE_KEY trước khi chạy.
+const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+if (!SERVICE_ROLE_KEY) throw new Error('Thiếu SUPABASE_SERVICE_ROLE_KEY');
 const BUCKET = 'Porfolio';
 const LOCAL_BASE = 'g:/2026/Porto/V3.2/V3/public/images';
 
