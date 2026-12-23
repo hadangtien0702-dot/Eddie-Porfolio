@@ -7,7 +7,7 @@
 // Nguyên tắc câu chữ: không từ chuyên ngành, mọi con số truy được về nguồn công khai
 // trong data/ — giữ đúng kỷ luật của Resume.tsx (số không nguồn đã bị loại 19/7/2026).
 
-import { useRouter } from "next/navigation";
+import { diTrang } from "@/components/ui/ChuyenTrang";
 import {
   Mail,
   Phone,
@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 
 export default function HoSo() {
-  const router = useRouter();
 
   const personalInfo = {
     fullName: "HÀ ĐĂNG TIẾN (EDDIE)",
@@ -480,7 +479,7 @@ export default function HoSo() {
       <div className="no-print fixed top-6 left-0 right-0 z-50 px-4 pointer-events-none">
         <div className="max-w-4xl mx-auto flex items-center justify-between w-full pointer-events-auto">
           <button
-            onClick={() => router.push("/")}
+            onClick={() => diTrang("/")}
             className="flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-white/5 hover:bg-white/10 border border-white/10 backdrop-blur-md text-[13px] font-medium cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95"
           >
             <ArrowLeft className="w-4 h-4 text-accent" aria-hidden="true" />

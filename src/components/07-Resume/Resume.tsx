@@ -16,7 +16,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { diTrang } from "@/components/ui/ChuyenTrang";
 import {
   Mail,
   Phone,
@@ -362,7 +362,6 @@ const T = {
 } as const;
 
 export default function Resume() {
-  const router = useRouter();
   const [lang, setLang] = useState<Lang>("en");
   const t = T[lang];
 
@@ -650,7 +649,7 @@ export default function Resume() {
       <div className="no-print fixed top-6 left-0 right-0 z-50 px-4 pointer-events-none">
         <div className="max-w-4xl mx-auto flex items-center justify-between w-full pointer-events-auto">
           <button
-            onClick={() => router.push("/")}
+            onClick={() => diTrang("/")}
             className="flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-white/90 hover:bg-white text-zinc-700 hover:text-black border border-zinc-200/90 shadow-sm backdrop-blur-md text-[13px] font-semibold cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95"
           >
             <ArrowLeft className="w-4 h-4 text-accent" aria-hidden="true" />

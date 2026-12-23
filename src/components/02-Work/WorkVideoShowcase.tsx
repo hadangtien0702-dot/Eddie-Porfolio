@@ -80,12 +80,13 @@ export default function WorkVideoShowcase() {
     <section
       id="work"
       data-video-showcase="mau-9"
-      className="relative z-10 -mt-[100svh] w-full motion-reduce:mt-0 lg:h-[240vh]"
+      className="relative z-10 -mt-[100svh] w-full motion-reduce:mt-0 lg:h-[340vh] lg:motion-reduce:h-[240vh]"
       style={{ backgroundColor: NEN }}
     >
       {/* Nền giấy kéo lên một màn hình: khu phim phía trước tan ra thì thấy giấy, không thấy nền đen của trang */}
       <div className="pointer-events-none absolute inset-x-0 bottom-full h-svh motion-reduce:hidden" style={{ backgroundColor: NEN }} aria-hidden="true" />
-      {/* Máy tính: khung ghim, đứng lại 140% chiều cao màn hình cuộn để có thời gian xem.
+      {/* Máy tính: khung ghim, đứng lại 140% chiều cao màn hình cuộn để có thời gian xem,
+          rồi thêm 100% nữa cho khu Design bay lên lát kín (WorkPosts kéo lên đè 200%).
           Điện thoại: cao theo video, nút nằm ngay dưới video. */}
       <div
         ref={khung}

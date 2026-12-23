@@ -332,43 +332,31 @@ function Khu({ tinh }: { tinh: boolean }) {
       mm.add("(min-width: 1024px)", () => {
         const san = khu.current!.querySelector<HTMLElement>(".ai-may")!;
         const h2 = san.querySelector<HTMLElement>("h2")!;
-        const tach = SplitText.create(h2, { type: "lines,chars", mask: "lines", linesClass: "dong", aria: "auto" });
-        const chars = tach.chars as HTMLElement[], khuon = (tach.masks || []) as HTMLElement[];
+        const tach = SplitText.create(h2, { type: "words", mask: "words", wordsClass: "dong", aria: "auto" });
         const phuDe = san.querySelectorAll<HTMLElement>(".ai-phu");
-        gsap.from(chars, { yPercent: 130, rotate: 12, duration: 0.8, ease: "power4.out", stagger: 0.018, scrollTrigger: { trigger: khu.current, start: "top 38%", toggleActions: "play none none reverse" } });
+        gsap.from(tach.words, { yPercent: 115, duration: 0.85, ease: "power4.out", stagger: 0.055, scrollTrigger: { trigger: khu.current, start: "top 38%", toggleActions: "play none none reverse" } });
         gsap.from(phuDe, { y: 40, opacity: 0, duration: 0.7, ease: "power3.out", stagger: 0.09, delay: 0.25, scrollTrigger: { trigger: khu.current, start: "top 30%", toggleActions: "play none none reverse" } });
         const the = san.querySelector<HTMLElement>(".ai-the")!;
         gsap.from(the, { yPercent: 160, rotate: -40, opacity: 0, duration: 0.9, ease: "back.out(1.5)", scrollTrigger: { trigger: khu.current, start: "top 45%", toggleActions: "play none none reverse" } });
 
-        let dich: { x: number; y: number }[] = [], ho = false;
         const TONG = 0.8 + 1.7; // 80% trước khi ghim + quãng ghim (khu cao 270svh)
         const s = { u: 0 };
         gsap.to(s, {
           u: TONG,
           ease: "none",
-          scrollTrigger: { trigger: khu.current, start: "top 80%", end: "bottom bottom", scrub: 0.3, onRefresh: () => { dich = []; } },
+          scrollTrigger: { trigger: khu.current, start: "top 80%", end: "bottom bottom", scrub: 0.3 },
           onUpdate: () => {
             vaoMay.current = doan(s.u, 0.12, 1.12);
             const ra = doan(s.u, 1.62, TONG - 0.04);
-            // Chữ bị hút vào miệng ống bên phải
-            if (ra > 0 || ho) {
-              if (!dich.length) {
-                const m = san.getBoundingClientRect();
-                dich = chars.map((c) => { const r = c.getBoundingClientRect(); return { x: m.left + m.width * 0.86 - r.left - r.width / 2, y: m.top + m.height * 0.7 - r.top - r.height / 2 }; });
-              }
-              ho = ra > 0;
-              khuon.forEach((m) => { m.style.overflow = ho ? "visible" : ""; });
-              chars.forEach((c, i) => {
-                const e = Math.pow(doan(ra, 0.01 * (chars.length - i) * 0.6, 0.34 + 0.01 * (chars.length - i) * 0.6), 2.2);
-                c.style.transform = `translate3d(${(dich[i].x * e).toFixed(1)}px,${(dich[i].y * e - Math.sin(e * Math.PI) * 130).toFixed(1)}px,0) rotate(${(e * 300).toFixed(0)}deg) scale(${(1 - e * 0.94).toFixed(3)})`;
-              });
-              phuDe.forEach((x) => { x.style.opacity = (1 - doan(ra, 0.05, 0.28)).toFixed(3); });
-            }
+            // Luồng sáng quét từ trái sang xoá chữ về phía miệng ống bên phải. Chữ đứng yên, không văng
+            const m = muot(doan(ra, 0.02, 0.44));
+            h2.style.maskImage = m > 0 ? `linear-gradient(96deg, transparent ${(m * 155 - 35).toFixed(1)}%, #000 ${(m * 155).toFixed(1)}%)` : "";
+            phuDe.forEach((x) => { x.style.opacity = ra > 0 ? (1 - doan(ra, 0.05, 0.28)).toFixed(3) : ""; });
             const R = Math.hypot(window.innerWidth, window.innerHeight);
             const no = Math.pow(doan(ra, 0.42, 0.8), 2);
             phu.current!.style.visibility = no > 0 && ra < 0.985 ? "visible" : "hidden";
             phu.current!.style.clipPath = `circle(${(no * R).toFixed(0)}px at 86% 66%)`;
-            phu.current!.style.backgroundColor = gsap.utils.interpolate("#ff4000", "#000000", doan(ra, 0.76, 1)) as string;
+            phu.current!.style.setProperty("--toi", doan(ra, 0.76, 1).toFixed(3));
             // Đen hẳn thì ẩn cả khu: khu Studio đã nằm sẵn bên dưới, còn tối, bật đèn ngay tại chỗ
             khu.current!.style.visibility = ra >= 0.985 ? "hidden" : "";
             vo.current!.style.transform = `scale(${(1 - 0.035 * (1 - doan(s.u, 0, 0.8))).toFixed(4)})`;
@@ -380,8 +368,8 @@ function Khu({ tinh }: { tinh: boolean }) {
       // ── Điện thoại: nội dung chảy dọc, ống thổi ra khi cuộn tới, rời đi thì cả khung thu lại
       mm.add("(max-width: 1023px)", () => {
         const h2 = khu.current!.querySelector<HTMLElement>(".ai-dt h2")!;
-        const tach = SplitText.create(h2, { type: "lines,chars", mask: "lines", linesClass: "dong", aria: "auto" });
-        gsap.from(tach.chars, { yPercent: 130, rotate: 12, duration: 0.8, ease: "power4.out", stagger: 0.02, scrollTrigger: { trigger: h2, start: "top 82%", toggleActions: "play none none reverse" } });
+        const tach = SplitText.create(h2, { type: "words", mask: "words", wordsClass: "dong", aria: "auto" });
+        gsap.from(tach.words, { yPercent: 115, duration: 0.85, ease: "power4.out", stagger: 0.055, scrollTrigger: { trigger: h2, start: "top 82%", toggleActions: "play none none reverse" } });
         const s = { u: 0 };
         gsap.to(s, { u: 1, ease: "none", onUpdate: () => { vaoDt.current = s.u; }, scrollTrigger: { trigger: dt.current, start: "top 78%", end: "top 6%", scrub: 0.3 } });
         gsap.to(vo.current, { scale: 0.86, rotateX: 14, yPercent: -4, opacity: 0.25, transformOrigin: "50% 100%", ease: "none", scrollTrigger: { trigger: khu.current, start: "bottom 72%", end: "bottom 5%", scrub: true } });
@@ -404,7 +392,7 @@ function Khu({ tinh }: { tinh: boolean }) {
   const mota = "I set up AI production lines that turn a single script into localized video ads, with an editor checking every step.";
 
   return (
-    <section ref={khu} id="ai" data-den={tinh ? 0 : 0.36} className={`relative z-10 w-full bg-black ${tinh ? "" : "lg:h-[270svh]"}`} style={{ perspective: "1200px" }}>
+    <section ref={khu} id="ai" data-den={tinh ? 0 : 0.36} className={`relative w-full bg-black ${tinh ? "z-10" : "z-[21] -mt-[30svh] rounded-t-[40px] lg:h-[270svh]"}`} style={{ perspective: "1200px" }}>
       <div className={tinh ? "p-2 md:p-3" : "p-2 md:p-3 lg:sticky lg:top-0 lg:h-svh"}>
         <div ref={vo} data-theme="light" className="hero-shell relative h-full w-full overflow-hidden rounded-[24px] md:rounded-[32px]" style={{ background: "var(--h-bg)" }}>
           <div className="pointer-events-none absolute left-1/2 top-[-8%] h-[1100px] w-[1100px] -translate-x-1/2" style={{ background: "radial-gradient(circle, rgba(255,110,40,.20), transparent 62%)" }} aria-hidden="true" />
@@ -443,7 +431,9 @@ function Khu({ tinh }: { tinh: boolean }) {
           </div>
         </div>
         {/* Quầng cam nổ ra từ miệng ống, phủ kín rồi tắt thành đen */}
-        <div ref={phu} className="pointer-events-none invisible absolute inset-0 z-30 hidden bg-accent lg:block" aria-hidden="true" />
+        <div ref={phu} className="pointer-events-none invisible absolute inset-0 z-30 hidden bg-black lg:block" aria-hidden="true">
+          <div className="absolute inset-0 bg-[radial-gradient(75%_110%_at_86%_66%,#ff9d57,#ff6a20_26%,#ff4000_52%,#a82300)]" style={{ opacity: "calc(1 - var(--toi, 0))" }} />
+        </div>
       </div>
     </section>
   );

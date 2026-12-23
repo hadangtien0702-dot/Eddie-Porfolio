@@ -8,6 +8,8 @@ import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/ui/SmoothScroll";
+import ChuyenTrang from "@/components/ui/ChuyenTrang";
+import ConTro from "@/components/ui/ConTro";
 import { SITE_URL, trang } from "@/data/seo";
 import { contactData } from "@/data/contact";
 
@@ -113,7 +115,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${beVietnam.variable} ${interDisplay.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
-      <body className="antialiased bg-[#050505] text-white overflow-x-hidden min-h-screen relative" suppressHydrationWarning>
+      <body className="antialiased bg-[#050505] text-white overflow-x-clip min-h-screen relative" suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(nguoi) }} />
 
         {/* ─── Global Tech Motif Background ─── */}
@@ -137,6 +139,8 @@ export default function RootLayout({
 
         <SmoothScroll>
           {children}
+          <ChuyenTrang />
+          <ConTro />
         </SmoothScroll>
       </body>
     </html>

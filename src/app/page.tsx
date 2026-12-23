@@ -6,7 +6,7 @@ import Navigation from "@/components/00-Navigation/Navigation";
 import Overview from "@/components/01-Overview/Overview";
 import WorkFilms from "@/components/02-Work/WorkFilms";
 import WorkVideoShowcase from "@/components/02-Work/WorkVideoShowcase";
-import WorkSocial from "@/components/02-Work/WorkSocial";
+import WorkPosts from "@/components/02-Work/WorkPosts";
 import WorkAI from "@/components/02-Work/WorkAI";
 import WorkSetupWebsite from "@/components/02-Work/WorkSetupWebsite";
 import CaseStudy from "@/components/04-CaseStudy/CaseStudy";
@@ -29,7 +29,8 @@ export default function Home() {
         {/* Work: video showcase mẫu 9 (components/02-Work/WorkVideoShowcase.tsx) */}
         <WorkVideoShowcase />
       </div>
-      <WorkSocial />
+      {/* Design: cảnh 3D bằng các bài đăng (components/02-Work/WorkPosts.tsx) */}
+      <WorkPosts />
       <WorkAI />
       <WorkSetupWebsite />
 

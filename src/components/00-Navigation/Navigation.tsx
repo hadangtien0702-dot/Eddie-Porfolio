@@ -201,7 +201,7 @@ export default function Navigation() {
             </motion.a>
 
             {/* ─── Desktop Menu ─── */}
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden lg:flex items-center gap-1">
               {navItems.map((item, index) => {
                 const isActive =
                   activeSection === item.href.replace("#", "");
@@ -278,7 +278,7 @@ export default function Navigation() {
             {/* ─── Mobile Hamburger ─── */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden relative w-10 h-10 flex items-center justify-center rounded-full
+              className="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-full
                        hover:bg-white/10 transition-colors duration-300"
               aria-label="Toggle menu"
             >
@@ -312,7 +312,7 @@ export default function Navigation() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-primary/95 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-40 bg-primary/95 backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col items-center justify-center h-full gap-8">
               {navItems.map((item, index) => (

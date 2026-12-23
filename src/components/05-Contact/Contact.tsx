@@ -11,14 +11,14 @@ export default function Contact() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
-  // Tiêu đề lật dậy từng chữ theo cuộn, quầng cam dâng lên từ đáy trang
+  // Khu này kéo lên 100% màn hình, nằm sẵn sau hai cánh cửa Case Study: cửa mở thì thấy nó. Vì vậy phải cao ít nhất một màn.
+  // Tiêu đề trồi lên từng từ sau khuôn che lúc cửa mở, quầng cam dâng lên từ đáy trang
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tach = SplitText.create(".lh-tieude", { type: "words,chars", aria: "auto" });
-        gsap.set(".lh-tieude", { perspective: 900 });
-        gsap.from(tach.chars, { rotateX: -115, yPercent: 90, z: -200, opacity: 0, transformOrigin: "50% 100% -30px", stagger: 0.035, ease: "back.out(1.7)", scrollTrigger: { trigger: ref.current, start: "top 82%", end: "top 24%", scrub: 0.5 } });
+        const tach = SplitText.create(".lh-tieude", { type: "words", mask: "words", wordsClass: "dong", aria: "auto" });
+        gsap.from(tach.words, { yPercent: 115, stagger: 0.09, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 82%", end: "top 24%", scrub: 0.5 } });
         gsap.fromTo(".lh-quang", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: ref.current, start: "top 95%", end: "bottom bottom", scrub: 0.5 } });
         return () => tach.revert();
       });
@@ -32,12 +32,12 @@ export default function Contact() {
       borderWidth={1}
       glowSize={600}
       color="rgba(255,64,0,0.45)"
-      className="w-full bg-primary"
+      className="z-[1] w-full bg-primary motion-safe:-mt-[100svh]"
     >
     <section
       ref={ref}
       id="contact"
-      className="relative w-full py-20 lg:py-32 overflow-hidden"
+      className="relative flex min-h-svh w-full flex-col justify-end overflow-hidden pb-14 pt-32 lg:pb-16 lg:pt-44"
     >
       {/* Very subtle ambient glow — not centered, shifted right */}
       <div
@@ -47,7 +47,7 @@ export default function Contact() {
         }}
       />
 
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16">
 
         {/* Top row — overline + availability */}
         <motion.div

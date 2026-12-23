@@ -2,10 +2,11 @@
 
 // ─── Work: Studio + UI/UX ───
 // Dựng lại chuyển động 23/12/2026 (bản cũ: 4 mảnh giao diện giả chỉ hiện khi rê chuột, khu Studio gần như đen).
-//   STUDIO  vào: bóng tối → đèn chớp rồi bật từng cái (đúng vị trí đèn thật trong ảnh)
-//           ra : ống kính lao vào màn hình ngắm của máy quay, hiện khung REC, rồi cắt đen
-//   UI/UX   vào: hai cửa sổ web bay vào từ hai phía, trang bên trong tự cuộn theo tay
-//           ra : cửa sổ văng khỏi màn hình, chữ rơi xuống
+//   STUDIO  vào: bóng tối → đèn chớp rồi bật từng cái (đúng vị trí đèn thật trong ảnh), đèn nào bật thì chữ sáng tới đó
+//           ra : ống kính lao vào màn hình ngắm của máy quay, lướt qua khối chữ, hiện khung REC, rồi cắt đen
+//   UI/UX   vào: hai cửa sổ web trồi lên từ chiều sâu, trang bên trong tự cuộn theo tay, ánh sáng trang web hắt lên phòng
+//           ra : cả cảnh lùi về sau và tối dần trong lúc hai cánh cửa Case Study khép lại phía trước
+// Anh Tiến bỏ 23/12/2026: chữ văng từng con ("phèn"). Tiêu đề chỉ hiện theo TỪ hoặc theo KHỐI, không xoay, không rơi.
 // Khung ghim bằng CSS sticky. "Giảm chuyển động": hiện thẳng trạng thái xong.
 
 import { useRef } from "react";
@@ -39,9 +40,7 @@ function Studio({ tinh }: { tinh: boolean }) {
     () => {
       if (tinh || !khu.current) return;
       const q = gsap.utils.selector(khu);
-      const vao = q(".den-vao"), ra = q(".den-ra"), loe = q(".loe"), anh = q(".st-anh")[0], may = q(".st-may")[0], phu = q(".st-phu");
-      const tach = SplitText.create(q("h2"), { type: "chars", aria: "auto" });
-      const chars = tach.chars as HTMLElement[];
+      const vao = q(".den-vao"), ra = q(".den-ra"), loe = q(".loe"), anh = q(".st-anh")[0], may = q(".st-may")[0], phu = q(".st-phu"), khoi = q(".st-khoi")[0] as HTMLElement, chu = q(".st-chu")[0] as HTMLElement;
 
       // Đèn chớp: tắt, loé, tắt, loé, rồi sáng hẳn
       const chop = (i: number) => {
@@ -51,13 +50,12 @@ function Studio({ tinh }: { tinh: boolean }) {
         return t;
       };
       gsap.set([vao, loe, phu], { opacity: 0 });
-      gsap.set(chars, { opacity: 0 });
+      gsap.set(chu, { "--sang": 0 });
       const den = gsap.timeline({ paused: true });
       den.add(chop(0), 0.1).add(chop(1), 0.6).add(chop(2), 1.05).add(chop(3), 1.45);
-      // Chữ sáng lên kiểu đèn neon, thứ tự cố định nhưng trông ngẫu nhiên
-      chars.forEach((c, i) => {
-        const s = 1.15 + ((i * 7) % chars.length) * 0.06;
-        den.set(c, { opacity: 1 }, s).set(c, { opacity: 0 }, s + 0.05).set(c, { opacity: 0.6 }, s + 0.11).set(c, { opacity: 0.1 }, s + 0.15).to(c, { opacity: 1, duration: 0.2 }, s + 0.22);
+      // Chữ nằm sẵn trong bóng tối: mỗi đèn bật thì vệt sáng quét thêm một đoạn trên chữ, cùng nhịp loé với đèn
+      ([[0.62, 0.3, 0.45], [1.07, 0.66, 0.45], [1.47, 1, 0.8]] as const).forEach(([luc, toi, lau]) => {
+        den.to(chu, { "--sang": toi, duration: lau, ease: "power2.out" }, luc + 0.14).set(chu, { opacity: 0.45 }, luc + 0.02).set(chu, { opacity: 1 }, luc + 0.1).set(chu, { opacity: 0.6 }, luc + 0.16).to(chu, { opacity: 1, duration: 0.25 }, luc + 0.22);
       });
       den.fromTo(phu, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", stagger: 0.1 }, 1.9);
 
@@ -85,13 +83,12 @@ function Studio({ tinh }: { tinh: boolean }) {
           // Đưa màn hình ngắm vào giữa khung hình trong lúc lao tới
           anh.style.transform = `translate(-50%,-50%) translate(${((50 - MAN_NGAM.x) * z).toFixed(2)}%,${((50 - MAN_NGAM.y) * z).toFixed(2)}%) scale(${k.toFixed(4)})`;
           ra.forEach((e, i) => { (e as HTMLElement).style.opacity = i === 3 ? (1 - doan(r, 0.5, 0.8) * 0.65).toFixed(3) : "1"; });
-          chars.forEach((c, i) => {
-            const e = doan(r, 0.02 + ((i * 5) % chars.length) * 0.012, 0.22 + ((i * 5) % chars.length) * 0.012);
-            c.style.transform = e > 0 ? `translate3d(${(-e * e * 340).toFixed(0)}px,${(-e * 40).toFixed(0)}px,0) skewX(${(e * 40).toFixed(1)}deg)` : "";
-            c.style.filter = e > 0 ? `blur(${(e * 10).toFixed(1)}px)` : "";
-          });
+          // Khối chữ ở gần ống kính hơn căn phòng nên lướt qua trước, nhoè dần vì ra khỏi tầm nét
+          const e = doan(r, 0, 0.3);
+          khoi.style.transform = e > 0 ? `translate3d(${(-e * e * 16).toFixed(2)}%,${(-e * e * 26).toFixed(2)}%,0) scale(${(1 + e * e * 0.55).toFixed(4)})` : "";
+          khoi.style.filter = e > 0 ? `blur(${(e * e * 14).toFixed(1)}px)` : "";
+          khoi.style.opacity = (1 - doan(e, 0.35, 1)).toFixed(3);
           const mat = 1 - doan(r, 0, 0.2);
-          (q(".st-chu")[0] as HTMLElement).style.opacity = doan(1 - r, 0.62, 0.8).toFixed(3);
           (q(".st-duoi")[0] as HTMLElement).style.opacity = mat.toFixed(3);
           (q(".st-duoi")[0] as HTMLElement).style.visibility = mat < 0.02 ? "hidden" : "visible";
           may.style.opacity = (doan(r, 0.4, 0.62) * (1 - doan(r, 0.9, 0.93))).toFixed(3);
@@ -99,7 +96,6 @@ function Studio({ tinh }: { tinh: boolean }) {
           (q(".st-den")[0] as HTMLElement).style.opacity = doan(r, 0.9, 0.96).toFixed(3);
         },
       });
-      return () => tach.revert();
     },
     { scope: khu, dependencies: [tinh], revertOnUpdate: true }
   );
@@ -144,11 +140,14 @@ function Studio({ tinh }: { tinh: boolean }) {
         </div>
 
         <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-end px-6 pb-14 md:justify-center md:px-12 md:pb-0 lg:px-16">
-          <div className="st-chu">
-            <h2 className={`${TIEU_DE} text-[clamp(58px,11vw,176px)]`}>
-              Setup{" "}
-              <br />& Build
-            </h2>
+          <div className="st-khoi origin-left">
+            {/* --sang chạy 0 tới 1: phần chữ đã được đèn chiếu tới */}
+            <div className="st-chu" style={tinh ? undefined : { maskImage: "linear-gradient(102deg, #000 calc(var(--sang) * 135% - 35%), transparent calc(var(--sang) * 135%))", WebkitMaskImage: "linear-gradient(102deg, #000 calc(var(--sang) * 135% - 35%), transparent calc(var(--sang) * 135%))" }}>
+              <h2 className={`${TIEU_DE} text-[clamp(58px,11vw,176px)]`}>
+                Setup{" "}
+                <br />& Build
+              </h2>
+            </div>
           </div>
           <div className="st-duoi">
             <p className="st-phu mt-6 max-w-[400px] font-body text-[16px] leading-[1.6] text-white/80 md:text-[18px]">
@@ -176,23 +175,25 @@ function UiUx({ tinh }: { tinh: boolean }) {
       if (tinh || !khu.current) return;
       const q = gsap.utils.selector(khu);
       const [a, b] = q(".cs"), trang = q(".cs-trang"), quang = q(".ux-quang");
-      const tach = SplitText.create(q("h2"), { type: "chars", aria: "auto" });
-      const chars = tach.chars as HTMLElement[];
+      const tach = SplitText.create(q("h2"), { type: "words", mask: "words", wordsClass: "dong", aria: "auto" });
+      const tu = tach.words as HTMLElement[], canh = q(".ux-canh"), anh2 = q(".ux-anh");
       const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: khu.current, start: "top 14%", end: "bottom bottom", scrub: 0.4 } });
       // VÀO (0 → 1)
-      tl.fromTo(quang, { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9 }, 0)
-        .fromTo(a, { xPercent: -150, yPercent: 60, rotateY: 110, rotateZ: -26, z: -900 }, { xPercent: 0, yPercent: 0, rotateY: 12, rotateZ: -2, z: 0, duration: 1, ease: "power3.out" }, 0)
-        .fromTo(b, { xPercent: 190, yPercent: 110, rotateY: -120, rotateZ: 30, z: 700 }, { xPercent: 0, yPercent: 0, rotateY: 16, rotateZ: 1.5, z: 90, duration: 1, ease: "power3.out" }, 0.16)
-        .from(chars, { yPercent: (i: number) => (i % 2 ? 190 : -190), rotate: (i: number) => (i % 2 ? 60 : -60), opacity: 0, duration: 0.55, stagger: 0.022, ease: "back.out(1.6)" }, 0.42)
-        .from(q(".ux-phu"), { y: 60, opacity: 0, duration: 0.35, stagger: 0.08, ease: "power2.out" }, 0.85)
-        // GIỮA: trang web tự cuộn trong khung
+      tl.fromTo(quang, { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0)
+        .fromTo(a, { yPercent: 95, rotateX: -52, rotateY: 0, z: -1100, opacity: 0 }, { yPercent: 0, rotateX: 0, rotateY: 12, z: 0, opacity: 1, duration: 1, ease: "power3.out" }, 0)
+        .fromTo(b, { yPercent: 130, rotateX: -58, rotateY: 0, z: -900, opacity: 0 }, { yPercent: 0, rotateX: 0, rotateY: 16, z: 90, opacity: 1, duration: 1, ease: "power3.out" }, 0.18)
+        .from(tu, { yPercent: 112, duration: 0.5, stagger: 0.1, ease: "power3.out" }, 0.5)
+        .from(q(".ux-phu"), { y: 40, opacity: 0, duration: 0.35, stagger: 0.08, ease: "power2.out" }, 0.85)
+        // GIỮA: trang web tự cuộn trong khung, ánh sáng hắt lên phòng chuyển từ trang này sang trang kia
         .fromTo(trang, { yPercent: 0 }, { yPercent: -60, duration: 1.15, ease: "power1.inOut" }, 0.62)
-        // RA (1.6 → 2.3)
-        .to(a, { xPercent: -120, yPercent: -90, rotateZ: -46, rotateY: -70, z: 600, duration: 0.7, ease: "power2.in" }, 1.66)
-        .to(b, { xPercent: 70, yPercent: -190, rotateZ: 54, rotateX: 60, z: 800, duration: 0.7, ease: "power2.in" }, 1.72)
-        .to(chars, { y: () => window.innerHeight * 0.95, rotate: (i: number) => (i % 2 ? 130 : -110), x: (i: number) => (i % 3 - 1) * 90, duration: 0.6, stagger: { each: 0.014, from: "random" }, ease: "power2.in" }, 1.62)
-        .to(q(".ux-phu"), { opacity: 0, y: 60, duration: 0.25 }, 1.6)
-        .to(quang, { scale: 2.6, opacity: 0, duration: 0.6 }, 1.75);
+        .fromTo(anh2[1], { opacity: 0 }, { opacity: 1, duration: 0.7 }, 0.85)
+        // RA (1.55 → 2.3): lùi về sau, không văng
+        .to(q(".ux-phu"), { opacity: 0, y: -24, duration: 0.25, ease: "power1.in" }, 1.55)
+        .to(tu, { yPercent: -112, duration: 0.4, stagger: 0.07, ease: "power2.in" }, 1.6)
+        .to(a, { z: -260, rotateY: 4, duration: 0.75, ease: "power2.inOut" }, 1.55)
+        .to(b, { z: -120, rotateY: 6, duration: 0.75, ease: "power2.inOut" }, 1.55)
+        .to(canh, { scale: 0.86, opacity: 0.16, duration: 0.7, ease: "power1.in" }, 1.6)
+        .to(quang, { opacity: 0, duration: 0.6 }, 1.7);
       return () => tach.revert();
     },
     { scope: khu, dependencies: [tinh], revertOnUpdate: true }
@@ -201,8 +202,14 @@ function UiUx({ tinh }: { tinh: boolean }) {
   return (
     <section ref={khu} id="uiux" data-den={tinh ? 0 : 0.95} className={`relative z-[1] w-full ${tinh ? "py-24" : "pointer-events-none -mt-[100svh] h-[300svh]"}`}>
       <div className={`w-full overflow-hidden ${tinh ? "" : "sticky top-0 flex h-svh min-h-[600px] items-center"}`} style={{ perspective: "1500px" }}>
-        <div className="ux-quang pointer-events-none absolute left-[-6%] top-1/2 h-[1000px] w-[1000px] -translate-y-1/2" style={{ background: "radial-gradient(circle, rgba(255,90,20,0.30) 0%, transparent 62%)" }} aria-hidden="true" />
-        <div className="pointer-events-auto relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 px-6 [transform-style:preserve-3d] md:px-12 lg:grid-cols-[1.45fr_1fr] lg:gap-10 lg:px-16">
+        {/* Ánh sáng của trang web hắt lên phòng: hai ảnh rất nhỏ đã làm nhoè sẵn (tools/case/nen-anh.cjs) */}
+        <div className="ux-quang pointer-events-none absolute inset-0" aria-hidden="true">
+          {["ux-nen-1", "ux-nen-2"].map((n) => (
+            <div key={n} className="ux-anh absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(/images/03-Work/web-forum-design/${n}.webp)` }} />
+          ))}
+          <div className="absolute inset-0 bg-[radial-gradient(70%_80%_at_32%_46%,rgba(4,4,6,.12),rgba(4,4,6,.78)_74%,#000)]" />
+        </div>
+        <div className="ux-canh pointer-events-auto relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 px-6 [transform-style:preserve-3d] md:px-12 lg:grid-cols-[1.45fr_1fr] lg:gap-10 lg:px-16">
           <div className="relative mt-16 h-[min(38svh,300px)] [transform-style:preserve-3d] sm:h-[42svh] lg:mt-0 lg:h-[min(66svh,600px)]">
             {WEBSITES.map((w, i) => (
               <a
@@ -228,7 +235,7 @@ function UiUx({ tinh }: { tinh: boolean }) {
             ))}
           </div>
           <div>
-            <h2 className={`${TIEU_DE} text-[clamp(44px,12.5vw,86px)] lg:text-[clamp(48px,5.4vw,92px)]`}>
+            <h2 className={`${TIEU_DE} text-[clamp(44px,12.5vw,86px)] lg:text-[clamp(44px,5vw,75px)] whitespace-nowrap`}>
               Digital{" "}
               <br />
               Platforms

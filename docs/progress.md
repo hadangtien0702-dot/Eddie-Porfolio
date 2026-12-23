@@ -1,5 +1,35 @@
 # PROJECT PROGRESS — Eddie Portfolio V3
 
+## 23/12/2026 14:54 · Bỏ hết chữ văng và nền phẳng ở nửa sau trang chủ
+
+- **Luật từ nay:** tiêu đề chỉ hiện theo TỪ (SplitText `type: "words", mask: "words"`) hoặc theo KHỐI. Không tách từng chữ cho xoay, rơi, bay. Nền không để một màu phẳng.
+- **Studio** (`WorkSetupWebsite.tsx`): biến `--sang` quét ánh sáng qua cả khối chữ, mỗi đèn bật thì sáng thêm một đoạn. Ra: cả khối chữ lướt qua ống kính và nhoè dần.
+- **UI/UX:** cửa sổ web trồi lên từ chiều sâu, ra thì lùi và tối dần sau cánh cửa. Nền là hai ảnh nhỏ làm nhoè từ chính hai trang web (`ux-nen-1/2.webp`).
+- **Cửa Thinksmart** (`CaseStudy.tsx`): nền là tường 24 bài đăng đổi sang tông cam (`anh-nen-cam.webp`), sáng giữa, tối bốn góc. Chữ phụ đổi sang trắng. Dựng lại ba ảnh nền: `node tools/case/nen-anh.cjs`.
+- **Cùng kiểu, sửa luôn:** chữ A.I Flow bị xoá bằng vệt sáng thay vì hút từng chữ, Contact hiện từng từ, màn chuyển trang và vòng tròn cam có sắc độ.
+- **Điện thoại:** sách từng đè lên dòng chú thích và tên công ty; đã thu hẹp vùng đặt sách, thêm lớp tối sau chữ.
+- **Tương phản chữ trắng ở cửa Thinksmart** (đo trên điểm nền sáng nhất): thấp nhất 4,9:1 ở 390 px, 5,6:1 ở 1440 px.
+- **Đo trên bản build:** nửa sau trang, máy tính 1.320 khung, khổ 390 px với CPU chậm 4 lần 2.283 khung: 0 khung chậm. 33/33 lượt (11 trang x 3 khổ) đạt. Giảm chuyển động: 0 lỗi. Chuyển trang đạt. Lint 35 lỗi có từ trước. Chưa thử điện thoại thật.
+
+## 23/12/2026 14:32 · Khu Films: bỏ chữ nổ tung và nền màu phẳng
+
+- **Cảnh mở mới** (`02-Work/WorkFilms.tsx`, mốc ở `T`): khe hình tấm kính mở giữa màn cam → ba phim kín màn hình, tựa "Made to stop the scroll" hiện từng từ → máy quay lùi về tường phim cong. Bỏ hẳn chữ văng và nền một màu.
+- **Ánh sáng phòng:** phim đang chiếu được chép xuống canvas 48x30, phóng to và làm nhoè. Chép đè mỏng (14%) mỗi 4 khung nên màu chuyển êm khi đổi phim.
+- **Tường phim khép vòng** (`vong()`): phim cuối đứng cạnh phim đầu. Phim cuối trong `films.ts` phải là phim nền tối vì nó có mặt ở cảnh mở.
+- **Vị trí:** khi hero ghim, khối đệm ở `Overview.tsx` có `margin-bottom: -100svh` nên khu Films nằm sẵn đè lên hero. Vì vậy khu này để `pointer-events: none`, chỉ sân khấu bắt chuột; thiếu luật đó thì nút "Watch My Reel" bị chặn ở màn 1366x768.
+- **Đo trên bản build:** máy tính 1.201 khung, khổ 390 px với CPU chậm 4 lần 1.273 khung: 0 khung chậm. Lớp hạt nhiễu không được dùng mix-blend (điện thoại giật). Bấm phim, đóng phim, chấm chọn phim đạt ở 1366 và 390 px. Nút trên hero bấm được ở 5 cỡ màn.
+
+## 23/12/2026 14:20 · Nâng chuyển động lần 2: cảnh 3D, hai cánh cửa, chuyển trang, lao vào kính
+
+- **Design** (`02-Work/WorkPosts.tsx`, bộ vẽ `posts/scene.ts`): WebGL2 thuần, không thư viện. 24 bài đăng thật thành 144 ô lớn (điện thoại 84), tách ra 2.400 ô (điện thoại 1.000) để ghép chân dung. Thế: bay → tường → cầu → hầm → chân dung → đốm lửa; mốc ở `MOC`. Đổi bài: sửa `src/data/posts3d.ts` + `tools/posts/bai.cjs` rồi chạy `node tools/posts/ghep-anh.cjs`. `WorkSocial.tsx` cũ còn nguyên nhưng trang chủ thôi dùng.
+- **Case Study** (`04-CaseStudy/CaseStudy.tsx`): hai cánh cửa, mốc ở `T`. Contact kéo lên 100svh nằm sẵn phía sau nên phải cao ít nhất một màn.
+- **Mở đầu** (`Overview.tsx`, `HeroRibbon.tsx`): cuộn thì lao vào kính "VIDEO STRATEGIST"; quãng cuộn do khối đệm `DEM` tạo ra. Người và ruy băng phải nghiêng chung một khối.
+- **Chuyển trang** (`ui/ChuyenTrang.tsx`): bắt mọi link nội bộ; về trang chủ thì quay lại đúng khu (bảng `VE`). Thêm trang mới thì thêm tên vào `TEN` và `VE`. Nút dùng mã thì gọi `diTrang()`, đừng `router.push`.
+- **Con trỏ** (`ui/ConTro.tsx`): đặt `data-tro="Play"` lên phần tử; nền cam thêm `data-tro-nen="cam"`.
+- **Lỗi gốc đã sửa:** `body` có `overflow-x: hidden`, lúc khoá cuộn (`lenis.stop()` đặt overflow lên `html`) thì `body` thành khung cuộn riêng và mọi khu `sticky` rớt khỏi chỗ. Đổi sang `overflow-x: clip`. Đừng đổi lại.
+- **Sửa kèm:** "PLATFORMS" gãy chữ từ màn 1536 trở lên; menu chật ở máy tính bảng (menu gọn nay dùng tới dưới 1024 px).
+- **Đo trên bản build:** máy tính 3.121 khung, 0 khung chậm. Khổ 390 px, CPU làm chậm 4 lần: 5.149 khung, 4 khung chậm, chậm nhất 83 ms. 33/33 lượt (11 trang x 3 khổ) đạt. Giảm chuyển động: 0 lỗi. Chưa thử điện thoại thật.
+
 ## 23/12/2026 · Làm lại nửa đầu trang chủ, sửa SEO, nén media
 
 - **Khu Films mới** (`02-Work/WorkFilms.tsx`, dữ liệu `src/data/films.ts`): 6 phim ngay sau hero, bấm vào xem có tiếng. Phim Promer chỉ lấy bản đã đăng công khai trên @PromerAIOfficial; phim Agent là bài luyện dựng lại, luôn ghi "Motion study". Thêm phim thì kiểm lại hai điều này.

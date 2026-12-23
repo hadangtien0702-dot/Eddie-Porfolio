@@ -5,7 +5,7 @@
 // bên phải: chân dung với dải ruy băng cam 3D (render từ Blender) quấn quanh người;
 // 3 thẻ dịch vụ nổi bên phải.
 
-import { Fragment, useId, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useGiamChuyenDong } from "@/lib/useGiamChuyenDong";
 import Link from "next/link";
@@ -13,6 +13,7 @@ import { ArrowRight, BarChart3, Clapperboard, Play, Sparkles } from "lucide-reac
 import { heroContent, heroRibbon, overviewHeading } from "@/data/overview";
 import ReelModal from "./ReelModal";
 import RibbonText from "./RibbonText";
+import { gsap } from "@/lib/gsap";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const ICONS = { clapperboard: Clapperboard, sparkles: Sparkles, chart: BarChart3 };
@@ -22,6 +23,40 @@ const fadeUp = (delay: number) => ({
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.8, delay, ease: EASE },
 });
+
+/** Tiêu đề dựng từng chữ từ dưới khuôn che lên */
+function ChuDung({ text, tre, className = "" }: { text: string; tre: number; className?: string }) {
+  let k = 0;
+  return (
+    <span className={`block ${className}`} aria-hidden="true">
+      {text.split(" ").map((w, i) => (
+        <Fragment key={i}>
+          {i > 0 && " "}
+          <span className="inline-block overflow-hidden whitespace-nowrap px-[0.06em] pb-[0.16em] -mx-[0.06em] -mb-[0.16em]">
+            {[...w].map((c, j) => (
+              <motion.span key={j} className="inline-block origin-bottom-left will-change-transform" initial={{ y: "118%", rotate: 14 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 0.85, delay: tre + k++ * 0.024, ease: [0.16, 1, 0.3, 1] }}>
+                {c}
+              </motion.span>
+            ))}
+          </span>
+        </Fragment>
+      ))}
+    </span>
+  );
+}
+
+/** Số liệu đếm lên lúc mở trang. HTML gốc vẫn ghi số cuối, Google và máy tắt JS đọc đúng số */
+function DemSo({ text }: { text: string }) {
+  const r = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const m = text.match(/^(\D*)([\d.]+)(.*)$/), el = r.current;
+    if (!m || !el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const le = (m[2].split(".")[1] || "").length, o = { v: 0 };
+    const t = gsap.to(o, { v: +m[2], duration: 1.5, delay: 0.75, ease: "power3.out", onStart: () => { el.style.minWidth = `${el.offsetWidth}px`; }, onUpdate: () => { el.textContent = m[1] + o.v.toFixed(le) + m[3]; }, onComplete: () => { el.textContent = text; } });
+    return () => { t.kill(); el.textContent = text; };
+  }, [text]);
+  return <span ref={r} className="inline-block tabular-nums">{text}</span>;
+}
 
 // ─── Cảnh bên phải (khung chung 1400 × 1100) ───
 // Chọn trong src/data/overview.ts → heroRibbon.character:
@@ -104,21 +139,32 @@ function VisorLayer() {
   );
 }
 
+// Lúc mở trang dải ruy băng quấn quanh người: nửa sau quét từ trái sang, nửa trước quét ngược lại
+const quet = (tu: "trai" | "phai", tre: number) => ({
+  initial: { clipPath: tu === "trai" ? "inset(-20% 100% -20% -20%)" : "inset(-20% -20% -20% 100%)" },
+  animate: { clipPath: "inset(-20% -20% -20% -20%)" },
+  transition: { duration: 1.15, delay: tre, ease: [0.65, 0, 0.2, 1] as const },
+});
+
 function RibbonScene() {
   const full = { x: 0, y: 0, width: SCENE.w, height: SCENE.h };
   // "glass": ruy băng sau (+ chữ chạy) → nhân vật → ruy băng trước (+ chữ chạy)
   if (heroRibbon.character === "glass") {
     return (
       <div className="relative h-full w-full" aria-hidden="true">
-        <motion.div {...FLOAT_GLASS} className="absolute inset-0">
-          <SceneLayer href="/images/01-Overview/ribbon-glass-back.webp" />
-          <RibbonText part="back" opacity={0.8} />
+        <motion.div {...quet("trai", 0.55)} className="absolute inset-0">
+          <motion.div {...FLOAT_GLASS} className="absolute inset-0">
+            <SceneLayer href="/images/01-Overview/ribbon-glass-back.webp" />
+            <RibbonText part="back" opacity={0.8} />
+          </motion.div>
         </motion.div>
         <SceneLayer href="/images/01-Overview/ribbon-glass-character.webp" />
         <VisorLayer />
-        <motion.div {...FLOAT_GLASS} className="absolute inset-0">
-          <SceneLayer href="/images/01-Overview/ribbon-glass-front.webp" />
-          <RibbonText part="front" />
+        <motion.div {...quet("phai", 1.1)} className="absolute inset-0">
+          <motion.div {...FLOAT_GLASS} className="absolute inset-0">
+            <SceneLayer href="/images/01-Overview/ribbon-glass-front.webp" />
+            <RibbonText part="front" />
+          </motion.div>
         </motion.div>
       </div>
     );
@@ -141,10 +187,32 @@ function RibbonScene() {
 export default function HeroRibbon() {
   const [reelOpen, setReelOpen] = useState(false);
   const d = heroRibbon;
+  const vo = useRef<HTMLDivElement>(null);
+  const canh = useRef<HTMLDivElement>(null);
+  const the = useRef<HTMLDivElement>(null);
+  const quang = useRef<HTMLDivElement>(null);
+
+  // Cảnh nghiêng theo chuột, thẻ và quầng sáng trôi ngược để thấy chiều sâu.
+  // Người và ruy băng phải đi CHUNG một khối: phần nhoè dưới kính vẽ sẵn trong ảnh người, tách ra là lệch.
+  useEffect(() => {
+    const v = vo.current;
+    if (!v || !window.matchMedia("(hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)").matches) return;
+    const q = (e: Element | null, p: string, d2 = 0.9) => gsap.quickTo(e, p, { duration: d2, ease: "power3" });
+    gsap.set(canh.current, { transformPerspective: 1300, transformOrigin: "50% 60%" });
+    const f = [q(canh.current, "rotationY"), q(canh.current, "rotationX"), q(canh.current, "x"), q(the.current, "x", 0.7), q(the.current, "y", 0.7), q(quang.current, "x", 1.4), q(quang.current, "y", 1.4)];
+    const di = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || window.scrollY > window.innerHeight * 0.2) return;
+      const x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
+      [x * 11, -y * 7, x * -16, x * 34, y * 26, x * -90, y * -70].forEach((n, i) => f[i](n));
+    };
+    v.addEventListener("pointermove", di);
+    return () => v.removeEventListener("pointermove", di);
+  }, []);
 
   return (
     <section id="overview" className="relative w-full bg-primary p-2 md:p-3">
       <div
+        ref={vo}
         data-theme={heroContent.theme}
         className="hero-shell relative flex w-full flex-col overflow-hidden rounded-[24px] md:rounded-[32px]
                    lg:block lg:h-[calc(100svh-24px)] lg:min-h-[720px]"
@@ -152,6 +220,7 @@ export default function HeroRibbon() {
       >
         {/* Quầng cam mềm phía sau chân dung */}
         <div
+          ref={quang}
           className="pointer-events-none absolute right-[8%] top-[18%] h-[80vh] w-[80vh] rounded-full opacity-70 blur-3xl"
           style={{ background: "radial-gradient(circle, rgba(255,110,40,0.28) 0%, rgba(255,64,0,0.08) 45%, transparent 70%)" }}
         />
@@ -167,15 +236,14 @@ export default function HeroRibbon() {
             {d.badge}
           </motion.span>
 
-          <motion.h1
-            {...fadeUp(0.15)}
+          <h1
+            aria-label={`${d.titleLine1} ${d.titleLine2}`}
             className="mt-6 font-heading font-bold tracking-[-0.035em] text-[var(--h-fg)]
                        text-[clamp(40px,5vw,80px)] leading-[1.02]"
           >
-            {d.titleLine1}
-            <br />
-            <span className="text-accent">{d.titleLine2}</span>
-          </motion.h1>
+            <ChuDung text={d.titleLine1} tre={0.1} />
+            <ChuDung text={d.titleLine2} tre={0.4} className="text-accent" />
+          </h1>
 
           <motion.p
             {...fadeUp(0.28)}
@@ -215,7 +283,7 @@ export default function HeroRibbon() {
                 <div>
                   <dt className="sr-only">{s.label}</dt>
                   <dd className="font-heading text-[24px] font-bold leading-none tracking-tight text-[var(--h-fg)] md:text-[28px]">
-                    {s.value}
+                    <DemSo text={s.value} />
                   </dd>
                   <dd className="mt-2 font-body text-[12px] text-[var(--h-muted)]">{s.label}</dd>
                 </div>
@@ -228,15 +296,17 @@ export default function HeroRibbon() {
 
         {/* ════════ SCENE: chân dung + ruy băng ════════ */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 0.25, ease: EASE }}
+          initial={{ opacity: 0, y: 130, scale: 1.08 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1.35, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-10 mt-4 h-[60vh] w-full
                      lg:absolute lg:bottom-0 lg:left-[34%] lg:mt-0 lg:h-[80%] lg:w-auto lg:aspect-[1400/1100]
                      xl:left-[32%] xl:h-[88%]"
         >
-          {/* Mobile: khung rộng hơn màn hình, canh giữa theo thân người */}
+          {/* Mobile: khung rộng hơn màn hình, canh giữa theo thân người. data-kinh: Overview đo chỗ tấm kính từ khung này để lao vào */}
           <div
+            ref={canh}
+            data-kinh
             className={`absolute bottom-0 left-1/2 aspect-[1400/1100] h-full lg:static lg:translate-x-0 ${
               heroRibbon.character === "glass" ? "-translate-x-1/2" : "-translate-x-[38%]"
             }`}
@@ -246,11 +316,11 @@ export default function HeroRibbon() {
         </motion.div>
 
         {/* ════════ 3 thẻ dịch vụ (phải) ════════ */}
-        <div className="absolute right-[2%] top-[19%] z-30 hidden flex-col gap-[3.5vh] lg:flex xl:right-[3.5%] xl:top-[17%] xl:gap-[4.5vh]">
+        <div ref={the} className="absolute right-[2%] top-[19%] z-30 hidden flex-col gap-[3.5vh] lg:flex xl:right-[3.5%] xl:top-[17%] xl:gap-[4.5vh]">
           {d.services.map((s, i) => {
             const Icon = ICONS[s.icon];
             return (
-              <motion.div key={s.title} {...fadeUp(0.55 + i * 0.1)} className={i === 1 ? "xl:translate-x-8" : ""}>
+              <motion.div key={s.title} initial={{ opacity: 0, x: 140, rotateY: -60 }} animate={{ opacity: 1, x: 0, rotateY: 0 }} transition={{ type: "spring", stiffness: 120, damping: 15, delay: 0.95 + i * 0.13 }} style={{ transformPerspective: 900 }} className={i === 1 ? "xl:ml-8 xl:-mr-8" : ""}>
                 <Link
                   href={s.href}
                   className="group relative flex w-[196px] items-center gap-3 rounded-[18px] p-2.5 pr-4 backdrop-blur-xl xl:w-[270px] xl:items-start xl:gap-3.5 xl:p-4"
