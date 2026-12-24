@@ -1,5 +1,10 @@
 # PROJECT PROGRESS — Eddie Portfolio V3
 
+## 24/12/2026 13:56 · Thêm video Animation cho hồ sơ xin việc
+
+- Anh cần link để gửi nhà tuyển dụng: thêm `public/videos/films/agent-ui-breakdown.mp4` (1920x1080, 1 phút 48, 29,8 MB).
+- Chỉ là link riêng, không gắn vào trang nào, không khai trong `films.ts`. Không đổi mã nguồn.
+
 ## 24/12/2026 10:25 · A.I Flow: chữ Claude và HeyGen nằm sát nút
 
 - **Lỗi:** chữ hai bên cách nút 81 px (chữ ElevenLabs chỉ 21 px), lệch lên 61 px và đè viền ống. Gốc: toạ độ chữ gõ tay, không bám theo trạm.
