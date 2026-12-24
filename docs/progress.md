@@ -1,5 +1,9 @@
 # PROJECT PROGRESS — Eddie Portfolio V3
 
+## 24/12/2026 14:16 · Video Animation có storyboard bên trái
+
+- Theo góp ý của anh: 36 giây đầu của `agent-ui-breakdown.mp4` có storyboard 15 cảnh bên trái phim (ô đang chạy sáng lên), bỏ dòng "Motion study". Link giữ nguyên.
+
 ## 24/12/2026 13:56 · Thêm video Animation cho hồ sơ xin việc
 
 - Anh cần link để gửi nhà tuyển dụng: thêm `public/videos/films/agent-ui-breakdown.mp4` (1920x1080, 1 phút 48, 29,8 MB).
