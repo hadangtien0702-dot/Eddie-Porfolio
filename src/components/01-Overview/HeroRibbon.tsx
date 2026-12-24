@@ -13,6 +13,7 @@ import { ArrowRight, BarChart3, Clapperboard, Play, Sparkles } from "lucide-reac
 import { heroContent, heroRibbon, overviewHeading } from "@/data/overview";
 import ReelModal from "./ReelModal";
 import RibbonText from "./RibbonText";
+import { useMuc } from "@/lib/suc";
 import { gsap } from "@/lib/gsap";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -96,6 +97,7 @@ const VISOR = { x: 535.7, y: 284.3, w: 287.9, h: 111.4, href: "/images/01-Overvi
 function VisorLayer() {
   const reduce = useGiamChuyenDong();
   const id = useId().replace(/:/g, "");
+  const nhe = useMuc() > 0; // máy yếu: bỏ gợn sóng (bộ lọc nhiễu, thứ nặng nhất trang), giữ vệt sáng lướt
   if (reduce) return null;
   const { x, y, w, h, href } = VISOR;
   return (
@@ -123,13 +125,13 @@ function VisorLayer() {
       </defs>
 
       {/* 3. quầng cam thở (nằm dưới, tràn ra ngoài mép kính) */}
-      <image href={href} x={x} y={y} width={w} height={h} filter={`url(#quang-${id})`} style={{ mixBlendMode: "screen" }} opacity={0}>
+      {!nhe && <image href={href} x={x} y={y} width={w} height={h} filter={`url(#quang-${id})`} style={{ mixBlendMode: "screen" }} opacity={0}>
         <animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" values="0;0.45;0" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" />
-      </image>
+      </image>}
 
       <g mask={`url(#hinh-${id})`}>
         {/* 1. kính gợn sóng, cắt theo hình kính */}
-        <image href={href} x={x} y={y} width={w} height={h} filter={`url(#gon-${id})`} />
+        {!nhe && <image href={href} x={x} y={y} width={w} height={h} filter={`url(#gon-${id})`} />}
         {/* 2. vệt sáng lướt từ trái sang phải trong 1,3 giây, nghỉ 3,7 giây */}
         <rect y={y - 30} width={90} height={h + 60} fill={`url(#vet-${id})`} transform={`skewX(-22)`} style={{ mixBlendMode: "screen" }} x={x}>
           <animate attributeName="x" dur="5s" repeatCount="indefinite" values={`${x - 40};${x + w + 160};${x + w + 160}`} keyTimes="0;0.26;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" />
@@ -221,7 +223,7 @@ export default function HeroRibbon() {
         {/* Quầng cam mềm phía sau chân dung */}
         <div
           ref={quang}
-          className="pointer-events-none absolute right-[8%] top-[18%] h-[80vh] w-[80vh] rounded-full opacity-70 blur-3xl"
+          className="pointer-events-none absolute right-[8%] top-[18%] h-[80vh] w-[80vh] rounded-full opacity-70"
           style={{ background: "radial-gradient(circle, rgba(255,110,40,0.28) 0%, rgba(255,64,0,0.08) 45%, transparent 70%)" }}
         />
 
@@ -323,7 +325,7 @@ export default function HeroRibbon() {
               <motion.div key={s.title} initial={{ opacity: 0, x: 140, rotateY: -60 }} animate={{ opacity: 1, x: 0, rotateY: 0 }} transition={{ type: "spring", stiffness: 120, damping: 15, delay: 0.95 + i * 0.13 }} style={{ transformPerspective: 900 }} className={i === 1 ? "xl:ml-8 xl:-mr-8" : ""}>
                 <Link
                   href={s.href}
-                  className="group relative flex w-[196px] items-center gap-3 rounded-[18px] p-2.5 pr-4 backdrop-blur-xl xl:w-[270px] xl:items-start xl:gap-3.5 xl:p-4"
+                  className="group relative flex w-[196px] items-center gap-3 rounded-[18px] p-2.5 pr-4 xl:w-[270px] xl:items-start xl:gap-3.5 xl:p-4"
                   style={{ background: "var(--h-card)", boxShadow: "var(--h-shadow)" }}
                 >
                   {/* Đường nối + chấm (kiểu Turnover) */}

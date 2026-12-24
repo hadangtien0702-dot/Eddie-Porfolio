@@ -90,6 +90,7 @@ export default function WorkVideoShowcase() {
           Điện thoại: cao theo video, nút nằm ngay dưới video. */}
       <div
         ref={khung}
+        data-ngu=""
         className="relative flex w-full flex-col items-center min-h-[70svh] justify-center overflow-hidden pb-14 pt-28 lg:sticky lg:top-0 lg:h-screen lg:p-0"
       >
       <video

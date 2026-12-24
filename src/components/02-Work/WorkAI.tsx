@@ -13,6 +13,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, ArrowUp, Play } from "lucide-react";
 import { doan, gsap, kep, muot, SplitText, tron, useGSAP } from "@/lib/gsap";
+import { theoTay } from "@/lib/suc";
 import { useGiamChuyenDong } from "@/lib/useGiamChuyenDong";
 import { DT, MAY, tai, type Ong } from "./aiPath";
 
@@ -344,7 +345,7 @@ function Khu({ tinh }: { tinh: boolean }) {
         gsap.to(s, {
           u: TONG,
           ease: "none",
-          scrollTrigger: { trigger: khu.current, start: "top 80%", end: "bottom bottom", scrub: 0.3 },
+          scrollTrigger: { trigger: khu.current, start: "top 80%", end: "bottom bottom", scrub: theoTay() },
           onUpdate: () => {
             vaoMay.current = doan(s.u, 0.12, 1.12);
             const ra = doan(s.u, 1.62, TONG - 0.04);
@@ -371,7 +372,7 @@ function Khu({ tinh }: { tinh: boolean }) {
         const tach = SplitText.create(h2, { type: "words", mask: "words", wordsClass: "dong", aria: "auto" });
         gsap.from(tach.words, { yPercent: 115, duration: 0.85, ease: "power4.out", stagger: 0.055, scrollTrigger: { trigger: h2, start: "top 82%", toggleActions: "play none none reverse" } });
         const s = { u: 0 };
-        gsap.to(s, { u: 1, ease: "none", onUpdate: () => { vaoDt.current = s.u; }, scrollTrigger: { trigger: dt.current, start: "top 78%", end: "top 6%", scrub: 0.3 } });
+        gsap.to(s, { u: 1, ease: "none", onUpdate: () => { vaoDt.current = s.u; }, scrollTrigger: { trigger: dt.current, start: "top 78%", end: "top 6%", scrub: theoTay() } });
         gsap.to(vo.current, { scale: 0.86, rotateX: 14, yPercent: -4, opacity: 0.25, transformOrigin: "50% 100%", ease: "none", scrollTrigger: { trigger: khu.current, start: "bottom 72%", end: "bottom 5%", scrub: true } });
         return () => tach.revert();
       });
@@ -393,7 +394,7 @@ function Khu({ tinh }: { tinh: boolean }) {
 
   return (
     <section ref={khu} id="ai" data-den={tinh ? 0 : 0.36} className={`relative w-full bg-black ${tinh ? "z-10" : "z-[21] -mt-[30svh] rounded-t-[40px] lg:h-[270svh]"}`} style={{ perspective: "1200px" }}>
-      <div className={tinh ? "p-2 md:p-3" : "p-2 md:p-3 lg:sticky lg:top-0 lg:h-svh"}>
+      <div data-ngu={tinh ? undefined : ""} className={tinh ? "p-2 md:p-3" : "p-2 md:p-3 lg:sticky lg:top-0 lg:h-svh"}>
         <div ref={vo} data-theme="light" className="hero-shell relative h-full w-full overflow-hidden rounded-[24px] md:rounded-[32px]" style={{ background: "var(--h-bg)" }}>
           <div className="pointer-events-none absolute left-1/2 top-[-8%] h-[1100px] w-[1100px] -translate-x-1/2" style={{ background: "radial-gradient(circle, rgba(255,110,40,.20), transparent 62%)" }} aria-hidden="true" />
 

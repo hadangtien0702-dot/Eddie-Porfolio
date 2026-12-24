@@ -7,6 +7,11 @@
 
 import { doan, kep, muot, tron } from "@/lib/gsap";
 
+/** Số tấm trong ảnh ghép: 6 cột x 6 hàng. Số ô lớn phải là bội của SO để mỗi tấm xuất hiện đúng bằng nhau */
+const COT = 6, SO = 36;
+// Quả cầu xếp theo hàng vĩ tuyến như quả địa cầu nên các ô không đâm vào nhau (xếp xoắn ốc cũ làm góc ô này cắt lẹm ô kia)
+const HANG_MAY = [4, 9, 14, 17, 20, 17, 14, 9, 4], HANG_DT = [4, 10, 14, 16, 14, 10, 4];
+
 export const MOC = { phu: [0, 0.85], lui: [0.95, 1.6], ham: [2.15, 2.75], het: 3.1, ghep: [2.95, 3.65], tan: [4.12, 4.62], tong: 4.7 } as const;
 
 const VS = `#version 300 es
@@ -30,7 +35,7 @@ void main(){
 const FS = `#version 300 es
 precision highp float; precision highp sampler2DArray;
 in vec2 vq; in vec2 vm; flat in float lop; in vec4 vc; in vec3 vn; in vec3 vw;
-uniform sampler2DArray bai; uniform sampler2D mat; uniform vec3 nen; uniform vec3 cam; uniform vec2 den; uniform float bo;
+uniform sampler2DArray bai; uniform sampler2D mat; uniform vec3 nen; uniform vec3 cam; uniform vec2 den; uniform float bo; uniform float tb[36];
 out vec4 ra;
 void main(){
   vec2 a = abs(vq) - (0.5 - vc.w);
@@ -41,7 +46,8 @@ void main(){
   vec3 c = texture(bai, vec3(uv, lop)).rgb;
   float l = dot(c, vec3(0.3, 0.59, 0.11));
   vec3 m = texture(mat, vm).rgb;
-  vec3 g = m * (0.62 + 0.72*l) + (c - l) * 0.10;
+  // Chia cho độ sáng trung bình của từng tấm: tấm nền đen và tấm nền trắng ghép vào chân dung vẫn đúng sáng tối
+  vec3 g = m * (0.70 + 0.30 * clamp(l / max(tb[int(lop + 0.5)], 0.08), 0.0, 2.2)) + (c - l) * 0.08;
   c = mix(c, g, vc.y);
   vec3 n = normalize(gl_FrontFacing ? vn : -vn), v = normalize(cam - vw);
   float mt = max(dot(n, v), 0.0);
@@ -71,7 +77,7 @@ void main(){
 type V3 = [number, number, number];
 const bam = (i: number, k: number) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 
-export interface TuyChon { nho: boolean; anh: string; mat: string; chu: string; font: string }
+export interface TuyChon { nho: boolean; muc: 0 | 1 | 2; anh: string; mat: string; chu: string; font: string }
 export interface Diem { x: number; y: number }
 
 export class CanhBaiDang {
@@ -97,18 +103,61 @@ export class CanhBaiDang {
   private rai: Float32Array;
 
   constructor(public cv: HTMLCanvasElement, public o: TuyChon) {
-    const gl = cv.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "high-performance" });
+    const gl = cv.getContext("webgl2", { alpha: true, antialias: o.muc === 0, premultipliedAlpha: true, powerPreference: "high-performance" });
     if (!gl) throw new Error("khong co webgl2");
     this.gl = gl;
-    this.B = o.nho ? 84 : 144;
-    this.N = o.nho ? 1000 : 2400;
+    this.B = o.nho ? 72 : 108;
+    this.N = o.nho ? (o.muc ? 720 : 1000) : [2400, 1500, 900][o.muc];
+    this.diem = this.tran();
     this.D = new Float32Array(this.N * 15);
     this.O = new Float32Array(this.N * 2);
     this.sang = new Float32Array(this.B);
     // Số ngẫu nhiên cố định, mỗi ô 6 số: lần nào cũng bay giống nhau
     this.rai = new Float32Array(this.N * 6);
     for (let i = 0; i < this.N * 6; i++) this.rai[i] = bam((i / 6) | 0, i % 6);
+    this.xepCau();
     this.dung();
+  }
+
+  // ── Sức máy: số điểm ảnh phải vẽ. Bắt đầu theo mức đã đoán, vẽ không kịp thì tự giảm dần độ nét ──
+  private diem = 2.6e6;
+  private tran() { return this.o.nho ? [1.6e6, 0.9e6, 0.45e6][this.o.muc] : [2.6e6, 1.15e6, 0.5e6][this.o.muc]; }
+  private cham = 0; private dem = 0; private w0 = 1; private h0 = 1;
+  haMuc(m: 0 | 1 | 2) { this.o.muc = m; this.diem = Math.min(this.diem, this.tran()); this.datCo(); }
+  /** Gọi mỗi khung hình với khoảng cách thật giữa hai khung (ms) */
+  doNhip(ms: number) {
+    if (ms > 400) return;
+    this.dem++; if (ms > 21) this.cham++;
+    if (this.dem < 24) return;
+    if (this.cham > 9 && this.diem > 0.32e6) { this.diem = Math.max(0.32e6, this.diem * 0.66); this.datCo(); }
+    this.dem = this.cham = 0;
+  }
+  private datCo() {
+    const m = Math.min(window.devicePixelRatio || 1, 2), k = Math.min(m, Math.sqrt(this.diem / Math.max(1, this.w0 * this.h0)));
+    const w = Math.round(this.w0 * k), h = Math.round(this.h0 * k);
+    if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; }
+  }
+
+  // ── Chỗ của từng ô trên quả cầu: [vĩ độ sin, kinh độ] ──
+  private cho = new Float32Array(0);
+  /** Chia tấm cho các chỗ sao cho hai bản của cùng một tấm nằm xa nhau nhất có thể */
+  private xepCau() {
+    const hang = this.o.nho ? HANG_DT : HANG_MAY, n = this.B, moi = n / SO, P: V3[] = [], G: [number, number][] = [];
+    const buoc = this.o.nho ? 25 : 20;
+    hang.forEach((k, h) => { const v = ((h - (hang.length - 1) / 2) * buoc * Math.PI) / 180; for (let i = 0; i < k; i++) { const g = ((i + (h % 2) * 0.5) / k) * 6.28318 + h * 0.21; G.push([Math.sin(v), g]); P.push([Math.cos(v) * Math.cos(g), Math.sin(v), Math.cos(v) * Math.sin(g)]); } });
+    const gan = (a: number, b: number) => P[a][0] * P[b][0] + P[a][1] * P[b][1] + P[a][2] * P[b][2]; // 1 = trùng chỗ, -1 = đối diện
+    // Bắt đầu: đi lần lượt, mỗi chỗ một tấm. Rồi đổi chỗ từng cặp, giữ lại lần đổi nào làm các bản trùng xa nhau hơn
+    const T = Array.from({ length: n }, (_, i) => i % SO), O2: number[][] = Array.from({ length: SO }, () => []);
+    T.forEach((t, i) => O2[t].push(i));
+    const xau = (t: number, bo: number, them: number) => { let m = 0; const d = O2[t].filter((x) => x !== bo).concat(them); for (let a = 0; a < d.length; a++) for (let b = a + 1; b < d.length; b++) m += Math.exp(gan(d[a], d[b]) * 5); return m; };
+    for (let k = 0; k < 2600; k++) {
+      const a = Math.floor(bam(k, 1) * n), b = Math.floor(bam(k, 2) * n), x = T[a], y = T[b];
+      if (x === y) continue;
+      if (xau(x, a, b) + xau(y, b, a) < xau(x, a, a) + xau(y, b, b)) { O2[x][O2[x].indexOf(a)] = b; O2[y][O2[y].indexOf(b)] = a; T[a] = y; T[b] = x; }
+    }
+    this.cho = new Float32Array(n * 2);
+    const da = new Array(SO).fill(0);
+    for (let i = 0; i < n; i++) { const t = this.loai(i), c = O2[t][da[t]++ % moi]; this.cho[i * 2] = G[c][0]; this.cho[i * 2 + 1] = G[c][1]; }
   }
 
   private dung() {
@@ -125,7 +174,7 @@ export class CanhBaiDang {
       return p;
     };
     this.p1 = taoP(VS, FS); this.p2 = taoP(VS2, FS2);
-    for (const n of ["vp", "cell", "keo", "bai", "mat", "nen", "cam", "den", "bo"]) this.L[n] = gl.getUniformLocation(this.p1, n);
+    for (const n of ["vp", "cell", "keo", "bai", "mat", "nen", "cam", "den", "bo", "tb"]) this.L[n] = gl.getUniformLocation(this.p1, n);
     for (const n of ["vp", "p", "s", "chu", "mo", "kieu"]) this.L2[n] = gl.getUniformLocation(this.p2, n);
 
     // Mỗi ô chia 6 dải theo chiều ngang để uốn cong được
@@ -149,18 +198,21 @@ export class CanhBaiDang {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
 
+  private tb = new Float32Array(SO).fill(0.5);
   /** Tải ảnh rồi chép dần lên card đồ hoạ, mỗi khung hình vài tấm để trang không khựng */
   async tai() {
     const { gl, o } = this;
     const lay = async (s: string) => { const i = new Image(); i.src = s; await i.decode(); return i; };
     const [tam, mat] = await Promise.all([lay(o.anh), lay(o.mat), document.fonts.load(`900 200px ${o.font}`, o.chu).catch(() => null)]);
     if (this.huy) return;
-    const s = tam.naturalWidth / 6, muc = Math.floor(Math.log2(s)) + 1;
+    const s = tam.naturalWidth / COT, muc = Math.floor(Math.log2(s)) + 1;
     const t = gl.createTexture()!; this.tex[0] = t;
-    gl.bindTexture(gl.TEXTURE_2D_ARRAY, t); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, muc, gl.RGBA8, s, s, 24);
+    gl.bindTexture(gl.TEXTURE_2D_ARRAY, t); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, muc, gl.RGBA8, s, s, SO);
     const c = document.createElement("canvas"); c.width = c.height = s; const g = c.getContext("2d", { willReadFrequently: true })!;
-    for (let i = 0; i < 24; i++) {
-      g.drawImage(tam, (i % 6) * s, Math.floor(i / 6) * s, s, s, 0, 0, s, s);
+    const mot = document.createElement("canvas"); mot.width = mot.height = 1; const g1 = mot.getContext("2d", { willReadFrequently: true })!;
+    for (let i = 0; i < SO; i++) {
+      g.drawImage(tam, (i % COT) * s, Math.floor(i / COT) * s, s, s, 0, 0, s, s);
+      g1.imageSmoothingQuality = "high"; g1.drawImage(c, 0, 0, 1, 1); const q = g1.getImageData(0, 0, 1, 1).data; this.tb[i] = (q[0] * 0.3 + q[1] * 0.59 + q[2] * 0.11) / 255;
       gl.bindTexture(gl.TEXTURE_2D_ARRAY, t);
       gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, s, s, 1, gl.RGBA, gl.UNSIGNED_BYTE, c);
       if (i % 4 === 3) { await new Promise((r) => setTimeout(r, 16)); if (this.huy) return; }
@@ -197,8 +249,7 @@ export class CanhBaiDang {
   }
 
   coLai(w: number, h: number) {
-    const m = Math.min(window.devicePixelRatio || 1, this.o.nho ? 2 : 1.75), k = Math.min(m, Math.sqrt(3.4e6 / Math.max(1, w * h)));
-    this.cv.width = Math.round(w * k); this.cv.height = Math.round(h * k);
+    this.w0 = w; this.h0 = h; this.datCo();
     this.aspect = w / h; this.W = this.H * this.aspect;
     // Lưới chân dung: ô vuông, phủ kín màn hình
     this.cot = Math.max(8, Math.floor(Math.sqrt(this.N * this.aspect)));
@@ -256,12 +307,12 @@ export class CanhBaiDang {
     this.ghi(a, [a[0] * 0.55 + d * q[k + 3] * 3, -this.H * (0.95 + q[k + 4] * 0.9) + a[1] * 0.2, a[2] - 6 + q[k + 5] * 13], r, u, a[9] * 0.62, 0.9 * (q[k] - 0.5), 1, 0.05);
   }
   private cau(i: number, a: Float32Array) {
-    const v = (i + 0.5) / this.B, y0 = (1 - 2 * v) * 0.93, r0 = Math.sqrt(1 - y0 * y0), g = i * 2.39996 + this.yaw;
+    const y0 = this.cho[i * 2], r0 = Math.sqrt(1 - y0 * y0), g = this.cho[i * 2 + 1] + this.yaw;
     const x = Math.cos(g) * r0; let y = y0, z = Math.sin(g) * r0;
     const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch), y1 = y * cp - z * sp; z = y * sp + z * cp; y = y1;
     const R = Math.min(this.H * (this.o.nho ? 0.28 : 0.405), this.W * 0.43), [r, u] = this.huong([x, y, z]);
     const h = this.sang[i], tx = this.o.nho ? 0 : this.W * 0.2, ty = this.o.nho ? tron(-0.06, -0.03, doan(this.H / this.W, 1.5, 2)) * this.H : -this.H * 0.02;
-    this.ghi(a, [tx + x * R * (1 + h * 0.12), ty + y * R * (1 + h * 0.12), z * R * (1 + h * 0.12)], r, u, R * (this.o.nho ? 0.34 : 0.27) * (1 + h * 0.32), -0.16, 0.62 + 0.38 * kep(z + 0.55), 0.07);
+    this.ghi(a, [tx + x * R * (1 + h * 0.12), ty + y * R * (1 + h * 0.12), z * R * (1 + h * 0.12)], r, u, R * (this.o.nho ? 0.35 : 0.285) * (Math.abs(y0) > 0.95 ? 0.86 : 1) * (1 + h * 0.32), -0.16, 0.62 + 0.38 * kep(z + 0.55), 0.07);
   }
   private hamDay = 0;
   private ham(i: number, a: Float32Array) {
@@ -371,7 +422,7 @@ export class CanhBaiDang {
     if (n) { gl.bindBuffer(gl.ARRAY_BUFFER, this.ib); gl.bufferSubData(gl.ARRAY_BUFFER, 0, D, 0, n * 15); }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.tex[0]);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.tex[1]);
-    gl.uniform1i(this.L.bai, 0); gl.uniform1i(this.L.mat, 1);
+    gl.uniform1i(this.L.bai, 0); gl.uniform1i(this.L.mat, 1); gl.uniform1fv(this.L.tb, this.tb);
     gl.uniformMatrix4fv(this.L.vp, false, this.vp); gl.uniform2f(this.L.cell, this.oUV[0], this.oUV[1]);
     gl.uniform1f(this.L.keo, this.keo); gl.uniform3f(this.L.nen, 0.031, 0.024, 0.022);
     gl.uniform3f(this.L.cam, ex, ey, this.camZ); gl.uniform2f(this.L.den, m.x * 0.9 + 0.25, m.y * 0.9 + 0.5);
@@ -398,8 +449,8 @@ export class CanhBaiDang {
     gl.depthMask(true); gl.bindVertexArray(null);
   }
   so = 0;
-  /** Ô thứ i mang bài nào. Nhân lệch để hai ô cạnh nhau trên tường không trùng bài */
-  loai(i: number) { return (i * 7 + Math.floor(i / 24) * 5) % 24; }
+  /** Ô thứ i mang tấm nào. Lớp tường trước (i chia hết cho 3) có đủ mỗi tấm đúng một lần; hai lớp sau lệch đi 12 và 24 tấm */
+  loai(i: number) { const k = i % this.B; return (Math.floor(k / 3) + (k % 3) * 12) % SO; }
   private idx = new Uint16Array(4096);
   private O2 = new Float32Array(8192);
 

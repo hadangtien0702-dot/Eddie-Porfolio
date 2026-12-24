@@ -1,5 +1,19 @@
 # PROJECT PROGRESS — Eddie Portfolio V3
 
+## 23/12/2026 17:01 · Sửa lag khi cuộn, quả cầu Design hết lặp và có ảnh AiO Studio
+
+- **Vì sao hôm trước không thấy lag:** đo trên card RTX 3060 ở màn 1440x900. Đo lại trên card Intel UHD 770 ở 2560x1440 thì khu Films còn 19 hình/giây, khu showreel 16, Design 36.
+- **Nguyên nhân:** mọi khu cùng thức một lúc (71 lớp hình, bằng 88 màn hình); chép hình từ video ra canvas nền bắt trang dừng chờ; ngọn lửa trên kính, viền đỏ menu, nền mờ phải tính lại mỗi khung hình dù không ai thấy; cuộn được làm mượt hai lần chồng nhau.
+- **Đã sửa:**
+  - `ui/KhuNgu.tsx`: đặt `data-ngu` lên khung trong section, khu ở xa màn hình thì ngủ (`content-visibility: hidden`). Khu mới phải có `data-ngu`.
+  - `lib/suc.ts`: ba mức sức máy (0 đủ, 1 nhẹ, 2 rất nhẹ), đoán lúc mở trang rồi đo khi cuộn, rớt hình thì tự hạ. Thử tay: `?muc=0|1|2`. Mức 1 trở lên dùng cuộn thẳng của trình duyệt.
+  - Films: ánh sáng phòng vẽ từ ảnh bìa, một tấm 128x80, chỉ vẽ lúc đổi phim. Đừng chép từ video.
+  - Cuộn theo tay: dùng `theoTay()`, đừng đặt `scrub` bằng số.
+  - Cảnh 3D tự hạ độ nét khi vẽ không kịp (`doNhip`).
+- **Quả cầu:** 36 tấm (20 bài đăng, 16 tấm AiO Studio ở `public/images/work/aio/`), mỗi tấm 3 bản xếp xa nhau; ô xếp theo hàng vĩ tuyến nên góc ô không cắt lẹm nhau.
+- **Đo sau khi sửa, cùng card Intel 2560x1440:** Films 59, showreel 60, Design 60 hình/giây. Màn 5120x2160: thấp nhất 48 (khu Studio). Máy giả lập không có card: thấp nhất 57. Điện thoại giả lập CPU chậm 6 lần: thấp nhất 44 (khu showreel). Lăn một nấc: trang tới 90% quãng sau 216 ms (trước 384), hình đứng hẳn sau 616 ms (trước 1.234).
+- **Kiểm:** 33/33 lượt trang, phim, nút, chuyển trang, mở 7 ảnh ở hai mức đều đạt. Lint 35 lỗi có từ trước. Chưa thử điện thoại thật và laptop yếu thật.
+
 ## 23/12/2026 14:54 · Bỏ hết chữ văng và nền phẳng ở nửa sau trang chủ
 
 - **Luật từ nay:** tiêu đề chỉ hiện theo TỪ (SplitText `type: "words", mask: "words"`) hoặc theo KHỐI. Không tách từng chữ cho xoay, rơi, bay. Nền không để một màu phẳng.

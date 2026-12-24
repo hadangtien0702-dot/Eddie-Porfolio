@@ -2,6 +2,7 @@
 // Mô tả: Trang chủ portfolio — import và sắp xếp các section theo narrative flow
 // Thứ tự mới: Identity → Work (4 Creative Sections) → Video → Case Study → CTA → Footer
 
+import KhuNgu from "@/components/ui/KhuNgu";
 import Navigation from "@/components/00-Navigation/Navigation";
 import Overview from "@/components/01-Overview/Overview";
 import WorkFilms from "@/components/02-Work/WorkFilms";
@@ -17,6 +18,7 @@ export default function Home() {
   return (
     <main className="bg-primary text-text-primary">
       <Navigation />
+      <KhuNgu />
       {/* Hero + Video nằm chung một khối: hero đứng lại (sticky) cho tới hết khối này,
           phần Video trượt lên phủ qua. Chi tiết: components/01-Overview/Overview.tsx */}
       <div className="relative">

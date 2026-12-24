@@ -10,6 +10,7 @@
 // Muốn đổi chữ: sửa `words` trong build.py, chạy lại để ra tile.png + ribbonPath.json mới.
 
 import { useEffect, useRef } from "react";
+import { muc } from "@/lib/suc";
 import path from "./ribbonPath.json";
 
 type Ring = [number, number, number, number, number, number];
@@ -102,7 +103,9 @@ export default function RibbonText({ part, opacity = 0.92 }: { part: "front" | "
     const g = cv.getContext("2d");
     if (!g) return;
     const runs = RUNS[part];
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || muc() === 2;
+    const buoc = muc() === 0 ? 2 : 3; // chữ trôi chậm nên vẽ 30 hình/giây là đủ, máy yếu 20
+    let dem = 0;
     let tile: HTMLCanvasElement | null = null;
     let raf = 0;
     let visible = true;
@@ -110,7 +113,8 @@ export default function RibbonText({ part, opacity = 0.92 }: { part: "front" | "
     const t0 = performance.now();
 
     const size = () => {
-      const r = cv.getBoundingClientRect();
+      // offsetWidth không tính phóng to: hero đang lao vào kính (x17) mà đo bằng khung hiện hình thì canvas phình ra 27.000 điểm
+      const r = { width: cv.offsetWidth };
       const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
       const w = Math.max(1, Math.round(r.width * dpr));
       const h = Math.max(1, Math.round((r.width * dpr * path.h) / path.w));
@@ -127,7 +131,7 @@ export default function RibbonText({ part, opacity = 0.92 }: { part: "front" | "
     const loop = (now: number) => {
       raf = 0;
       if (dead || !visible) return;
-      paint(now);
+      if (++dem % buoc === 0 && window.scrollY < window.innerHeight * 0.9) paint(now);
       if (!still) raf = requestAnimationFrame(loop);
     };
     const kick = () => {

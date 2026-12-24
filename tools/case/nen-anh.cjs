@@ -10,7 +10,7 @@ const sharp = require("sharp"), path = require("path"), G = path.join(__dirname,
     const r = await sharp(G + f).resize(w, h, { fit: "cover" }).webp({ quality: n === "nen" ? 70 : 78 }).toFile(RA + `anh-${n}.webp`); t += r.size;
   }
   // Tường quảng cáo sau cửa cam: 24 bài đăng, đổi sang một tông cam, hơi nghiêng và nhoè nhẹ
-  const tuong = await sharp(G + "../03-Work/posts-3d/tam-24.webp").rotate(-7, { background: "#5a1400" }).toBuffer({ resolveWithObject: true });
+  const tuong = await sharp(path.join(__dirname, "nguon-tuong.webp")).rotate(-7, { background: "#5a1400" }).toBuffer({ resolveWithObject: true });
   const cw = Math.round(tuong.info.width * 0.74), ch = Math.round(tuong.info.height * 0.66);
   const xam = await sharp(tuong.data).extract({ left: Math.round((tuong.info.width - cw) / 2), top: Math.round((tuong.info.height - ch) / 2), width: cw, height: ch }).resize(1500, 940, { fit: "cover" }).greyscale().linear(0.9, 6).blur(1.6).toBuffer();
   const cam = await sharp(xam).toColourspace("srgb").composite([{ input: { create: { width: 1500, height: 940, channels: 3, background: "#ff5416" } }, blend: "multiply" }]).webp({ quality: 66 }).toFile(RA + "anh-nen-cam.webp"); t += cam.size;

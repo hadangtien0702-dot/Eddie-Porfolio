@@ -18,6 +18,7 @@ import ReelModal from "@/components/01-Overview/ReelModal";
 import { useGiamChuyenDong } from "@/lib/useGiamChuyenDong";
 import { films } from "@/data/films";
 import { cuonToi, doan, gsap, kep, muot, ScrollTrigger, SplitText, tron, useGSAP } from "@/lib/gsap";
+import { muc, theoTay, useMuc } from "@/lib/suc";
 
 const N = films.length;
 const PHONG = "#07060a"; // phòng tối
@@ -63,6 +64,7 @@ function Rap({ reduce }: { reduce: boolean }) {
   const [moMan, setMoMan] = useState(true); // đang ở cảnh ba phim kín màn: cả ba cùng chạy
   const [chay, setChay] = useState(false); // đã tới nơi; khu này nằm sẵn sau hero nên "nhìn thấy" chưa có nghĩa là tới
   const [mo, setMo] = useState<number | null>(null);
+  const sucMay = useMuc();
 
   // Tải và phát: chỉ phim đứng giữa được chạy
   useEffect(() => {
@@ -80,11 +82,11 @@ function Rap({ reduce }: { reduce: boolean }) {
   useEffect(() => {
     phim.current.forEach((v, i) => {
       if (!v) return;
-      const gan1 = moMan && window.innerWidth >= 1024 && Math.abs(vong(i - dang)) <= 1;
-      if ((i === dang || gan1) && chay && thay && mo === null && !reduce) v.play().catch(() => {});
+      const gan1 = moMan && sucMay === 0 && window.innerWidth >= 1024 && Math.abs(vong(i - dang)) <= 1;
+      if (sucMay < 2 && (i === dang || gan1) && chay && thay && mo === null && !reduce) v.play().catch(() => {});
       else v.pause();
     });
-  }, [dang, thay, mo, gan, reduce, moMan, chay]);
+  }, [dang, thay, mo, gan, reduce, moMan, chay, sucMay]);
 
   useGSAP(
     () => {
@@ -92,6 +94,7 @@ function Rap({ reduce }: { reduce: boolean }) {
       const tach = SplitText.create(tieuDe.current, { type: "words", mask: "words", wordsClass: "dong", aria: "auto" });
       const dong = tach.words as HTMLElement[];
 
+      const nhe = muc() > 0;
       let W = 1, H = 1, w = 1, h = 1, dv = 1, khe = false, truoc = -1, mm = true, toiNoi = false;
       const do_ = () => {
         W = window.innerWidth;
@@ -103,16 +106,29 @@ function Rap({ reduce }: { reduce: boolean }) {
       };
       const cha = tieuDe.current.parentElement as HTMLElement;
 
-      // Ánh sáng phòng: chép phim đang chiếu xuống một tấm rất nhỏ rồi phóng to và làm nhoè. Chép đè mỏng nhiều lần nên màu chuyển êm
+      // Ánh sáng phòng: lấy ảnh bìa của phim đang chiếu, thu còn 16x10 ô rồi phóng ra cho nhoè, chồng thêm lớp tối dần ra góc.
+      // Vẽ hết trong một tấm 128x80 rồi để trình duyệt kéo kín màn: một lớp duy nhất, không bộ lọc nhoè, chỉ vẽ lúc đổi phim.
+      // Trước đây chép thẳng từ video mỗi 4 khung hình, card yếu phải dừng chờ khoảng 15 ms mỗi lần chép.
       const g = den.current?.getContext("2d", { alpha: false });
-      const nenPhim = films.map((x) => { const a = new Image(); a.src = `/videos/films/${x.id}.webp`; return a; });
-      let nhip = 0;
+      const tam = document.createElement("canvas"), dem = document.createElement("canvas"), toi = document.createElement("canvas");
+      tam.width = 16; tam.height = 10; dem.width = toi.width = 128; dem.height = toi.height = 80;
+      const gt = tam.getContext("2d")!, gd = dem.getContext("2d")!, gv = toi.getContext("2d")!;
+      gd.fillStyle = "#07060a"; gd.fillRect(0, 0, 128, 80);
+      const vt = gv.createRadialGradient(64, 37, 6, 64, 37, 78); vt.addColorStop(0, "rgba(7,6,10,.10)"); vt.addColorStop(0.72, "rgba(7,6,10,.76)"); vt.addColorStop(1, "rgba(7,6,10,.95)"); gv.fillStyle = vt; gv.fillRect(0, 0, 128, 80);
+      const vd = gv.createLinearGradient(0, 52, 0, 80); vd.addColorStop(0, "rgba(7,6,10,0)"); vd.addColorStop(1, "rgba(7,6,10,1)"); gv.fillStyle = vd; gv.fillRect(0, 52, 128, 28);
+      gd.imageSmoothingQuality = gt.imageSmoothingQuality = "high";
+      const nenPhim = films.map((x) => { const a = new Image(); a.src = `/videos/films/${x.id}.webp`; a.onload = () => { con = 60; }; return a; });
+      let con = 60, anhSang = -1;
       const hat = () => {
-        if (!g || !toiNoi || ++nhip % (W < 1024 ? 9 : 4)) return;
-        const v = phim.current[dangRef.current], a = v && v.readyState >= 2 ? v : nenPhim[dangRef.current];
-        if (a instanceof HTMLImageElement && !(a.complete && a.naturalWidth)) return;
-        g.globalAlpha = W < 1024 ? 0.28 : 0.14;
-        g.drawImage(a, -4, -14, 56, 58);
+        if (anhSang !== dangRef.current) { anhSang = dangRef.current; con = 60; }
+        if (!g || !toiNoi || con <= 0) return;
+        const a = nenPhim[anhSang];
+        if (!(a.complete && a.naturalWidth)) return;
+        con--;
+        gt.drawImage(a, 0, a.naturalHeight * 0.12, a.naturalWidth, a.naturalHeight * 0.76, 0, 0, 16, 10);
+        gd.globalAlpha = 0.08;
+        gd.drawImage(tam, 0, 0, 16, 10, -6, -4, 140, 88);
+        g.globalAlpha = 1; g.drawImage(dem, 0, 0); g.drawImage(toi, 0, 0);
       };
       gsap.ticker.add(hat);
 
@@ -140,8 +156,9 @@ function Rap({ reduce }: { reduce: boolean }) {
           const e = doan(u, T.khe[0], T.khe[1]), ng = 1 - Math.pow(1 - doan(e, 0, 0.72), 3), dc = muot(doan(e, 0.1, 1));
           const l = (1 - ng) * W / 2, t = (1 - dc * 0.94 - 0.06 * doan(e, 0, 0.2)) * H / 2, r = tron(Math.min(W * 0.09, 150), 0, doan(e, 0.55, 1));
           s0.style.visibility = e <= 0 ? "hidden" : "visible";
-          s0.style.clipPath = e >= 1 ? "" : `inset(${t.toFixed(1)}px ${l.toFixed(1)}px round ${r.toFixed(1)}px)`;
-          vk.style.opacity = (e > 0 && e < 1 ? 1 - doan(e, 0.6, 1) : 0).toFixed(3);
+          s0.style.clipPath = e >= 1 ? "" : `inset(${t.toFixed(1)}px ${l.toFixed(1)}px ${nhe ? "" : `round ${r.toFixed(1)}px`})`;
+          vk.style.opacity = (!nhe && e > 0 && e < 1 ? 1 - doan(e, 0.6, 1) : 0).toFixed(3);
+          vk.style.visibility = !nhe && e > 0 && e < 1 ? "visible" : "hidden";
           vk.style.inset = `${t.toFixed(1)}px ${l.toFixed(1)}px`;
           vk.style.borderRadius = `${r.toFixed(1)}px`;
         } else { s0.style.visibility = "visible"; s0.style.clipPath = ""; vk.style.opacity = "0"; }
@@ -176,7 +193,7 @@ function Rap({ reduce }: { reduce: boolean }) {
                 z = tron(0, z, lui);
                 ry *= lui;
                 s = tron(s0, 1, lui);
-                bo = (22 * doan(lui, 0, 0.5)) / s;
+                bo = Math.round((22 * doan(lui, 0, 0.5)) / s / 4) * 4; // nhảy từng nấc: đổi góc bo là phải tô lại cả thẻ
               } else {
                 // Phim ở xa chỉ hiện ra khi máy quay đã lùi
                 z += (1 - lui) * -900;
@@ -233,7 +250,7 @@ function Rap({ reduce }: { reduce: boolean }) {
         u: TONG,
         ease: "none",
         onUpdate: () => ve(s.u),
-        scrollTrigger: { trigger: khu.current, start: `top ${TRUOC * 100}%`, end: "bottom bottom", scrub: 0.35, onRefresh: () => { do_(); ve(s.u); } },
+        scrollTrigger: { trigger: khu.current, start: `top ${TRUOC * 100}%`, end: "bottom bottom", scrub: theoTay(), onRefresh: () => { do_(); ve(s.u); } },
       });
       st.current = tw.scrollTrigger as ScrollTrigger;
       ve(0);
@@ -258,7 +275,7 @@ function Rap({ reduce }: { reduce: boolean }) {
       className={`relative z-20 w-full overflow-clip max-lg:rounded-t-[32px] ${reduce ? "" : "pointer-events-none"}`}
       style={{ height: reduce ? undefined : `${CAO * 100}svh`, backgroundColor: reduce ? PHONG : undefined }}
     >
-      <div className={reduce ? "" : "sticky top-0 h-svh w-full"}>
+      <div data-ngu={reduce ? undefined : ""} className={reduce ? "" : "sticky top-0 h-svh w-full"}>
       <div
         ref={san}
         className={reduce ? "relative px-6 py-28" : "absolute inset-0 overflow-hidden"}
@@ -267,11 +284,9 @@ function Rap({ reduce }: { reduce: boolean }) {
         {/* Ánh sáng của phim hắt lên phòng, tối dần ra bốn góc */}
         {!reduce && (
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <canvas ref={den} width={48} height={30} className="absolute left-1/2 top-1/2 h-[150px] w-[240px] -ml-[120px] -mt-[75px] [filter:blur(13px)_saturate(1.5)]" style={{ transform: "scale(max(calc(118vw / 240px), calc(118svh / 150px)))" }} />
-            <div className="absolute inset-0 bg-[radial-gradient(62%_72%_at_50%_46%,rgba(7,6,10,.08),rgba(7,6,10,.74)_80%,rgba(7,6,10,.94))]" />
-            <div className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-[#07060a] to-transparent" />
+            <canvas ref={den} width={128} height={80} className="absolute inset-0 h-full w-full" />
             {/* Hạt nhiễu mịn cho nền khỏi vằn. Đừng dùng mix-blend: trộn trên nền đang đổi màu làm điện thoại giật (đo 23/12/2026) */}
-            <div className="absolute inset-0 opacity-[.05] max-lg:hidden" style={{ backgroundImage: "url(/noise.svg)" }} />
+            <div className="nang absolute inset-0 opacity-[.05] max-lg:hidden" style={{ backgroundImage: "url(/noise.svg)" }} />
           </div>
         )}
         <div className={reduce ? "" : "pointer-events-none absolute inset-0 z-[70] flex items-center justify-center px-5"}>
@@ -308,7 +323,7 @@ function Rap({ reduce }: { reduce: boolean }) {
               data-tro={reduce ? undefined : i === dang ? "Play" : vong(i - dang) > 0 ? "Next" : "Back"}
               onClick={() => (reduce || i === dang ? setMo(i) : toi(i))}
               aria-label={`${x.title}. ${reduce || i === dang ? "Watch with sound" : "Show this film"}`}
-              className={`group aspect-[9/16] overflow-hidden rounded-[22px] bg-black ring-1 ring-white/15 shadow-[0_50px_120px_-30px_rgba(0,0,0,0.8)] ${reduce ? "relative h-[62svh] shrink-0 snap-center" : "absolute h-[min(66svh,680px)] will-change-transform max-lg:h-[min(58svh,560px)]"}`}
+              className={`group aspect-[9/16] overflow-hidden rounded-[22px] bg-black ring-1 ring-white/15 ${reduce ? "relative h-[62svh] shrink-0 snap-center" : "absolute h-[min(66svh,680px)] will-change-transform max-lg:h-[min(58svh,560px)]"}`}
               style={{ visibility: reduce ? undefined : "hidden" }}
             >
               <video

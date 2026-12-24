@@ -6,6 +6,7 @@ import Link from "next/link";
 import { contactData } from "@/data/contact";
 import GlowBorder from "@/components/ui/GlowBorder";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { theoTay } from "@/lib/suc";
 
 export default function Contact() {
   const ref = useRef<HTMLDivElement>(null);
@@ -18,8 +19,8 @@ export default function Contact() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const tach = SplitText.create(".lh-tieude", { type: "words", mask: "words", wordsClass: "dong", aria: "auto" });
-        gsap.from(tach.words, { yPercent: 115, stagger: 0.09, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 82%", end: "top 24%", scrub: 0.5 } });
-        gsap.fromTo(".lh-quang", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: ref.current, start: "top 95%", end: "bottom bottom", scrub: 0.5 } });
+        gsap.from(tach.words, { yPercent: 115, stagger: 0.09, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 82%", end: "top 24%", scrub: theoTay() } });
+        gsap.fromTo(".lh-quang", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: ref.current, start: "top 95%", end: "bottom bottom", scrub: theoTay() } });
         return () => tach.revert();
       });
     },

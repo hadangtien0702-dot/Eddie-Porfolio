@@ -21,11 +21,15 @@ export default function XemBai({ i, tu, khiDong }: { i: number; tu: Khung; khiDo
     const t = document.activeElement as HTMLElement | null;
     const lenis = (window as unknown as { lenis?: { stop: () => void; start: () => void } }).lenis;
     lenis?.stop();
+    // Máy yếu không có cuộn mượt để dừng: chặn thẳng cú lăn và cú vuốt trong lúc đang xem ảnh
+    const chan = (e: Event) => { if (!(e as TouchEvent).touches || (e as TouchEvent).touches.length < 2) e.preventDefault(); };
+    window.addEventListener("wheel", chan, { passive: false });
+    window.addEventListener("touchmove", chan, { passive: false });
     gsap.fromTo(nen.current, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" });
     gsap.fromTo(anh.current, { left: tu.left, top: tu.top, width: tu.width, height: tu.height, rotateY: 40, borderRadius: 8 }, { left: (W - w) / 2, top: (H - h) / 2, width: w, height: h, rotateY: 0, borderRadius: 20, duration: 0.85, ease: "expo.out" });
     gsap.fromTo(nut.current, { scale: 0 }, { scale: 1, duration: 0.5, delay: 0.3, ease: "back.out(2)" });
     nut.current?.focus({ preventScroll: true });
-    return () => { lenis?.start(); t?.focus?.({ preventScroll: true }); };
+    return () => { window.removeEventListener("wheel", chan); window.removeEventListener("touchmove", chan); lenis?.start(); t?.focus?.({ preventScroll: true }); };
   }, [b, tu]);
 
   const dong = useCallback(() => {
@@ -46,7 +50,7 @@ export default function XemBai({ i, tu, khiDong }: { i: number; tu: Khung; khiDo
   }, [dong]);
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={b.alt} className="pointer-events-auto fixed inset-0 z-[1000]" style={{ perspective: "1200px" }} data-lenis-prevent>
+    <div role="dialog" aria-modal="true" aria-label={b.alt} data-tro="Close" className="pointer-events-auto fixed inset-0 z-[1000]" style={{ perspective: "1200px" }} data-lenis-prevent>
       <div ref={nen} onClick={dong} className="absolute inset-0 cursor-zoom-out bg-black/80 opacity-0 backdrop-blur-md" />
       <div ref={anh} className="pointer-events-none absolute overflow-hidden shadow-[0_60px_160px_-20px_rgba(0,0,0,.9)] will-change-transform">
         {/* eslint-disable-next-line @next/next/no-img-element */}

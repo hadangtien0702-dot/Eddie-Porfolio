@@ -15,11 +15,12 @@
 // phần kế tiếp có nền đặc và z-index cao hơn.
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { motion, useMotionTemplate, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionTemplate, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import { heroContent, type HeroVariant } from "@/data/overview";
 import HeroOrbit from "./HeroOrbit";
 import HeroRibbon from "./HeroRibbon";
 import { ScrollTrigger } from "@/lib/gsap";
+import { ngu } from "@/components/ui/KhuNgu";
 
 const subscribe = () => () => {};
 
@@ -76,7 +77,7 @@ export default function Overview() {
   useEffect(() => { ScrollTrigger.refresh(); }, [ghim]);
 
   const { scrollY } = useScroll();
-  const muot = useSpring(scrollY, { stiffness: 260, damping: 38, mass: 0.35 });
+  const muot = useSpring(scrollY, { stiffness: 900, damping: 60, mass: 0.25 });
   // z: 0 = đang ở hero, 1 = đã chui qua kính
   const z = useTransform(muot, (y) => (ghimRef.current ? Math.min(1, Math.max(0, y / (cao.current * LAO))) : 0));
   const e = useTransform(z, (v) => v * v * (3 - 2 * v));
@@ -86,11 +87,18 @@ export default function Overview() {
   const vien = useTransform(z, [0, 0.35], [0, 1]);
   const visibility = useTransform(scrollY, (y) => (ghimRef.current && y >= cao.current * (DEM + 0.5) ? "hidden" : "visible"));
 
+  // Hero ghim nằm dưới khu Films rất lâu dù đã bị che kín: qua khỏi tấm kính là cho ngủ hẳn
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const e = wrap.current?.firstElementChild as HTMLElement | null;
+    if (e && CSS.supports("content-visibility", "hidden")) ngu(e, ghimRef.current && y >= cao.current * (DEM + 0.5));
+  });
+
   return (
     <>
     <motion.div
       ref={wrap}
       style={ghim ? { position: "sticky", top: 0, visibility, overflow: "hidden" } : undefined}
+      data-ngu=""
       data-hero-ghim={ghim ? "1" : "0"}
     >
       <motion.div className="relative" style={ghim ? { transform, transformOrigin: goc, willChange: "transform" } : undefined}>

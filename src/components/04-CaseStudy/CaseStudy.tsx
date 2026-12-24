@@ -14,6 +14,7 @@ import { ArrowRight } from "lucide-react";
 import { caseStudies } from "@/data/casestudy";
 import { useGiamChuyenDong } from "@/lib/useGiamChuyenDong";
 import { doan, gsap, kep, muot, tron, useGSAP } from "@/lib/gsap";
+import { theoTay } from "@/lib/suc";
 
 const D = "/images/02-CaseStudy/cua/";
 const T = { vao: [-0.6, 0.08], moA: [0.5, 1.0], doi: [1.6, 2.15], ve: [2.75, 3.02], ra: [3.02, 3.62], tong: 3.62 } as const;
@@ -198,7 +199,7 @@ function Khu({ tinh }: { tinh: boolean }) {
       let thay = false;
       const io = new IntersectionObserver(([e]) => { thay = e.isIntersecting; }, { rootMargin: "10%" }); io.observe(khu.current);
       const ro = new ResizeObserver(dat); ro.observe(s);
-      const tw = gsap.to(u, { v: T.tong, ease: "none", scrollTrigger: { trigger: khu.current, start: `top ${-T.vao[0] * 100}%`, end: "bottom bottom", scrub: 0.35 } });
+      const tw = gsap.to(u, { v: T.tong, ease: "none", scrollTrigger: { trigger: khu.current, start: `top ${-T.vao[0] * 100}%`, end: "bottom bottom", scrub: theoTay() } });
       const st = tw.scrollTrigger!;
       toi.current = (d) => {
         const y = st.start + ((d - T.vao[0]) / (T.tong - T.vao[0])) * (st.end - st.start), l = (window as unknown as { lenis?: { scrollTo: (y: number, o: object) => void } }).lenis;
@@ -228,7 +229,7 @@ function Khu({ tinh }: { tinh: boolean }) {
   return (
     <section ref={khu} id="case-study" data-den={1.32} className="pointer-events-none relative z-[2] -mt-[76svh] w-full" style={{ height: `${(T.tong + 1) * 100}svh` }}>
       <h2 className="sr-only">Case studies</h2>
-      <div ref={san} className="sticky top-0 h-svh w-full overflow-hidden" style={{ perspective: "1600px" }}>
+      <div ref={san} data-ngu="" className="sticky top-0 h-svh w-full overflow-hidden" style={{ perspective: "1600px" }}>
         {([0, 1] as const).map((i) => (
           <div key={i} data-tro="Open" data-tro-nen={i ? undefined : "cam"} ref={(e) => { ngoai.current[i] = e; }} className={`pointer-events-auto invisible absolute inset-0 overflow-hidden will-change-transform ${i ? "shadow-[-40px_0_90px_rgba(0,0,0,.55)]" : ""} ${mau[i]}`} onClick={(e) => { if ((e.target as Element).closest("a")) return; if (rong.current === i) e.currentTarget.querySelector<HTMLAnchorElement>("a")?.click(); else toi.current(i ? 2.5 : 1.32); }}>
             <div ref={(e) => { trong.current[i] = e; }} className="absolute inset-0 will-change-transform"><RuotCua i={i} tinh={false} /></div>

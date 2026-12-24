@@ -15,12 +15,13 @@ import { ArrowRight } from "lucide-react";
 import { posts3d } from "@/data/posts3d";
 import { useGiamChuyenDong } from "@/lib/useGiamChuyenDong";
 import { doan, gsap, kep, useGSAP } from "@/lib/gsap";
+import { khiDoiMuc, muc, theoTay } from "@/lib/suc";
 import { CanhBaiDang, MOC } from "./posts/scene";
 import XemBai, { type Khung } from "./posts/XemBai";
 
 const THU_MUC = "/images/03-Work/posts-3d/";
 const TIEU_DE = "The viral grid";
-const MO_TA = "Social posts and carousels for insurance, finance and recruitment, part of 15M+ organic views.";
+const MO_TA = "Posts for insurance, finance and recruitment, part of 15M+ organic views, plus launch art for AiO Studio, a product I build.";
 
 export default function WorkPosts() {
   const giam = useGiamChuyenDong();
@@ -79,8 +80,8 @@ function Khu({ khiHong }: { khiHong: () => void }) {
         da = true;
         try {
           const x = new CanhBaiDang(c, {
-            nho,
-            anh: `${THU_MUC}tam-24${nho ? "-dt" : ""}.webp`,
+            nho, muc: muc(),
+            anh: `${THU_MUC}tam-36${nho ? "-dt" : ""}.webp`,
             mat: `${THU_MUC}chan-dung${nho ? "-dt" : ""}.webp`,
             chu: nho ? "THE VIRAL\nGRID" : "THE\nVIRAL\nGRID",
             font: getComputedStyle(el.querySelector("h2")!).fontFamily,
@@ -111,7 +112,7 @@ function Khu({ khiHong }: { khiHong: () => void }) {
         v: MOC.tong,
         ease: "none",
         scrollTrigger: {
-          trigger: el, start: nho ? "top 55%" : "top 20%", end: "bottom bottom", scrub: 0.35,
+          trigger: el, start: nho ? "top 55%" : "top 20%", end: "bottom bottom", scrub: theoTay(),
           onUpdate: (t) => { if (canh.current) canh.current.keo = kep(t.getVelocity() / 9000, -0.5, 0.5); },
         },
       });
@@ -137,12 +138,14 @@ function Khu({ khiHong }: { khiHong: () => void }) {
         }
         if (!thay || !x || v <= 0 || v >= MOC.tong) { if (doi && x?.san && (v <= 0 || v >= MOC.tong)) c.style.visibility = "hidden"; tuoi = false; return; }
         c.style.visibility = "visible";
+        x.doNhip(dt);
         x.ve(v, Math.min(0.05, dt / 1000));
         tuoi = false;
       };
       gsap.ticker.add(ve);
+      const thoi = khiDoiMuc(() => canh.current?.haMuc(muc()));
       return () => {
-        gsap.ticker.remove(ve); tw.kill(); gan.disconnect(); nhin.disconnect(); ro.disconnect();
+        thoi(); gsap.ticker.remove(ve); tw.kill(); gan.disconnect(); nhin.disconnect(); ro.disconnect();
         canh.current?.xoa(); canh.current = null;
       };
     },
@@ -191,7 +194,7 @@ function Khu({ khiHong }: { khiHong: () => void }) {
       className="pointer-events-none relative z-20 w-full lg:-mt-[200vh]"
       style={{ height: `${(MOC.tong + 1) * 100}svh` }}
     >
-      <div ref={san} className="sticky top-0 h-svh w-full overflow-hidden">
+      <div ref={san} data-ngu="" className="sticky top-0 h-svh w-full overflow-hidden">
         <div ref={nen} className="absolute inset-0 bg-[#080605] lg:opacity-0" style={{ backgroundImage: "radial-gradient(60% 60% at 50% 50%, rgba(255,64,0,.17), transparent 70%)" }} aria-hidden="true" />
         <canvas
           ref={cv}
@@ -219,7 +222,7 @@ function Khu({ khiHong }: { khiHong: () => void }) {
             <br />
             closer.
           </h3>
-          <p className="mt-4 max-w-[320px] font-body text-[17px] font-medium leading-[1.5] text-white [text-shadow:0_1px_20px_rgba(60,12,0,.7)] md:mt-6 md:text-[19px]">Every tile is one of those posts.</p>
+          <p className="mt-4 max-w-[320px] font-body text-[17px] font-medium leading-[1.5] text-white [text-shadow:0_1px_20px_rgba(60,12,0,.7)] md:mt-6 md:text-[19px]">Every tile is one of those pieces.</p>
         </div>
       </div>
       {xem && <XemBai i={xem.i} tu={xem.tu} khiDong={dong} />}

@@ -15,6 +15,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useGiamChuyenDong } from "@/lib/useGiamChuyenDong";
 import { doan, gsap, muot, SplitText, useGSAP } from "@/lib/gsap";
+import { theoTay } from "@/lib/suc";
 
 const ANH = "/images/services/setup-build/IMG_0025.webp"; // 4032x3024
 // Vị trí đèn trong ảnh, tính bằng % (x, y, bán kính vùng sáng)
@@ -69,7 +70,7 @@ function Studio({ tinh }: { tinh: boolean }) {
           trigger: khu.current,
           start: "top 60%",
           end: "bottom bottom",
-          scrub: 0.3,
+          scrub: theoTay(),
           onUpdate: (t) => {
             const u = t.progress * TONG;
             if (u > (rong ? 0.54 : 0.3) && den.paused() && den.progress() === 0) den.play();
@@ -106,7 +107,7 @@ function Studio({ tinh }: { tinh: boolean }) {
 
   return (
     <section ref={khu} id="studio" data-den={tinh ? 0 : 0.5} className={`relative w-full bg-black ${tinh ? "" : "h-[295svh] lg:-mt-[100svh]"}`}>
-      <div className="sticky top-0 h-svh min-h-[560px] w-full overflow-hidden bg-black">
+      <div data-ngu={tinh ? undefined : ""} className="sticky top-0 h-svh min-h-[560px] w-full overflow-hidden bg-black">
         <div className="st-anh absolute left-1/2 top-1/2 aspect-[4/3] will-change-transform" style={{ width: "max(100vw, 133.4svh)", transform: "translate(-50%,-50%)", transformOrigin: `${MAN_NGAM.x}% ${MAN_NGAM.y}%` }}>
           <Image src={ANH} alt="In-house studio on a shoot day: talent in a leather chair, three lights and a camera rig" fill sizes="(max-width: 767px) 140vw, 100vw" className="object-cover brightness-[0.07]" />
           {DEN.map((d, i) => (
@@ -177,7 +178,7 @@ function UiUx({ tinh }: { tinh: boolean }) {
       const [a, b] = q(".cs"), trang = q(".cs-trang"), quang = q(".ux-quang");
       const tach = SplitText.create(q("h2"), { type: "words", mask: "words", wordsClass: "dong", aria: "auto" });
       const tu = tach.words as HTMLElement[], canh = q(".ux-canh"), anh2 = q(".ux-anh");
-      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: khu.current, start: "top 14%", end: "bottom bottom", scrub: 0.4 } });
+      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: khu.current, start: "top 14%", end: "bottom bottom", scrub: theoTay() } });
       // VÀO (0 → 1)
       tl.fromTo(quang, { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0)
         .fromTo(a, { yPercent: 95, rotateX: -52, rotateY: 0, z: -1100, opacity: 0 }, { yPercent: 0, rotateX: 0, rotateY: 12, z: 0, opacity: 1, duration: 1, ease: "power3.out" }, 0)
@@ -201,7 +202,7 @@ function UiUx({ tinh }: { tinh: boolean }) {
 
   return (
     <section ref={khu} id="uiux" data-den={tinh ? 0 : 0.95} className={`relative z-[1] w-full ${tinh ? "py-24" : "pointer-events-none -mt-[100svh] h-[300svh]"}`}>
-      <div className={`w-full overflow-hidden ${tinh ? "" : "sticky top-0 flex h-svh min-h-[600px] items-center"}`} style={{ perspective: "1500px" }}>
+      <div data-ngu={tinh ? undefined : ""} className={`w-full overflow-hidden ${tinh ? "" : "sticky top-0 flex h-svh min-h-[600px] items-center"}`} style={{ perspective: "1500px" }}>
         {/* Ánh sáng của trang web hắt lên phòng: hai ảnh rất nhỏ đã làm nhoè sẵn (tools/case/nen-anh.cjs) */}
         <div className="ux-quang pointer-events-none absolute inset-0" aria-hidden="true">
           {["ux-nen-1", "ux-nen-2"].map((n) => (

@@ -220,3 +220,7 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ─── Máy yếu (src/lib/suc.ts tự đoán và tự đo): bỏ lớp trang trí tốn card đồ hoạ ─── */
+html[data-muc="1"] .nang, html[data-muc="2"] .nang { display: none !important; }
+html[data-muc="1"] *, html[data-muc="2"] * { backdrop-filter: none !important; }

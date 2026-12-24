@@ -19,6 +19,7 @@ import {
   useMotionValue,
 } from "framer-motion";
 import { navItems, brand } from "@/data/navigation";
+import { muc } from "@/lib/suc";
 import { toiKhu } from "@/lib/gsap";
 
 // Approximate nav perimeter (max-w-7xl pill shape ~1280px wide, 64px tall)
@@ -52,35 +53,16 @@ export default function Navigation() {
 
   // ─── Track active section via scroll position ───
   useEffect(() => {
-    const handleScroll = () => {
-      const sectionIds = navItems.map((item) => item.href.replace("#", ""));
-      let currentActive = "";
-      
-      // Find the section that crosses the center line of the viewport
-      const centerLine = window.innerHeight * 0.4; // 40% from top for better UX
-      
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          // If the element crosses the 40% line, it is active
-          // Lấy phần SAU CÙNG khớp (không dừng ở phần đầu): hero đứng lại (sticky) dưới phần Video,
-          // nếu dừng ở phần đầu thì menu cứ sáng "Overview" suốt phần Video.
-          if (rect.top <= centerLine && rect.bottom >= centerLine) {
-            currentActive = id;
-          }
-        }
-      }
-      
-      if (currentActive) {
-        setActiveSection(currentActive);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); // Initial check
-    
-    return () => window.removeEventListener("scroll", handleScroll);
+    // Khu nào đang cắt vạch 40% màn hình thì sáng tên khu đó. Nhiều khu cùng cắt (khu trước đứng lại phía dưới) thì lấy khu SAU CÙNG.
+    // Trình duyệt tự báo khi có khu đi qua vạch, không phải đo lại 7 khu mỗi lần cuộn.
+    const ids = navItems.map((item) => item.href.replace("#", "")), cat = new Set<string>();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) cat.add(e.target.id); else cat.delete(e.target.id); });
+      const c = ids.filter((id) => cat.has(id)).pop();
+      if (c) setActiveSection(c);
+    }, { rootMargin: "-40% 0px -59.9% 0px" });
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    return () => io.disconnect();
   }, []);
 
   // ─── Scroll-linked animations ───
@@ -107,6 +89,7 @@ export default function Navigation() {
 
   useMotionValueEvent(scrollY, "change", () => {
     // Trigger glow on scroll
+    if (muc() > 0) return;
     isScrollingRef.current = true;
     clearTimeout(scrollStopTimer.current);
     scrollStopTimer.current = setTimeout(() => {
@@ -140,14 +123,14 @@ export default function Navigation() {
         >
           {/* ─── Layer 1: Glass base ─── */}
           <div
-            className="absolute inset-0 rounded-full bg-[#0c0c0c]/85 backdrop-blur-md
+            className="absolute inset-0 rounded-full bg-[#0c0c0c]/[.94]
                        border border-white/10 pointer-events-none"
             aria-hidden="true"
           />
 
           {/* ─── Layer 2: Solid overlay — đậm dần khi scroll ─── */}
           <motion.div
-            className="absolute inset-0 rounded-full bg-surface backdrop-blur-xl
+            className="absolute inset-0 rounded-full bg-surface
                        border border-border-subtle pointer-events-none"
             style={{
               opacity: bgOpacity,
@@ -162,6 +145,8 @@ export default function Navigation() {
             style={{ overflow: "visible" }}
             aria-hidden="true"
           >
+            {/* Quầng sáng của vệt: thêm một nét rộng và mờ, không dùng bộ lọc bóng (bộ lọc bắt máy tính lại mỗi khung hình) */}
+            <motion.rect x="0" y="0" width="100%" height="100%" rx="32" fill="none" stroke="rgba(239, 68, 68, 0.22)" strokeWidth="6" strokeLinecap="round" style={{ strokeDasharray: "160 9999", strokeDashoffset: dashOffsetMV }} />
             <motion.rect
               x="0"
               y="0"
@@ -174,8 +159,6 @@ export default function Navigation() {
               style={{
                 strokeDasharray: "160 9999",
                 strokeDashoffset: dashOffsetMV,
-                filter:
-                  "drop-shadow(0 0 8px rgba(239, 68, 68, 0.9)) drop-shadow(0 0 3px rgba(239, 68, 68, 1))",
               }}
             />
           </svg>
@@ -312,7 +295,7 @@ export default function Navigation() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-primary/95 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-40 bg-primary/[.98] lg:hidden"
           >
             <div className="flex flex-col items-center justify-center h-full gap-8">
               {navItems.map((item, index) => (

@@ -1,5 +1,5 @@
 // Nguyên liệu cho cảnh 3D khu Design (src/components/02-Work/posts/).
-// 1. tam-24.webp / tam-24-dt.webp: 24 bài đăng cắt vuông, xếp 6 cột x 4 hàng (thứ tự = src/data/posts3d.ts)
+// 1. tam-36.webp / tam-36-dt.webp: 36 tấm cắt vuông, xếp 6 cột x 6 hàng (thứ tự = src/data/posts3d.ts)
 // 2. chan-dung.webp / chan-dung-dt.webp: chân dung trên nền cam, cảnh cuối ghép ô theo tấm này
 // Chạy: node tools/posts/ghep-anh.cjs
 const sharp = require("sharp"), path = require("path");
@@ -8,12 +8,22 @@ const RA = path.join(G, "03-Work/posts-3d/");
 const { BAI } = require("./bai.cjs");
 
 (async () => {
-  for (const [ten, o, q] of [["tam-24", 400, 80], ["tam-24-dt", 256, 78]]) {
-    const lop = await Promise.all(BAI.map(async (f, i) => ({
-      input: await sharp(G + "work/social-post/" + f).resize(o, o, { fit: "cover", position: "centre" }).toBuffer(),
-      left: (i % 6) * o, top: Math.floor(i / 6) * o,
-    })));
-    const r = await sharp({ create: { width: o * 6, height: o * 4, channels: 3, background: "#111" } }).composite(lop).webp({ quality: q, effort: 6 }).toFile(RA + ten + ".webp");
+  const COT = 6, HANG = Math.ceil(BAI.length / COT), W = path.join(G, "work/");
+  // Cắt vuông 800 điểm trước, rồi thu về cỡ ô
+  const vuong = await Promise.all(BAI.map(async (b) => {
+    const m = await sharp(W + b.f).metadata();
+    if (b.kieu === "lot") {
+      const t = Math.round(m.height * b.cat[0]), h = Math.round(m.height * b.cat[1]) - t;
+      const p = await sharp(W + b.f).extract({ left: 0, top: t, width: m.width, height: h }).toBuffer();
+      const nen = await sharp(p).resize(800, 800, { fit: "fill" }).blur(34).modulate({ brightness: 0.82 }).toBuffer(), truoc = await sharp(p).resize({ height: 800 }).toBuffer({ resolveWithObject: true });
+      return sharp(nen).composite([{ input: truoc.data, left: Math.round((800 - truoc.info.width) / 2), top: 0 }]).removeAlpha().toBuffer();
+    }
+    const c = Math.min(m.width, m.height);
+    return sharp(W + b.f).extract({ left: Math.round((m.width - c) / 2), top: Math.round((m.height - c) * (b.vi ?? 0.5)), width: c, height: c }).resize(800, 800).flatten({ background: "#111" }).toBuffer();
+  }));
+  for (const [ten, o, q] of [["tam-36", 400, 78], ["tam-36-dt", 256, 74]]) {
+    const lop = await Promise.all(vuong.map(async (b, i) => ({ input: await sharp(b).resize(o, o).toBuffer(), left: (i % COT) * o, top: Math.floor(i / COT) * o })));
+    const r = await sharp({ create: { width: o * COT, height: o * HANG, channels: 3, background: "#111" } }).composite(lop).webp({ quality: q, effort: 6 }).toFile(RA + ten + ".webp");
     console.log(ten, r.width + "x" + r.height, (r.size / 1024) | 0, "KB");
   }
   // Chân dung: đầu và vai, phóng to; nền cam sáng sau gáy để tóc đen tách ra
