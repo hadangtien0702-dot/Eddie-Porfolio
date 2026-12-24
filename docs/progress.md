@@ -1,5 +1,13 @@
 # PROJECT PROGRESS — Eddie Portfolio V3
 
+## 24/12/2026 10:25 · A.I Flow: chữ Claude và HeyGen nằm sát nút
+
+- **Lỗi:** chữ hai bên cách nút 81 px (chữ ElevenLabs chỉ 21 px), lệch lên 61 px và đè viền ống. Gốc: toạ độ chữ gõ tay, không bám theo trạm.
+- **Đã sửa:** chữ tính vị trí từ chính trạm của bi (`choNhan` trong `WorkAI.tsx`, phía đặt chữ ở `phia` trong `aiPath.ts`). Hai trạm bên dời xuống đoạn ống thẳng để chữ không đụng tiêu đề. Bản điện thoại cũng chỉnh như vậy.
+- **Kèm theo:** chữ nhãn lớn theo màn hình (tối đa 25 px thay vì 18), tiêu đề hạ 1%, chữ trong thẻ kịch bản co lại trên điện thoại nhỏ để câu dài không phủ lên chữ "Claude".
+- **Đo ở 1440x900:** chữ cách nút 31, 23, 31 px, cách tiêu đề ít nhất 20 px. 12 cỡ màn từ 360 tới 3440: không chữ nào tràn màn. Giảm chuyển động: 0 lỗi. Card Intel 2560x1440: khu này 58 hình/giây.
+- **Còn lại:** điện thoại rộng 320 px gặp câu kịch bản dài nhất thì thẻ trắng còn chạm chữ 3 px.
+
 ## 23/12/2026 17:01 · Sửa lag khi cuộn, quả cầu Design hết lặp và có ảnh AiO Studio
 
 - **Vì sao hôm trước không thấy lag:** đo trên card RTX 3060 ở màn 1440x900. Đo lại trên card Intel UHD 770 ở 2560x1440 thì khu Films còn 19 hình/giây, khu showreel 16, Design 36.

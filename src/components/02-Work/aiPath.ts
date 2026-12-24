@@ -5,11 +5,14 @@
 type P = [number, number];
 type Doan = [P, P, P, P];
 
+export type Phia = "phai" | "trai" | "duoi";
+
 export type Ong = {
   W: number; H: number;
   /** bề dày ống */ day: number;
   /** bán kính bi */ r: number;
-  /** vị trí 3 trạm trên ống, 0..1 */ tram: [number, number, number];
+  /** vị trí 3 trạm trên ống, 0..1. Đặt ở đoạn ống đi thẳng thì chữ nằm được ngay cạnh bi */ tram: [number, number, number];
+  /** chữ của từng trạm nằm phía nào của ống */ phia: [Phia, Phia, Phia];
   anh: string;
   diem: { x: number; y: number }[];
   dai: number;
@@ -38,12 +41,12 @@ function bang(ds: Doan[], n = 500) {
 }
 
 export const MAY: Ong = {
-  W: 1416, H: 876, day: 138, r: 50, tram: [0.255, 0.5, 0.745], anh: "/images/05-AI/flow/ong-may.webp",
+  W: 1416, H: 876, day: 138, r: 50, tram: [0.202, 0.5, 0.798], phia: ["phai", "duoi", "trai"], anh: "/images/05-AI/flow/ong-may.webp",
   ...bang([thang([176, 930], [176, 560]), [[176, 560], [176, 300], [390, 170], [708, 170]], [[708, 170], [1026, 170], [1240, 300], [1240, 560]], thang([1240, 560], [1240, 930])]),
 };
 
 export const DT: Ong = {
-  W: 360, H: 800, day: 82, r: 30, tram: [0.2, 0.475, 0.75], anh: "/images/05-AI/flow/ong-dt.webp",
+  W: 360, H: 800, day: 82, r: 30, tram: [0.129, 0.453, 0.773], phia: ["phai", "trai", "phai"], anh: "/images/05-AI/flow/ong-dt.webp",
   ...bang([thang([62, 60], [62, 190]), [[62, 190], [62, 300], [298, 260], [298, 380]], [[298, 380], [298, 500], [62, 450], [62, 560]], [[62, 560], [62, 660], [180, 620], [180, 740]]]),
 };
 

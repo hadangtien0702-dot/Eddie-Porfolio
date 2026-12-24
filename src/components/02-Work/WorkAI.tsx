@@ -238,10 +238,14 @@ function DayChuyen({ o, vao, tinh, children }: { o: Ong; vao: React.RefObject<nu
     { scope: goc, dependencies: [tinh], revertOnUpdate: true }
   );
 
-  const pc = (x: number, y: number) => ({ left: `${(x / o.W) * 100}%`, top: `${(y / o.H) * 100}%` });
-  const choNhan = may
-    ? [{ ...pc(346, 316), transform: "translate(0,-50%)" }, { ...pc(708, 262), transform: "translate(-50%,-50%)", textAlign: "center" as const }, { ...pc(1070, 316), transform: "translate(-100%,-50%)", textAlign: "right" as const }]
-    : [{ ...pc(124, 150) }, { ...pc(232, 380), transform: "translate(-100%,-50%)", textAlign: "right" as const }, { ...pc(128, 560), transform: "translate(0,-50%)" }];
+  // Chỗ đặt chữ tính từ chính trạm của bi, sát mép ống: dời trạm thì chữ đi theo, không có toạ độ gõ tay
+  const pc = (x: number, y: number) => ({ left: `${((x / o.W) * 100).toFixed(2)}%`, top: `${((y / o.H) * 100).toFixed(2)}%` });
+  const choNhan = o.tram.map((t, i) => {
+    const p = tai(o, t), mep = o.day / 2;
+    if (o.phia[i] === "duoi") return { ...pc(p.x, p.y + mep + 4), transform: "translate(-50%,0)", textAlign: "center" as const };
+    if (o.phia[i] === "trai") return { ...pc(p.x - mep - 11, p.y), transform: "translate(-100%,-50%)", textAlign: "right" as const };
+    return { ...pc(p.x + mep + 11, p.y), transform: "translate(0,-50%)" };
+  });
 
   return (
     <div ref={goc} className="relative h-full w-full [container-type:inline-size]">
@@ -261,7 +265,7 @@ function DayChuyen({ o, vao, tinh, children }: { o: Ong; vao: React.RefObject<nu
               </span>
             </div>
           </div>
-          <div ref={(e) => { nhan.current[i] = e; }} className="ai-nhan absolute z-10 font-body text-[14px] leading-[1.35] text-[#0c0c0c] lg:text-[clamp(13px,1.1cqw,18px)]" style={{ ...choNhan[i], opacity: tinh ? 1 : 0 }}>
+          <div ref={(e) => { nhan.current[i] = e; }} className="ai-nhan absolute z-10 font-body text-[14px] leading-[1.35] text-[#0c0c0c] lg:text-[clamp(13px,1.1cqw,25px)]" style={{ ...choNhan[i], opacity: tinh ? 1 : 0 }}>
             <span className="block font-semibold">{b.ten}</span>
             <span className="block text-black/65">{b.viec}</span>
           </div>
@@ -271,7 +275,7 @@ function DayChuyen({ o, vao, tinh, children }: { o: Ong; vao: React.RefObject<nu
       {/* Kịch bản vào */}
       <div className="ai-the absolute z-20 rounded-[22px] bg-white p-5 shadow-[0_34px_70px_-26px_rgba(40,20,10,.5)] lg:p-[1.5cqw]" style={may ? { left: "3.1%", bottom: "4.6%", width: "20.5%", minWidth: 232, rotate: "-4deg" } : { left: 0, top: 0, width: "86%", rotate: "-2deg" }}>
         <div className="flex items-start gap-3">
-          <p className="min-h-[4.6em] flex-1 font-body text-[17px] leading-[1.5] text-[#0c0c0c] lg:min-h-[6em] lg:text-[clamp(15px,1.22cqw,20px)]" aria-live="off">
+          <p className="min-h-[4.6em] flex-1 font-body text-[clamp(14px,4.6cqw,17px)] leading-[1.5] text-[#0c0c0c] lg:min-h-[6em] lg:text-[clamp(15px,1.22cqw,20px)]" aria-live="off">
             <AnimatePresence mode="wait" initial={false}>
               <motion.span key={ke} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
                 {REELS[ke].script.split(" ").map((w, i) => (
@@ -402,7 +406,7 @@ function Khu({ tinh }: { tinh: boolean }) {
           <div className="ai-may relative mx-auto hidden h-full items-center justify-center lg:flex">
             <div className="relative aspect-[1416/876]" style={{ width: "min(100%, calc((100svh - 24px) * 1.6164))" }}>
               <DayChuyen o={MAY} vao={vaoMay} tinh={tinh}>
-                <div className="absolute inset-x-0 top-[35%] z-10 flex flex-col items-center text-center">
+                <div className="absolute inset-x-0 top-[36%] z-10 flex flex-col items-center text-center">
                   <h2 className="font-heading text-[5.2cqw] font-bold leading-[1.03] tracking-[-0.035em] text-[#0c0c0c]">
                     One script in.{" "}
                     <br />
