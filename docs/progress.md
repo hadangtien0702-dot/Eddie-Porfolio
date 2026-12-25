@@ -1,5 +1,13 @@
 # PROJECT PROGRESS — Eddie Portfolio V3
 
+## 25/12/2026 20:19 · Thêm phim tài liệu Honda vào khu Films
+
+- Anh cần đưa vào để nộp đơn hôm nay. Phim mới đứng ĐẦU tường phim (`films.ts`): thẻ dọc `honda-loop.mp4` cắt từ 6 cảnh của phim, bấm xem thì mở `honda.mp4` (showcase 34 giây, 1920x1080, 24,4 MB).
+- `ReelModal` nhận thêm `ngang` (phim 16:9) và `full` (nút link tới bản đầy đủ). Có `full` thì thanh dưới cũng hiện nút đó, từ màn 1024 px trở lên.
+- Sửa kèm: ô chữ tên phim cao thêm vì dòng thứ hai bị cắt chân chữ; thanh chấm trên điện thoại thu gọn vì phim thứ bảy đẩy nút "Watch with sound" lấn mép 16 px.
+- Đo trên bản build: 1440, 1366, 390 px: 0 lỗi, không tràn, phim dọc cũ vẫn mở khung cũ. Lăn chuột thật 95 nấc: đủ 7 phim theo thứ tự, vào khu showcase bình thường. Chưa thử điện thoại thật.
+- Đoạn lặp và ảnh bìa cắt lệch trái 73 px để không dính mẩu chú thích của phim. Phim gốc: `D:/Production/youtube-plan`.
+
 ## 24/12/2026 14:16 · Video Animation có storyboard bên trái
 
 - Theo góp ý của anh: 36 giây đầu của `agent-ui-breakdown.mp4` có storyboard 15 cảnh bên trái phim (ô đang chạy sáng lên), bỏ dòng "Motion study". Link giữ nguyên.

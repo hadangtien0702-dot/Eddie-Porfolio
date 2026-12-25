@@ -4,9 +4,12 @@
 // File: /videos/films/<id>.mp4 (trọn phim, có tiếng) · <id>-loop.mp4 (đoạn lặp, câm) · <id>.webp (ảnh bìa)
 // Thứ tự: tường phim khép vòng, phim CUỐI đứng cạnh phim đầu ở cảnh mở màn (ba phim kín màn hình), nên phim cuối phải là phim nền tối
 
-export type Film = { id: string; word: string; tag: string; title: string };
+// ngang: phim 16:9 (thẻ trên tường vẫn dọc, honda-loop.mp4 cắt riêng cho khung dọc) · full: link bản đầy đủ, hiện thành nút
+
+export type Film = { id: string; word: string; tag: string; title: string; ngang?: boolean; full?: { href: string; label: string } };
 
 export const films: Film[] = [
+  { id: "honda", word: "HONDA", tag: "Documentary · 20 min", title: "Each time Honda nearly went under, it bet bigger", ngang: true },
   { id: "perfume", word: "PERFUME", tag: "Promer · Product film", title: "One phone photo becomes three ads" },
   { id: "agent", word: "AGENT", tag: "Motion study · After Effects", title: "Rebuilt shot by shot after an ElevenLabs product film" },
   { id: "sneaker", word: "SNEAKER", tag: "Promer · Product film", title: "Same shoe, three ways to sell it" },

@@ -13,7 +13,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Play } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import ReelModal from "@/components/01-Overview/ReelModal";
 import { useGiamChuyenDong } from "@/lib/useGiamChuyenDong";
 import { films } from "@/data/films";
@@ -345,7 +345,7 @@ function Rap({ reduce }: { reduce: boolean }) {
         {/* Thanh dưới */}
         {!reduce && (
           <div ref={day} className="absolute inset-x-0 bottom-0 z-[60] flex flex-col gap-4 px-5 pb-6 text-white opacity-0 md:flex-row md:items-end md:justify-between md:px-10 md:pb-9">
-            <div className="h-[72px] overflow-hidden md:h-[84px] md:w-[38%]">
+            <div className="h-[76px] overflow-hidden md:h-[92px] md:w-[38%]">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.div key={f.id} initial={{ y: "110%" }} animate={{ y: 0 }} exit={{ y: "-110%" }} transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}>
                   <p className="font-body text-[14px] font-medium text-white/80">{f.tag}</p>
@@ -353,14 +353,21 @@ function Rap({ reduce }: { reduce: boolean }) {
                 </motion.div>
               </AnimatePresence>
             </div>
-            <div className="flex items-center justify-between gap-6 md:justify-end">
-              <div className="flex items-center gap-1" role="group" aria-label="Choose a film">
+            <div className="flex items-center justify-between gap-6 max-md:gap-3 md:justify-end">
+              <div className="flex items-center gap-1 max-md:gap-0" role="group" aria-label="Choose a film">
                 {films.map((x, i) => (
                   <button key={x.id} type="button" onClick={() => toi(i)} aria-label={x.word} aria-current={i === dang} className="group flex h-10 items-center px-0.5">
-                    <span className={`block h-1 rounded-full bg-white transition-all duration-500 ${i === dang ? "w-9 opacity-100" : "w-4 opacity-40 group-hover:opacity-80"}`} />
+                    <span className={`block h-1 rounded-full bg-white transition-all duration-500 ${i === dang ? "w-9 opacity-100 max-md:w-6" : "w-4 opacity-40 group-hover:opacity-80 max-md:w-2.5"}`} />
                   </button>
                 ))}
               </div>
+              {/* Điện thoại không đủ chỗ cho hai nút: link này nằm trong khung xem phim */}
+              {f.full && (
+                <a href={f.full.href} target="_blank" rel="noopener noreferrer" className="hidden shrink-0 items-center gap-2 rounded-full bg-white/[.14] px-5 py-3.5 font-body text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-white hover:text-[#0c0c0c] lg:inline-flex">
+                  {f.full.label}
+                  <ArrowUpRight size={15} />
+                </a>
+              )}
               <button
                 type="button"
                 onClick={() => setMo(dang)}
@@ -378,7 +385,14 @@ function Rap({ reduce }: { reduce: boolean }) {
       <div ref={vien} className="pointer-events-none absolute border-2 border-[#ffe3cd] opacity-0 shadow-[0_0_60px_8px_rgba(255,170,110,.9),inset_0_0_60px_rgba(255,120,40,.55)]" aria-hidden="true" />
       </div>
 
-      <ReelModal open={mo !== null} onClose={() => setMo(null)} src={mo !== null ? `/videos/films/${films[mo].id}.mp4` : ""} label={mo !== null ? films[mo].title : ""} />
+      <ReelModal
+        open={mo !== null}
+        onClose={() => setMo(null)}
+        src={mo !== null ? `/videos/films/${films[mo].id}.mp4` : ""}
+        label={mo !== null ? films[mo].title : ""}
+        ngang={mo !== null && films[mo].ngang}
+        full={mo !== null ? films[mo].full : undefined}
+      />
     </section>
   );
 }
