@@ -9,7 +9,7 @@
 export type Film = { id: string; word: string; tag: string; title: string; ngang?: boolean; full?: { href: string; label: string } };
 
 export const films: Film[] = [
-  { id: "honda", word: "HONDA", tag: "Documentary · 20 min", title: "Each time Honda nearly went under, it bet bigger", ngang: true },
+  { id: "honda", word: "HONDA", tag: "Documentary · 20 min", title: "Each time Honda nearly went under, it bet bigger", ngang: true, full: { href: "https://drive.google.com/drive/folders/1p2dbX5hZQiRXmD_58UxhfZalHSoV3B7p", label: "Full film, 20 min" } },
   { id: "perfume", word: "PERFUME", tag: "Promer · Product film", title: "One phone photo becomes three ads" },
   { id: "agent", word: "AGENT", tag: "Motion study · After Effects", title: "Rebuilt shot by shot after an ElevenLabs product film" },
   { id: "sneaker", word: "SNEAKER", tag: "Promer · Product film", title: "Same shoe, three ways to sell it" },
